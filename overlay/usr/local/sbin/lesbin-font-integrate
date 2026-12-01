@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+"""Adds the desktop font tool to Cinnamon Settings (Fonts, Desktop) and to Nemo's desktop Customize window.
+Runs at build and at every boot, because package updates restore the original files."""
+import ctypes, os, sys
+import gi
+from gi.repository import Gio
+
+MODULES = "/usr/share/cinnamon/cinnamon-settings/modules/"
+GLADE = "/usr/local/share/lesbin/nemo-desktop-overlay.glade"
+MARK = "# lesbin-desktop-font"
+ROW = f'''
+{MARK}
+            import subprocess
+            b = Gtk.Button(label=_("Desktop font") + "...")
+            b.connect("clicked", lambda *a: subprocess.Popen(["lesbin-desktop-font"]))
+'''.replace(MARK, "            " + MARK).lstrip("\n")
+FONTS_ANCHOR = '            settings = page.add_section(_("Font Settings"))\n'
+DESK_ANCHOR = '        self.sidePage.add_widget(page)\n'
+LINK = '''<child><object class="GtkLinkButton"><property name="label">Desktop Font</property><property name="uri">lesbin-font:</property><property name="visible">True</property><property name="can_focus">True</property></object><packing><property name="expand">True</property><property name="fill">True</property><property name="position">3</property></packing></child>'''
+
+
+def patch_fonts(text):
+    row = ROW + '            row = SettingsWidget()\n            row.pack_start(b, True, True, 0)\n            settings.add_row(row)\n\n'
+    return text.replace(FONTS_ANCHOR, row + FONTS_ANCHOR)
+
+
+def patch_desktop(text):
+    row = "".join(l[4:] + "\n" for l in ROW.splitlines()).replace("import subprocess", "import subprocess\n        from gi.repository import Gtk")
+    row += '        b.set_margin_start(80)\n        b.set_margin_end(80)\n        self.sidePage.add_widget(b)\n'
+    return text.replace(DESK_ANCHOR, DESK_ANCHOR + row)
+
+
+def patch_glade(text):
+    # the link goes right after the "Desktop Settings" one, in the same box
+    i = text.find('id="view_prefs_link_button"')
+    j = text.find("</packing>", i)
+    k = text.find("</child>", j)
+    if min(i, j, k) < 0:
+        return text
+    k += len("</child>")
+    return text[:k] + LINK + text[k:]
+
+
+def write(path, text):
+    with open(path + ".new", "w") as f:
+        f.write(text)
+    os.chmod(path + ".new", 0o644)
+    os.replace(path + ".new", path)
+
+
+def main():
+    ok = True
+    for name, patch in (("cs_fonts.py", patch_fonts), ("cs_desktop.py", patch_desktop)):
+        try:
+            with open(MODULES + name) as f:
+                text = f.read()
+            if MARK in text:
+                continue
+            new = patch(text)
+            if new == text:
+                raise ValueError("upstream changed, left as is")
+            compile(new, name, "exec")
+            write(MODULES + name, new)
+        except (OSError, ValueError, SyntaxError) as e:
+            ok = False
+            print(f"lesbin-font-integrate: {name}: {e}", file=sys.stderr)
+    # rebuilt from the installed Nemo each time; without the file Nemo uses its own window
+    try:
+        for lib in ("libnemo-extension.so.1", "libnemo-private.so.1"):
+            try:
+                ctypes.CDLL(lib)
+            except OSError:
+                pass
+        text = Gio.resources_lookup_data("/org/nemo/nemo-desktop-overlay.glade", 0).get_data().decode()
+        new = patch_glade(text)
+        if new == text:
+            raise ValueError("upstream changed")
+        os.makedirs(os.path.dirname(GLADE), 0o755, exist_ok=True)
+        write(GLADE, new)
+    except Exception as e:
+        ok = False
+        if os.path.exists(GLADE):
+            os.remove(GLADE)
+        print(f"lesbin-font-integrate: nemo: {e}", file=sys.stderr)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

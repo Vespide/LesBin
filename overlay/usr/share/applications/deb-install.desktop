@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Debian package
+Name[fr]=Installer un paquet Debian
+Exec=gnome-terminal -- deb-install-gui %F
+MimeType=application/vnd.debian.binary-package;application/x-deb;
+NoDisplay=true

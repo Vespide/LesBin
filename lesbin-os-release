@@ -1,0 +1,9 @@
+NAME="LesBin"
+PRETTY_NAME="LesBin"
+ID=void
+VARIANT="LesBin, based on Void Linux (unofficial)"
+VARIANT_ID=lesbin
+HOME_URL="https://voidlinux.org/"
+DOCUMENTATION_URL="https://docs.voidlinux.org/"
+LOGO=lesbin-penguin
+ANSI_COLOR="0;38;2;245;169;184"

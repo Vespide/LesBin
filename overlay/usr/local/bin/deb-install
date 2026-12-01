@@ -1,0 +1,62 @@
+#!/bin/sh
+# Install Debian/Ubuntu .deb files on Void Linux.
+# Default: real apt inside an Ubuntu container (dependencies and postinst work),
+#          menu entries and commands are exported to the host.
+# --native: convert to an xbps package with xdeb.
+# shortcut: --native skips maintainer scripts and only resolves ELF libraries; use the default when a package needs more.
+set -u
+native=false
+[ "${1-}" = --native ] && { native=true; shift; }
+[ $# -gt 0 ] || { echo "usage: deb-install [--native] FILE.deb..." >&2; exit 2; }
+[ "$(id -u)" -ne 0 ] || { echo "run as a normal user, not root" >&2; exit 2; }
+
+box=ubuntu-deb
+install_ubuntu() {
+	podman container exists "$box" ||
+		distrobox create --yes --name "$box" --image docker.io/library/ubuntu:24.04 || return 1
+	# distrobox shares /tmp with the container.
+	distrobox enter "$box" -- sh -euc '
+		sudo apt-get update
+		sudo apt-get install -y psmisc "$1"
+		pkg=$(dpkg-deb -f "$1" Package)
+		dpkg -L "$pkg" | while read -r f; do
+			case $f in
+			/usr/share/applications/*.desktop) distrobox-export --app "$f" </dev/null ;;
+			/usr/bin/*|/usr/games/*)
+				# never shadow a command the Void host already has
+				[ -e "/run/host$f" ] || { mkdir -p "$HOME/.local/bin"; distrobox-export --bin "$f" --export-path "$HOME/.local/bin" </dev/null; } ;;
+			esac
+		done' sh "$1"
+}
+
+status=0
+for deb in "$@"; do
+	file=$(realpath -e -- "$deb") || { status=1; continue; }
+	work=$(mktemp -d) || exit 1
+	if ! $native; then
+		chmod 755 "$work"
+		cp -- "$file" "$work/pkg.deb" && install_ubuntu "$work/pkg.deb" || status=1
+		rm -rf "$work"
+		continue
+	fi
+	# Copy under a neutral name: xdeb treats a leading '-' as an option.
+	# xdeb drops everything after a Debian epoch ("1:1.5.6" -> "1"), so pass the version.
+	if cp -- "$file" "$work/pkg.deb" && (cd "$work" && mkdir c && ar x --output c pkg.deb &&
+		ver=$(tar -xOf c/control.tar* ./control | sed -nE 's/^Version:[[:space:]]*([0-9]+:)?([0-9.]*[0-9]).*/\2/p') &&
+		[ -n "$ver" ] && xdeb -Sdef --version="$ver" pkg.deb); then
+		# Exactly one package is expected in the fresh binpkgs directory.
+		set -- "$work"/binpkgs/*.xbps
+		if [ $# -eq 1 ] && [ -f "$1" ]; then
+			pkg=$(basename "$1" .xbps); pkg=${pkg%.*}
+			scripts=$(ls "$work/datadir" | grep -E '^(preinst|postinst)$')
+			[ -z "$scripts" ] || echo "note: not run from the .deb:" $scripts >&2
+			sudo xbps-install -S -R "$work/binpkgs" "$pkg" && sudo ldconfig || status=1
+		else
+			echo "no package produced for $deb" >&2; status=1
+		fi
+	else
+		echo "conversion refused for $deb" >&2; status=1
+	fi
+	rm -rf "$work"
+done
+exit $status
