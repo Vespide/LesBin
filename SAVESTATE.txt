@@ -6,7 +6,8 @@ DEMANDES ET ETAT
 - Distro renommee LesBin : os-release (ID=void garde pour la compatibilite), issue, hostname live/installe, GRUB/isolinux,
   Calamares, Limine, entree EFI, label ISO LESBIN_LIVE. ISO : lesbin-x86_64.iso. Chemins internes void-deb inchanges.
 - Logo menu : pingouin du wallpaper trace en SVG aux couleurs trans (mkicon.py -> lesbin-penguin.svg), aussi logo Calamares.
-  Logo de demarrage (Void trans) non change.
+- Logo de demarrage (live et Limine) : pingouin, dessine par mksplash.py. PAS dans la construction en cours :
+  il faut RECONSTRUIRE avant la copie sur la cle.
 - sublime-text4 (depot nonfree Void), editeur par defaut (mimeapps.list).
 - Waterfox 6.7.9 (archive officielle, SHA512 fixe, build-extras.sh) remplace Firefox, navigateur par defaut et epingle.
   PAS DE MISE A JOUR AUTOMATIQUE : paquet local ; pour mettre a jour, changer wv et w512 dans build-extras.sh.
@@ -21,12 +22,13 @@ DEMANDES ET ETAT
 - Depot GitHub prive : Vespide/LesBin (arbre git : ~/void-build/lesbin-git). ISO non versionnee.
 
 SUITE IMMEDIATE
-1. Fin de construction : ~/void-build/build.log doit contenir VMBUILD_EXIT=0. 1er essai echoue : controle ldd trop strict sur libxul (corrige).
+1. Construction intermediaire (sert au test VM ; ancien logo de demarrage) : ~/void-build/build.log doit contenir VMBUILD_EXIT=0. 1er essai echoue : controle ldd trop strict sur libxul (corrige).
 2. Extraire l'ISO : debugfs -R "dump /root/lesbin-x86_64.iso ..." vm.raw ; SHA256.
 3. Test VM : live, icone, Customize, Settings, Waterfox, Sublime, Conky Manager, corbeille, curseur ; puis installation + Limine.
 4. Cle Ventoy : REMPLACER l'essai 8 par LesBin, ACCORD DONNE le 2026-12-01. Essai 8 relu sur la cle et dans /1800 :
    SHA256 f2bb1b03... identiques. Cle = label Ventoy (sdd1 ce jour, la lettre change). Relire avec iflag=direct.
    .Trash-1000 : ne pas vider ni restaurer sans accord.
+   Copier UNIQUEMENT l'ISO reconstruite avec le pingouin au demarrage (pas l'ISO intermediaire).
 5. Mettre a jour ce fichier, sources/, depot.
 
 NON TESTE (reporte) : PC reel, vraie imprimante, NVIDIA, son, Wi-Fi, Steam, deb-install, resultats essais 7/8 sur PC reel.
