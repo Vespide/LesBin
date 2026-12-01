@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nemo-font-gui.py — выбор шрифта рабочего стола Nemo через tkinter."""
+"""nemo-font-gui.py: Nemo desktop font chooser (tkinter)."""
 import subprocess
 import tkinter as tk
 from subprocess import DEVNULL
@@ -52,10 +52,10 @@ class App(tk.Tk):
 
         row = ttk.Frame(self)
         row.pack(fill="x", padx=8, pady=6)
-        ttk.Label(row, text="Размер:").pack(side="left")
+        ttk.Label(row, text="Size:").pack(side="left")
         ttk.Spinbox(row, from_=6, to=72, increment=1, width=5,
                     textvariable=self.size).pack(side="left", padx=6)
-        ttk.Button(row, text="Применить", command=self.apply).pack(side="right")
+        ttk.Button(row, text="Apply", command=self.apply).pack(side="right")
 
         self.preview = ttk.Label(
             self, text="The quick brown fox jumps over the lazy dog 0123456789",
@@ -91,7 +91,7 @@ class App(tk.Tk):
         try:
             gs("set", SCHEMA, KEY, f"{fam} {size}")
         except subprocess.CalledProcessError as e:
-            messagebox.showerror("Ошибка gsettings", e.stderr or str(e))
+            messagebox.showerror("gsettings error", e.stderr or str(e))
             return
         subprocess.run(["pkill", "-x", "nemo-desktop"])
         self.after(500, lambda: subprocess.Popen(

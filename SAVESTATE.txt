@@ -1,37 +1,44 @@
-SAVESTATE - LESBIN (ex Void Linux Deb + Steam, Cinnamon) - ESSAI 9 EN COURS
-Etat au 2026-12-01. Precedent : SAVESTATE-essai8.txt. Sources essai 8 : sources-essai8/ ; arbre ~/void-build/src/work-ov-essai8.
+SAVESTATE - LESBIN (formerly Void Linux Deb + Steam, Cinnamon) - BUILD 9
+As of 2026-12-01.
 
-DEMANDES ET ETAT
-[x] Code ecrit, test.sh OK. [ ] ISO (construction en cours au moment de cet etat) [ ] test VM [ ] copie Ventoy
-- Distro renommee LesBin : os-release (ID=void garde pour la compatibilite), issue, hostname live/installe, GRUB/isolinux,
-  Calamares, Limine, entree EFI, label ISO LESBIN_LIVE. ISO : lesbin-x86_64.iso. Chemins internes void-deb inchanges.
-- Logo menu : pingouin du wallpaper trace en SVG aux couleurs trans (mkicon.py -> lesbin-penguin.svg), aussi logo Calamares.
-- Logo de demarrage (live et Limine) : pingouin, dessine par mksplash.py. PAS dans la construction en cours :
-  il faut RECONSTRUIRE avant la copie sur la cle.
-- sublime-text4 (depot nonfree Void), editeur par defaut (mimeapps.list).
-- Waterfox 6.7.9 (archive officielle, SHA512 fixe, build-extras.sh) remplace Firefox, navigateur par defaut et epingle.
-  PAS DE MISE A JOUR AUTOMATIQUE : paquet local ; pour mettre a jour, changer wv et w512 dans build-extras.sh.
-- Conky Manager 2 (zcot, commit e718518, conky-src/) compile en paquet local ; 7za -> 7zip.
-- .fonts -> /usr/share/fonts/lesbin ; .icons -> Bibata-Modern-Amber, curseur par defaut.
-- screen/ : reglages Nemo dans 90_void-deb.gschema.override ; disposition bureau dans etc/skel/.config/nemo/desktop-metadata
-  (curseurs de grille lus ~100/100 sur la photo).
-- Scripts : NEMO-MAKE-EXE -> action Nemo systeme. NEMO-DESKTOP-FONT -> lesbin-desktop-font (textes russes passes en anglais),
-  integre dans Customize (lien), Cinnamon Settings > Desktop et > Font Selection, clic droit bureau, menu.
-  lesbin-font-integrate refait l'integration a chaque demarrage (rc.local), car les mises a jour l'ecrasent.
-- Corbeille sur le bureau : trash-icon-visible=true.
-- Depot GitHub prive : Vespide/LesBin (arbre git : ~/void-build/lesbin-git). ISO non versionnee.
+CURRENT ISO: lesbin-x86_64.iso (3080978432 bytes), not stored in this repository
+SHA256 922d1bf0f3c7d63af16c9d2bc24390755700394e068101e117615eb693839044
+Ventoy key: LesBin copied on 2026-12-01, read back (iflag=direct), SHA256 matches. Build 8 removed from the key.
 
-SUITE IMMEDIATE
-1. Construction intermediaire (sert au test VM ; ancien logo de demarrage) : ~/void-build/build.log doit contenir VMBUILD_EXIT=0. 1er essai echoue : controle ldd trop strict sur libxul (corrige).
-2. Extraire l'ISO : debugfs -R "dump /root/lesbin-x86_64.iso ..." vm.raw ; SHA256.
-3. Test VM : live, icone, Customize, Settings, Waterfox, Sublime, Conky Manager, corbeille, curseur ; puis installation + Limine.
-4. Cle Ventoy : REMPLACER l'essai 8 par LesBin, ACCORD DONNE le 2026-12-01. Essai 8 relu sur la cle et dans /1800 :
-   SHA256 f2bb1b03... identiques. Cle = label Ventoy (sdd1 ce jour, la lettre change). Relire avec iflag=direct.
-   .Trash-1000 : ne pas vider ni restaurer sans accord.
-   Copier UNIQUEMENT l'ISO reconstruite avec le pingouin au demarrage (pas l'ISO intermediaire).
-5. Mettre a jour ce fichier, sources/, depot.
+CONTENTS
+- Renamed LesBin: os-release (ID=void kept for compatibility), issue, live/installed host name, GRUB/isolinux, Calamares,
+  Limine, EFI entry, ISO label LESBIN_LIVE. Internal void-deb paths unchanged.
+- Menu logo: the wallpaper penguin redrawn as SVG in trans flag colours (mkicon.py), also the Calamares logo.
+- Boot logo (live and Limine): same penguin, drawn by mksplash.py.
+- sublime-text4 (Void nonfree repository), default editor (mimeapps.list).
+- Waterfox 6.7.9 (official archive, pinned SHA512, build-extras.sh) replaces Firefox, default browser, pinned.
+  NO AUTOMATIC UPDATE: local package; to update it, change wv and w512 in build-extras.sh and the file name in build-in-void.sh.
+- Conky Manager 2 (zcot, commit e718518, conky-src/) built as a local package; 7za -> 7zip.
+- Fonts in /usr/share/fonts/lesbin; Bibata-Modern-Amber is the default cursor.
+- Nemo settings from the screenshots: 90_void-deb.gschema.override; desktop layout: etc/skel/.config/nemo/desktop-metadata.
+- Scripts: NEMO-MAKE-EXE is a system Nemo action. NEMO-DESKTOP-FONT is lesbin-desktop-font (labels translated from Russian),
+  integrated in Customize, Settings > Desktop and > Font Selection, desktop right-click and the menu.
+  lesbin-font-integrate restores it at every boot (rc.local), because updates overwrite it.
+- Trash on the desktop.
 
-NON TESTE (reporte) : PC reel, vraie imprimante, NVIDIA, son, Wi-Fi, Steam, deb-install, resultats essais 7/8 sur PC reel.
-RECONSTRUIRE : ~/void-build : mkvm.sh puis run.sh. NE PAS lancer prep.sh. Sources de travail : src/work-ov.
-PC REEL : UEFI, Secure Boot desactive. Ne pas ecraser nvme0n1p3 ni sda2. "Remplacer une partition", jamais "Effacer le disque".
-RETOUR ARRIERE : void-deb-steam-cinnamon-x86_64.iso (essai 8).
+TESTED IN A VM
+Final ISO: GRUB (UEFI) and isolinux (BIOS) show the penguin; in UEFI: live, full installation, Limine, login, desktop.
+Intermediate ISO (same contents, only the boot logo differs), UEFI live: Waterfox, Sublime on a .txt, Conky Manager 2, fonts,
+ cursor, trash, Customize, Desktop Font link, font applied, Make file as exe. test.sh OK.
+NOT TESTED: live and installation of the final ISO in BIOS mode, booting from Ventoy, real hardware (NVIDIA, sound, Wi-Fi,
+ printer), Steam, deb-install, a Conky widget on screen, clicking the Settings > Desktop / Font Selection buttons, dual boot.
+
+KNOWN, NOT CHANGED
+- Blurry logo in Calamares (64 px SVG scaled up). Live menu text overlaps the penguin; the isolinux countdown is hard to read
+  on the white stripe. Partition labels "void"/VOIDBOOT and the "Welcome to Void!" boot message.
+- LightDM login screen still in light Adwaita. Waterfox has no automatic update.
+- Fonts may be under commercial licences (AvantGarde LT, GE Inspira): remove them before publishing anything.
+
+TO DO
+[ ] Boot LesBin from Ventoy on the PC (Secure Boot off), live first
+[ ] Real hardware results (sound, Wi-Fi, nvidia-smi, Super+Space)
+[ ] Step 3: octoxbps, gnome-software + Flatpak, timeshift, gparted, slick-greeter, plymouth
+
+REBUILD: mkvm.sh then run.sh (15 min) in the build folder. Do NOT run prep.sh.
+REAL PC: UEFI, Secure Boot off. Use "Replace a partition", never "Erase disk".
+ROLLBACK: build 8 ISO (void-deb-steam-cinnamon-x86_64.iso).
