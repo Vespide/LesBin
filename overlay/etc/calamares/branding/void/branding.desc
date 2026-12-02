@@ -17,12 +17,12 @@ strings:
   bootloaderEntryName: "LesBin"
 images:
   productIcon: "logo.svg"
-  productLogo: "logo.svg"
-  productWelcome: "logo.svg"
+  productLogo: "installer.svg"
+  productWelcome: "installer.svg"
 style:
-  SidebarBackground: "#22302a"
+  SidebarBackground: "#2a3344"
   SidebarText: "#ffffff"
-  SidebarTextCurrent: "#22302a"
-  SidebarBackgroundCurrent: "#8fce9f"
-slideshow: [ "logo.svg" ]
+  SidebarTextCurrent: "#ffffff"
+  SidebarBackgroundCurrent: "#cd7ebf"
+slideshow: [ "installer.png" ]
 slideshowAPI: 1

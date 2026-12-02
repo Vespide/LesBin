@@ -19,6 +19,8 @@ for m in application/vnd.debian.binary-package application/x-deb; do
 	echo "$m=deb-install.desktop"
 done | { echo '[Default Applications]'; cat; } >> "$r/etc/xdg/mimeapps.list"
 ln -s /etc/sv/cupsd "$r/etc/runit/runsvdir/default/cupsd"
+# Void logos out of the icon chooser (noextract in xbps.d keeps them out after updates)
+rm -f "$r"/usr/share/icons/hicolor/*/apps/void-logo*
 chroot "$r" gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 chroot "$r" glib-compile-schemas /usr/share/glib-2.0/schemas
 # the installer copies the live system: drop live-only sshd and autologin from the target

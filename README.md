@@ -40,4 +40,5 @@ Conky Manager 2 (GPL-3) from `conky-src/`. Archives are checked against pinned c
 void-mklive 92e580a90a5e806649f95b772650f03a598c9f35, xdeb v1.5 (MIT), distrobox 1.8.2.6 (GPL-3).
 `./test.sh`: self-checks for deb-install, limine-update and lesbin-font-integrate.
 `mkicon.py` draws the penguin icon, `mksplash.py` the boot logos.
+`logo/` holds the menu icon variants (penguin, hexagon, hexagon with outline; the outlined one is the default menu icon), the installer logo (`generer-logo-installateur.py`) and `choisir-logo.sh simple|hex|hex-lisere [tree]` to change the menu icon of the next build.
 `script/`: the original scripts (labels translated). `vm/`: helpers used to build and test in QEMU.
