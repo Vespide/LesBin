@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Conky LesBin
+Exec=conky -c /usr/share/lesbin/control/light-conky.conf
+OnlyShowIn=X-Cinnamon;

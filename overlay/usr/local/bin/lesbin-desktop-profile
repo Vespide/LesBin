@@ -1,0 +1,48 @@
+#!/bin/sh
+# Le profil est local à l'utilisateur. Les processus déjà lancés se terminent à la déconnexion.
+set -eu
+[ "$(id -u)" -ne 0 ] || { echo "Profil réservé à une session utilisateur." >&2; exit 1; }
+conf=${XDG_CONFIG_HOME:-"$HOME/.config"}
+state="$conf/lesbin/desktop"
+start="$conf/autostart"
+effect=org.cinnamon
+target="$start/conky.desktop"
+owned="$start/lesbin-light-conky.desktop"
+switch=${1-}
+case $switch in
+	leger)
+		[ ! -e "$state/active" ] || exit 0
+		[ ! -e "$owned" ] || { echo "Un lanceur de profil existe déjà." >&2; exit 1; }
+		umask 077
+		mkdir -p "$state" "$start"
+		gsettings get "$effect" desktop-effects > "$state/desktop-effects"
+		if [ -f "$target" ]; then
+			cp -- "$target" "$state/conky.desktop"
+			printf '%s\n' original > "$state/origine"
+		else
+			printf '%s\n' absent > "$state/origine"
+		fi
+		: > "$state/active"
+		trap '"$0" standard >/dev/null 2>&1 || :' EXIT
+		printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Conky' 'Hidden=true' > "$target"
+		cp /usr/share/lesbin/control/light-conky.desktop "$owned"
+		gsettings set "$effect" desktop-effects false
+		trap - EXIT
+		printf '%s\n' 'Profil léger activé. Reconnecte-toi pour comparer le démarrage.'
+		;;
+	standard)
+		[ -f "$state/active" ] || exit 0
+		gsettings set "$effect" desktop-effects "$(cat "$state/desktop-effects")"
+		case $(cat "$state/origine") in
+			original) cp -- "$state/conky.desktop" "$target" ;;
+			absent) rm -f -- "$target" ;;
+			*) exit 1 ;;
+		esac
+		rm -f -- "$owned" "$state/active"
+		printf '%s\n' 'Profil standard restauré.'
+		;;
+	état|etat)
+		if [ -f "$state/active" ]; then printf '%s\n' léger; else printf '%s\n' standard; fi
+		;;
+	*) printf '%s\n' 'Usage : lesbin-desktop-profile leger|standard|etat' >&2; exit 2 ;;
+esac
