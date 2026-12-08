@@ -12,7 +12,7 @@ from pathlib import Path
 from common import Error, atomic_json
 from system import available, driver_inventory, installed
 
-GE_VERSION = re.compile(r'GE-Proton[0-9]+-[0-9]+(?:-[a-zA-Z0-9.]+)?\Z')
+GE_VERSION = re.compile(r'GE-Proton[0-9]+-[0-9]+(?:-[a-zA-Z0-9._-]+)?\Z')
 PROFILES = {'standard': (False, False), 'jeu': (True, False), 'fenêtré': (True, True)}
 
 
@@ -54,8 +54,11 @@ def configure(profile, gamemode, gamescope, width, height):
 
 
 def import_proton(source, expected):
-    if not re.fullmatch(r'[0-9a-f]{64}', expected):
-        raise Error('Une empreinte SHA‑256 officielle est requise.')
+    fields = expected.strip().split(maxsplit=1)
+    token = fields[0].lower() if fields else ''
+    if not re.fullmatch(r'(?:[0-9a-f]{64}|[0-9a-f]{128})', token):
+        raise Error('Une empreinte officielle SHA‑512 ou SHA‑256 est requise.')
+    algorithm = 'sha512' if len(token) == 128 else 'sha256'
     source = Path(source)
     parts = proton_directory()
     parts.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -67,8 +70,8 @@ def import_proton(source, expected):
                 raise Error('Archive Proton trop grande.')
             shutil.copyfileobj(provided, copy)
         with local.open('rb') as data:
-            if hashlib.file_digest(data, 'sha256').hexdigest() != expected:
-                raise Error('SHA‑256 de la distribution Proton différent.')
+            if hashlib.file_digest(data, algorithm).hexdigest() != token:
+                raise Error('Empreinte de la distribution Proton différente.')
         with tarfile.open(local, 'r:gz') as archive:
             members = archive.getmembers()
             names = {Path(member.name).parts[0] for member in members if Path(member.name).parts}

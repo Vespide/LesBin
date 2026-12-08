@@ -1,4 +1,7 @@
+import hashlib
+import io
 import os
+import tarfile
 import subprocess
 import sys
 import tempfile
@@ -168,11 +171,26 @@ class GamingTests(unittest.TestCase):
             with self.assertRaises(common.Error):
                 gaming.settings('jeu',False,False,bad,720)
 
+    def test_import_official_sha512_format(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_DATA_HOME': folder}):
+            src = Path(folder)/'archive.tar.gz'
+            version = 'GE-Proton11-17-x86_64'
+            with tarfile.open(src, 'w:gz') as archive:
+                for name in ('compatibilitytool.vdf', 'proton'):
+                    member = tarfile.TarInfo(f'{version}/{name}')
+                    member.size = 3
+                    archive.addfile(member, io.BytesIO(b'doc'))
+            digest = hashlib.sha512(src.read_bytes()).hexdigest()
+            self.assertEqual(gaming.import_proton(src, f'{digest} archive.tar.gz'), version)
+            self.assertTrue((gaming.proton_directory()/version/'proton').is_file())
+            with self.assertRaises(common.Error):
+                gaming.import_proton(src, digest)
+
     def test_refuses_bad_proton_sha(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_DATA_HOME': folder}):
             src = Path(folder)/'archive.tar.gz'
             src.write_bytes(b'archive')
-            with self.assertRaisesRegex(common.Error,'SHA'):
+            with self.assertRaisesRegex(common.Error,'Empreinte'):
                 gaming.import_proton(src,'0'*64)
 
 

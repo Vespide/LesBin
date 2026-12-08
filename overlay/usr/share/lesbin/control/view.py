@@ -259,7 +259,7 @@ class Page:
                  self.button('Tester Vulkan', lambda: self.run([*USER, 'diagnostic', 'vulkan'])))
         archive = Gtk.FileChooserButton.new('Archive Proton-GE', Gtk.FileChooserAction.OPEN)
         self.row('Proton-GE', archive)
-        checksum = self.field('SHA‑256 publié')
+        checksum = self.field('Empreinte SHA‑512 ou SHA‑256 publiée')
         self.row('', self.button('Importer la version', lambda: self.run(
             [*USER, 'proton', archive.get_filename(), checksum.get_text()]) if archive.get_filename() else
             self.append('Choisir l’archive de la distribution.')))
