@@ -39,15 +39,15 @@ chmod +x "$t/bin/"*
 : > "$t/fail"; ! "$di" "$t/-a b.deb"
 echo "test.sh: OK"
 # limine-update: newest kernel first, kernels without initramfs skipped, Windows listed, /EFI/boot and ourselves not
-b="$t/boot"; mkdir -p "$b/efi/EFI/Microsoft/Boot" "$b/efi/EFI/boot" "$b/efi/EFI/limine"
-for f in "$b/efi/EFI/Microsoft/Boot/bootmgfw.efi" "$b/efi/EFI/boot/shimx64.efi" "$b/efi/EFI/limine/grubx64.efi" \
+b="$t/boot"; mkdir -p "$b/efi/EFI/Microsoft/Boot" "$b/efi/EFI/boot" "$b/efi/lesbin"
+for f in "$b/efi/EFI/Microsoft/Boot/bootmgfw.efi" "$b/efi/EFI/boot/shimx64.efi" "$b/efi/lesbin/limine.efi" \
 	"$b/vmlinuz-6.9.1_1" "$b/initramfs-6.9.1_1.img" "$b/vmlinuz-6.18.66_1" "$b/initramfs-6.18.66_1.img" "$b/vmlinuz-6.20.0_1"; do echo x > "$f"; done
 printf '#!/bin/sh\necho /dev/z1 c12a7328-f81f-11d2-ba4b-00a0c93ec93b abcd\n' > "$t/bin/lsblk"
 printf '#!/bin/sh\necho "%s/efi"\n' "$b" > "$t/bin/findmnt"; chmod +x "$t/bin/"*
 printf 'FIRMWARE=uefi\nCMDLINE="root=UUID=1 ro"\nCONF=%s/c\nKPATH="guid(k)"\nBOOT=%s\n' "$b" "$b" > "$t/def"
 lu="$here/overlay/usr/local/sbin/limine-update"
 LIMINE_DEFAULT="$t/def" "$lu"
-[ "$(grep '^/' "$b/c" | tr '\n' ,)" = "/LesBin 6.18.66_1,/LesBin 6.9.1_1,/Windows," ]
+[ "$(grep '^/' "$b/c" | tr '\n' ,)" = "/LesBin 0.15 6.18.66_1,/LesBin 0.15 6.9.1_1,/Windows," ]
 grep -q 'path: guid(abcd):/EFI/Microsoft/Boot/bootmgfw.efi$' "$b/c"
 cp "$b/c" "$t/old"; rm "$b"/initramfs-*
 ! LIMINE_DEFAULT="$t/def" "$lu" 2>/dev/null; cmp "$b/c" "$t/old"
