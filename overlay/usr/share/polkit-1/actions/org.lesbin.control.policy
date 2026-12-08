@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<policyconfig>
+  <vendor>LesBin</vendor>
+  <action id="org.lesbin.control.savepoints">
+    <description>Manage system savepoints</description>
+    <description xml:lang="fr">Gérer les points de restauration</description>
+    <message>Manage system savepoints</message>
+    <message xml:lang="fr">Gérer les points de restauration</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/savepoints</annotate>
+  </action>
+  <action id="org.lesbin.control.kernel">
+    <description>Manage LesBin kernels</description>
+    <description xml:lang="fr">Gérer les noyaux LesBin</description>
+    <message>Manage LesBin kernels</message>
+    <message xml:lang="fr">Gérer les noyaux LesBin</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/kernel</annotate>
+  </action>
+  <action id="org.lesbin.control.limine">
+    <description>Configure Limine</description>
+    <description xml:lang="fr">Configurer Limine</description>
+    <message>Configure Limine</message>
+    <message xml:lang="fr">Configurer Limine</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/limine</annotate>
+  </action>
+  <action id="org.lesbin.control.driver">
+    <description>Manage graphics drivers</description>
+    <description xml:lang="fr">Gérer les pilotes graphiques</description>
+    <message>Manage graphics drivers</message>
+    <message xml:lang="fr">Gérer les pilotes graphiques</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/driver</annotate>
+  </action>
+  <action id="org.lesbin.control.gaming">
+    <description>Install gaming packages</description>
+    <description xml:lang="fr">Installer les paquets gaming</description>
+    <message>Install gaming packages</message>
+    <message xml:lang="fr">Installer les paquets gaming</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/gaming</annotate>
+  </action>
+</policyconfig>
