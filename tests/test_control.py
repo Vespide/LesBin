@@ -120,7 +120,7 @@ class SavepointTests(unittest.TestCase):
                 'boot/initramfs-X.img': b'initramfs-initial',
                 'efi/lesbin/limine.conf': b'initial',
                 'efi/EFI/Microsoft/bootmgfw.efi': b'autre-systeme',
-                'home/test/privé': b'données-utilisateur',
+                'home/test/privé': 'données-utilisateur'.encode(),
             }
             for name, value in fixtures.items():
                 file = target/name
@@ -139,15 +139,15 @@ class SavepointTests(unittest.TestCase):
                 self.assertEqual(savepoints.catalogue()[0]['id'], identifier)
                 (target/'etc/test.conf').write_bytes(b'changement')
                 (target/'boot/vmlinuz-X').write_bytes(b'nouveau-noyau')
-                (target/'boot/vmlinuz-Y').write_bytes(b'plus-récent')
-                (target/'home/test/privé').write_bytes(b'personnel-conservé')
-                (target/'efi/EFI/Microsoft/bootmgfw.efi').write_bytes(b'chargeur-conservé')
+                (target/'boot/vmlinuz-Y').write_bytes('plus-récent'.encode())
+                (target/'home/test/privé').write_bytes('personnel-conservé'.encode())
+                (target/'efi/EFI/Microsoft/bootmgfw.efi').write_bytes('chargeur-conservé'.encode())
                 savepoints.restore(target, savepoints.point(identifier))
                 self.assertEqual((target/'etc/test.conf').read_bytes(), fixtures['etc/test.conf'])
                 self.assertEqual((target/'boot/vmlinuz-X').read_bytes(), fixtures['boot/vmlinuz-X'])
                 self.assertFalse((target/'boot/vmlinuz-Y').exists())
-                self.assertEqual((target/'home/test/privé').read_bytes(), b'personnel-conservé')
-                self.assertEqual((target/'efi/EFI/Microsoft/bootmgfw.efi').read_bytes(), b'chargeur-conservé')
+                self.assertEqual((target/'home/test/privé').read_bytes(), 'personnel-conservé'.encode())
+                self.assertEqual((target/'efi/EFI/Microsoft/bootmgfw.efi').read_bytes(), 'chargeur-conservé'.encode())
                 savepoints.retain(1)
                 savepoints.remove(identifier)
                 self.assertEqual(savepoints.catalogue(), [])
