@@ -1,0 +1,1 @@
+#aboutButton { color: #ffffff; qproperty-icon: url("/etc/calamares/branding/void/about.svg"); }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install LesBin
+Name[fr]=Installer LesBin
+Exec=sudo -E env GTK_THEME=Adwaita calamares
+Icon=/etc/calamares/branding/void/logo.svg
+Terminal=false
+Categories=System;

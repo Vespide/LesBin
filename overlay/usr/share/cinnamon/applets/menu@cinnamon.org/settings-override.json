@@ -1,0 +1,14 @@
+{
+    "menu-icon": {
+        "override-props": true,
+        "default": "lesbin-penguin-hex-lisere",
+        "default_icon": "lesbin-penguin-hex-lisere",
+        "icon_categories": [
+            {
+                "name": "LesBin",
+                "icons": ["lesbin-penguin", "lesbin-penguin-hex", "lesbin-penguin-hex-lisere"]
+            }
+        ],
+        "default_category": "LesBin"
+    }
+}

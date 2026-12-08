@@ -1,0 +1,7 @@
+#!/bin/sh
+# Starts a preset of WebApp Manager: lesbin-webapp CODENAME ICON URL. Same profile folder and options as WebApp Manager,
+# but the profile is created on first use, as /etc/skel cannot hold absolute home paths.
+set -eu
+p=$HOME/.local/share/ice/firefox/$1
+[ -d "$p" ] || { mkdir -p "${p%/*}"; cp -r "${WAM:-/usr/share/webapp-manager}/firefox/profile" "$p.new"; mv "$p.new" "$p"; }
+XAPP_FORCE_GTKWINDOW_ICON=$2 exec waterfox --class "WebApp-$1" --name "WebApp-$1" --profile "$p" --no-remote "$3"

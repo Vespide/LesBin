@@ -1,0 +1,67 @@
+#!/bin/sh
+# Runs chrooted in the freshly installed system (Calamares shellprocess).
+set -eu
+# Calamares writes fr_FR.utf8, Void's locale list says fr_FR.UTF-8
+sed -i 's/\.utf8$/.UTF-8/' /etc/locale.conf
+lang=$(sed -n 's/^LANG=//p' /etc/locale.conf | tr -d '"'); : "${lang:=C.UTF-8}"
+for l in $(sed -n 's/^L[A-Z_]*=//p' /etc/locale.conf | tr -d '"' | sort -u); do
+	sed -i "/^#${l} /s/^#//" /etc/default/libc-locales
+done
+grep -q "^${lang} " /etc/default/libc-locales || [ "$lang" = C.UTF-8 ]
+xbps-reconfigure -f glibc-locales
+# Calamares writes vconsole.conf, Void reads rc.conf
+map=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d '"')
+[ -z "$map" ] || sed -i "s|^#*KEYMAP=.*|KEYMAP=$map|" /etc/rc.conf
+# Cinnamon: chosen layout first, then the other of us/fr (Super+Space switches)
+f=/usr/share/glib-2.0/schemas/90_void-deb.gschema.override
+opt() { sed -n "s/.*\"$1\" *\"\([^\"]*\)\".*/\1/p" /etc/X11/xorg.conf.d/00-keyboard.conf | head -1; }
+l=$(opt XkbLayout | cut -d, -f1); v=$(opt XkbVariant | cut -d, -f1); l=${l:-us}
+other=us; [ "$l" != us ] || other=fr
+sed -i "s|^sources=.*|sources=[('xkb', '$l${v:++$v}'), ('xkb', '$other')]|" "$f"
+glib-compile-schemas /usr/share/glib-2.0/schemas
+# fresh machine id (Calamares' machineid module needs systemd)
+rm -f /etc/machine-id /var/lib/dbus/machine-id
+mkdir -p /var/lib/dbus; dbus-uuidgen --ensure=/etc/machine-id; ln -s /etc/machine-id /var/lib/dbus/machine-id
+# live-only pieces
+rm -f /etc/runit/runsvdir/default/sshd /etc/motd /usr/sbin/void-installer /usr/bin/void-installer \
+	/etc/xdg/autostart/void-live-icon.desktop /usr/local/bin/void-live-icon
+# the live boot hook sets this, the pristine image does not
+sed -i 's/^#*user-session=.*/user-session=cinnamon/' /etc/lightdm/lightdm.conf
+printf 'LesBin \\r (\\l)\n\n' > /etc/issue
+passwd -l root
+kver=$(ls /usr/lib/modules | sort -V | tail -1)
+dracut --no-hostonly --add-drivers ahci --force "/boot/initramfs-$kver.img" "$kver"
+# mount -a follows the file order: /boot/efi must come after /boot
+awk '$2 == "/boot/efi" { last = $0; next } { print } END { if (last) print last }' /etc/fstab > /etc/fstab.new
+cat /etc/fstab.new > /etc/fstab; rm /etc/fstab.new
+# Limine instead of GRUB
+xbps-remove -y calamares grub-x86_64-efi grub-i386-efi grub
+rm -rf /boot/grub /etc/default/grub
+part=$(findmnt -nro SOURCE /boot); disk=$(lsblk -nrpo PKNAME "$part" | head -1)
+root=$(findmnt -nro UUID /); L=/usr/share/limine
+if [ -d /sys/firmware/efi ]; then
+	esp=$(findmnt -nro SOURCE /boot/efi); fw=uefi
+	mkdir -p /boot/efi/EFI/limine; cp $L/BOOTX64.EFI /boot/efi/EFI/limine/limine.efi
+	conf=/boot/efi/EFI/limine/limine.conf; kpath="guid($(lsblk -dnro PARTUUID "$part"))"
+else
+	fw=bios; mkdir -p /boot/limine; cp $L/limine-bios.sys /boot/limine/
+	conf=/boot/limine/limine.conf; kpath="boot()"
+fi
+cat > /etc/default/limine <<EOT
+# after a change: sudo limine-update
+FIRMWARE=$fw
+CMDLINE="root=UUID=$root ro loglevel=4"
+CONF=$conf
+KPATH="$kpath"
+EOT
+[ -n "$root" ] && [ "$kpath" != "guid()" ]
+limine-update
+# last, once everything it needs is on disk; EFI/boot is left to the other systems
+if [ $fw = uefi ]; then
+	efibootmgr -q -c -d "$(lsblk -nrpo PKNAME "$esp" | head -1)" -p "$(cat "/sys/class/block/${esp##*/}/partition")" \
+		-L "LesBin" -l '\EFI\limine\limine.efi'
+else
+	limine bios-install --uninstall-data-file=/var/lib/limine-mbr-backup "$disk"
+fi
+rm -rf /etc/calamares
+rm -f /usr/local/libexec/void-target-setup /usr/local/libexec/void-boot-check /usr/local/share/applications/void-install.desktop

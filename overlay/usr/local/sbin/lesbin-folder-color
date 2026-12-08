@@ -1,0 +1,6 @@
+#!/bin/sh
+# Papirus updates put the blue folders back: restore the saved color (papirus-folders keeps it). Runs at every boot.
+c=$(sed -n 's/^color=//p' "${KEEP:-/var/lib/papirus-folders/keep}" 2>/dev/null)
+[ -n "$c" ] || exit 0
+[ "$(readlink "${ICONS:-/usr/share/icons}/Papirus/48x48/places/folder.svg")" = "folder-$c.svg" ] && exit 0
+exec papirus-folders -u -R

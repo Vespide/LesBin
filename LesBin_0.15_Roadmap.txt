@@ -1,0 +1,90 @@
+LESBIN 0.15 — ROADMAP OFFICIELLE PROPOSÉE
+Control Center & Desktop Optimization Update
+
+OBJECTIF
+Développer une suite d'administration intégrée aux paramètres Cinnamon et alléger le bureau sans sacrifier la stabilité gaming ni la compatibilité logicielle de LesBin 0.14.
+
+SOCLE À PRÉSERVER
+- Void Linux x86-64 glibc, XBPS, runit (PID 1), Cinnamon 6.6 / Xorg, LightDM, Nemo, Muffin, PipeWire et WirePlumber.
+- Limine, limine-update, hooks noyaux, détection EFI et identité LesBin protégée lors des mises à jour.
+- Steam, Vulkan 32/64 bits, multilib, prise en charge NVIDIA 580 DKMS selon matériel et compatibilité noyau.
+- deb-install : Ubuntu 24.04 via Podman rootless et APT par défaut ; conversion .deb vers .xbps avec --native ; association Nemo.
+- Personnalisation, applications, agents IA et paquets locaux existants. Préserver leurs fonctionnalités, sans imposer leur démarrage permanent.
+- Construction void-mklive et installation Calamares.
+
+ARCHITECTURE PROPOSÉE
+Python/GTK3, modules Cinnamon Settings, backend commun avec validation stricte, journalisation indépendante de systemd et autorisations Polkit limitées par action. Interface non privilégiée ; opérations système dans des helpers dédiés. Afficher progression, erreurs et résultats réels. Pas de commandes arbitraires exécutées en root.
+
+1. DRIVER MANAGER
+[ ] Détecter le matériel PCI et les pilotes actifs.
+[ ] Identifier les pilotes NVIDIA, AMD et Intel compatibles avec le matériel et les dépôts disponibles.
+[ ] Installer, remplacer et désinstaller les pilotes avec aperçu des changements.
+[ ] Vérifier DKMS, headers, initramfs et modules du noyau cible.
+[ ] Vérifier OpenGL, Vulkan et bibliothèques multilib 32/64 bits.
+[ ] Préserver une configuration de secours ; ne pas supprimer un pilote fonctionnel sans validation.
+
+2. KERNEL MANAGER
+[ ] Afficher les noyaux installés, disponibles via XBPS et le noyau actif.
+[ ] Installer et supprimer les noyaux et gérer les headers correspondants.
+[ ] Interdire la suppression du noyau actif et du dernier noyau amorçable.
+[ ] Vérifier DKMS et initramfs avant de déclarer un noyau prêt.
+[ ] Actualiser Limine via les hooks existants et conserver un noyau de secours.
+
+3. LIMINE MANAGER
+[ ] Personnaliser fond d'écran, couleurs et résolution selon les capacités de la version installée.
+[ ] Régler délai de démarrage et entrée par défaut.
+[ ] Détecter les autres chargeurs EFI sans modifier leurs fichiers.
+[ ] Sauvegarder, valider et restaurer la configuration.
+[ ] Préserver les entrées existantes et la génération automatique via limine-update.
+
+4. GAMING TWEAKS
+[ ] Activer/désactiver GameMode.
+[ ] Configurer miniHud (remplace MangoHud dans la roadmap ; vérifier son implémentation réelle).
+[ ] Gérer les versions de Proton-GE sans écraser les installations utilisateur.
+[ ] Configurer Gamescope lorsque compatible.
+[ ] Vérifier Steam, Vulkan 32/64 bits, pilotes et multilib.
+[ ] Gérer des profils de performances réversibles, sans optimisation agressive par défaut.
+[ ] Tester le lancement de Steam et de jeux représentatifs avant/après mise à jour ; documenter les résultats et le matériel.
+
+5. SAVEPOINTS MANAGER
+[ ] Détecter le système de fichiers et le partitionnement réel.
+[ ] Si Btrfs : étudier Snapper, création manuelle et automatique avant opérations XBPS risquées.
+[ ] Afficher, restaurer et supprimer les points de restauration ; politique de rétention et espace disponible.
+[ ] Intégrer la récupération dans Limine si techniquement validée.
+[ ] Sauvegarder séparément /boot FAT et les fichiers EFI LesBin ; maintenir la cohérence noyau/initramfs/snapshot.
+[ ] Si ext4 : prévoir une alternative de sauvegarde/restauration vérifiée ; ne pas convertir automatiquement les partitions.
+[ ] Tester la restauration complète en VM avant de l'activer par défaut.
+
+6. CINNAMON OPTIMIZATION
+Constat Codex : Nemo 2,6 Gio de PSS, Cinnamon 232 Mio, bureau Nemo 34 Mio. Mesure unique, cause non établie. Aucun réglage modifié lors du relevé.
+[ ] Mesurer une session propre après deux minutes de repos : PSS, CPU au repos, temps jusqu'au bureau utilisable. Répéter dans des conditions identiques et consigner matériel, versions et méthode.
+[ ] Isoler Nemo : dossier local vide, dossier riche en miniatures, partage SMB ; tester extensions une par une (y compris personnalisées), mémoire avant navigation, après navigation et après fermeture.
+[ ] Comparer plusieurs instances Conky à un widget unique avec rafraîchissement moins fréquent.
+[ ] Tester séparément la réduction des effets Cinnamon ; mesurer les gains.
+[ ] Inventorier Docker, CUPS, SSH, Tailscale et les autres services/autostarts ; ne désactiver que les éléments non nécessaires après validation des usages.
+[ ] Formaliser un profil léger dans un compte séparé ; versionner réglages Cinnamon/Nemo, autostarts et services runit.
+[ ] Vérifier réseau, SMB, son, périphériques, impression si utilisée, agents IA, intégration .deb et gaming.
+[ ] Intégrer uniquement les réglages dont le bénéfice est reproductible et sans régression ; conserver une option de retour au profil standard.
+Documentation runit : https://docs.voidlinux.org/config/services/index.html
+
+ORDRE DE DÉVELOPPEMENT
+0. Audit du dépôt et mesures de référence Nemo/Cinnamon (premier chantier concret).
+1. Backend commun et Savepoints ; tester la récupération.
+2. Kernel Manager puis Limine Manager.
+3. Driver Manager.
+4. Gaming Tweaks.
+5. Finaliser le profil Cinnamon léger (les investigations peuvent avancer en parallèle).
+6. Intégration ISO, tests, documentation et publication candidate.
+
+VALIDATION DE LA 0.15
+[ ] Build ISO réussi, journaux conservés, SHA-256 et manifeste de paquets.
+[ ] Démarrage live et installation Calamares en VM UEFI ; BIOS si supporté, sinon limitation documentée.
+[ ] Redémarrage du système installé, session Cinnamon, runit, réseau, audio et périphériques.
+[ ] Cinq modules visibles et fonctionnels ; tests des permissions, annulations, erreurs et protections.
+[ ] Tests de récupération, noyaux, Limine et pilotes ; tests GPU physiques si matériel disponible.
+[ ] Tests des deux modes .deb sur paquets de confiance compatibles ; aucune promesse de compatibilité universelle.
+[ ] Comparatif Cinnamon/Nemo avant/après, mesures répétées et résultats gaming sans régression observée.
+[ ] Documentation utilisateur, limitations connues et changelog.
+
+HORS PÉRIMÈTRE
+LesPkg universel et LesAI système avancé restent pour les versions suivantes. Les noms, choix Btrfs/Snapper et architecture backend sont des propositions à confirmer dans le dépôt. Ne pas annoncer de gains ou de compatibilité matérielle non mesurés.

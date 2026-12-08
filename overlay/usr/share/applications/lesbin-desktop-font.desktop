@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop Font
+Name[fr]=Police du bureau
+Exec=lesbin-desktop-font
+Icon=cs-fonts
+Categories=Settings;
+MimeType=x-scheme-handler/lesbin-font;

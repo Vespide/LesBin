@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=Gmail
+Comment=Web App
+Exec=lesbin-webapp Gmail1005 lesbin-webapp-gmail https://mail.google.com/
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=lesbin-webapp-gmail
+Categories=GTK;WebApps;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-Gmail1005
+StartupNotify=true
+X-WebApp-Browser=Waterfox
+X-WebApp-URL=https://mail.google.com/
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true

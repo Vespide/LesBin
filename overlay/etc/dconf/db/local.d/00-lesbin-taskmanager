@@ -1,0 +1,8 @@
+# Ctrl+Shift+Esc: a custom shortcut is a relocatable schema, which a gschema override cannot set
+[org/cinnamon/desktop/keybindings]
+custom-list=['custom0']
+
+[org/cinnamon/desktop/keybindings/custom-keybindings/custom0]
+name='Task Manager'
+command='gnome-terminal --title=btop++ --geometry=120x36 -- btop'
+binding=['<Primary><Shift>Escape']

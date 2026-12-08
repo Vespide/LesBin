@@ -1,0 +1,2 @@
+claude-src/claude-code.tar.xz filter=lfs diff=lfs merge=lfs -text
+icons-src/icon-packs.tar.xz filter=lfs diff=lfs merge=lfs -text

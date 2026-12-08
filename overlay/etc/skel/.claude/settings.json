@@ -1,0 +1,28 @@
+{
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "lua-lsp@claude-plugins-official": true,
+    "claude-slim@claude-slim-isole": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "claude-slim-isole": {
+      "source": {
+        "source": "directory",
+        "path": "/opt/lesbin-claude/claude-slim"
+      }
+    }
+  },
+  "theme": "dark"
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Conky
+Exec=sh -c "exec sh \\"\\$HOME/.conky/conky-startup.sh\\""
+NoDisplay=false
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,4 @@
+#!/bin/sh
+# System copy: no self-update. "claude install" puts an auto-updating copy in ~/.local/bin, which comes first in PATH.
+export CLAUDE_CODE_PLUGIN_SEED_DIR=/opt/lesbin-claude/seed DISABLE_AUTOUPDATER=1
+exec /opt/lesbin-claude/claude "$@"

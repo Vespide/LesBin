@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keep the terminal open so the result can be read.
+deb-install "$@"; s=$?
+printf "\n[exit %s] Enter to close... " "$s"; read -r _

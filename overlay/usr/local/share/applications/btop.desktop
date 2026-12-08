@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Task Manager (btop++)
+GenericName=System Monitor
+Comment=Processes, CPU, memory, disks and network
+Exec=gnome-terminal --title=btop++ --geometry=120x36 -- btop
+Icon=btop
+Terminal=false
+StartupNotify=true
+Categories=System;Monitor;
+Keywords=task;manager;system;monitor;process;btop;

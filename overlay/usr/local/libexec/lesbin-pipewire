@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts PipeWire before the rest of the session: csd-media-keys gives up for good (dead volume keys) when there is no sound server yet.
+setsid pipewire >/dev/null 2>&1 </dev/null &
+i=0
+until pactl info >/dev/null 2>&1 || [ $i -ge 30 ]; do sleep 0.1; i=$((i + 1)); done

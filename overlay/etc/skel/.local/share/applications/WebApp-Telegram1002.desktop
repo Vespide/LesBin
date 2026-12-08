@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=Telegram
+Comment=Web App
+Exec=lesbin-webapp Telegram1002 lesbin-webapp-telegram https://web.telegram.org/
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=lesbin-webapp-telegram
+Categories=GTK;WebApps;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-Telegram1002
+StartupNotify=true
+X-WebApp-Browser=Waterfox
+X-WebApp-URL=https://web.telegram.org/
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true
