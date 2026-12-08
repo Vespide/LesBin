@@ -1,0 +1,134 @@
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest.mock import patch
+
+REPO = Path(__file__).resolve().parents[1]
+HELPERS = REPO/'overlay/usr/libexec/lesbin'
+sys.path.insert(0, str(HELPERS))
+import common
+import dispatch
+import gaming
+import limine_control as limine
+import savepoints
+import system
+
+CONFIG = '''timeout: 5
+interface_branding: LesBin 0.15
+wallpaper: boot():/lesbin/splash.png
+
+/LesBin 0.15 libre
+    protocol: linux
+    path: guid(x):/lesbin/vmlinuz-X
+    module_path: guid(x):/lesbin/initramfs-X.img
+/Windows
+    protocol: efi
+    path: guid(y):/EFI/Microsoft/bootmgfw.efi
+'''
+
+
+class BootTests(unittest.TestCase):
+    def test_controls_preserve_entries(self):
+        new = limine.render(CONFIG, {'timeout': 8, 'default_entry': 'Windows',
+                                      'term_foreground': 'c0ffee', 'wallpaper_disabled': True})
+        self.assertIn('default_entry: 2', new)
+        self.assertIn('timeout: 8', new)
+        self.assertNotIn('wallpaper:', new)
+        self.assertEqual(new[new.index('/LesBin'):], CONFIG[CONFIG.index('/LesBin'):])
+        self.assertEqual(limine.entry_names(new), ['LesBin 0.15 libre', 'Windows'])
+
+    def test_invalid_key_and_injection(self):
+        for options in ({'shell': 'sh'}, {'timeout': 0}, {'timeout': True},
+                        {'term_foreground': 'ffffff\nprotocol: linux'},
+                        {'interface_resolution': '0x1'}, {'wallpaper_disabled': 1}):
+            with self.subTest(options=options), self.assertRaises(common.Error):
+                limine.render(CONFIG, options)
+
+    def test_cannot_remove_running_or_last_kernel(self):
+        for name, boot, current in [('linux6.18',['6.18.6_1','6.12.3_1'],'6.18.6_1'),
+                                    ('linux6.12',['6.12.3_1'],'6.18.6_1')]:
+            with self.assertRaises(common.Error):
+                system.kernel_guard(name, boot, current)
+        system.kernel_guard('linux6.12',['6.12.3_1','6.18.6_1'],'6.18.6_1')
+
+
+class PermissionsTests(unittest.TestCase):
+    def test_distinct_polkit_executables(self):
+        policies = ET.parse(REPO/'overlay/usr/share/polkit-1/actions/org.lesbin.control.policy')
+        seen = set()
+        for rule in policies.getroot().findall('action'):
+            annotate = rule.find('annotate')
+            self.assertEqual(annotate.attrib['key'], 'org.freedesktop.policykit.exec.path')
+            name = Path(annotate.text).name
+            self.assertNotIn(name, seen)
+            seen.add(name)
+            lines = (HELPERS/name).read_text().splitlines()
+            self.assertIn('python3 -I', lines[1])
+            self.assertTrue(lines[1].endswith(name+' "$@"'))
+            self.assertEqual(rule.findtext('defaults/allow_active'), 'auth_admin')
+            self.assertEqual(rule.findtext('defaults/allow_any'), 'no')
+        self.assertEqual(seen, set(dispatch.WRITERS))
+
+    def test_driver_absent_and_active_removal(self):
+        with patch.object(system, 'graphics', return_value=[]), self.assertRaises(common.Error):
+            system.driver_plan('install','nvidia')
+        with patch.object(system, 'graphics', return_value=[{'fabricant':'nvidia','pilote':'nvidia'}]):
+            with self.assertRaises(common.Error):
+                system.driver_plan('remove','nvidia')
+
+    def test_dry_run_and_savepoint_precede_xbps(self):
+        events = []
+        with patch.object(system, 'preview', side_effect=lambda *a: events.append('plan') or 'install'),              patch.object(savepoints, 'create', side_effect=lambda *a: events.append('savepoint')),              patch.object(system, 'perform', side_effect=lambda *a: events.append(a[0])):
+            system.transact(system.XBPS_INSTALL, ['linux6.18'], 'noyau')
+        self.assertEqual(events, ['plan','savepoint',system.XBPS_INSTALL])
+
+    def test_declined_savepoint_stops_xbps(self):
+        with patch.object(system, 'preview', return_value='install'),              patch.object(savepoints, 'create', side_effect=common.Error('test')),              patch.object(system, 'perform') as runner:
+            with self.assertRaises(common.Error):
+                system.transact(system.XBPS_INSTALL,['linux6.18'],'noyau')
+            runner.assert_not_called()
+
+
+class SavepointTests(unittest.TestCase):
+    def test_boot_backup_does_not_collect_other_systems(self):
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work)
+            expected = ('boot/vmlinuz-A', 'boot/initramfs-A.img', 'efi/lesbin/limine.efi',
+                        'efi/lesbin/limine.conf', 'boot-fat/limine/limine.conf')
+            unexpected = ('efi/EFI/Microsoft/bootmgfw.efi', 'boot-fat/mint/limine.conf')
+            for path in expected + unexpected:
+                item = target/path
+                item.parent.mkdir(parents=True, exist_ok=True)
+                item.write_bytes(b'local-fixture')
+            self.assertEqual(set(savepoints.boot_files(target)), set(expected))
+
+    def test_unsafe_id_refused_before_lookup(self):
+        for bad in ('..','../../etc', '/root', '20260101T222222Z-abcd123x'):
+            with self.assertRaises(common.Error):
+                savepoints.point(bad)
+
+
+class GamingTests(unittest.TestCase):
+    def test_profile_only_constructs_allowed_command(self):
+        with patch.object(gaming.shutil, 'which', return_value='/usr/bin/tool'):
+            self.assertEqual(gaming.settings('fenêtré',True,True,1280,720)['steam'],
+                             'gamemoderun gamescope -W 1280 -H 720 -- %command%')
+            self.assertEqual(gaming.settings('standard',False,False,1280,720)['steam'], '%command%')
+        for bad in ('12;sh', 2, True):
+            with self.assertRaises(common.Error):
+                gaming.settings('jeu',False,False,bad,720)
+
+    def test_refuses_bad_proton_sha(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_DATA_HOME': folder}):
+            src = Path(folder)/'archive.tar.gz'
+            src.write_bytes(b'archive')
+            with self.assertRaisesRegex(common.Error,'SHA'):
+                gaming.import_proton(src,'0'*64)
+
+
+if __name__ == '__main__':
+    unittest.main()
