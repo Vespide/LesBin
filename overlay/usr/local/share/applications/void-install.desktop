@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Install LesBin
-Name[fr]=Installer LesBin
-Exec=sudo -E env GTK_THEME=Adwaita calamares
+Name=Install LesBin 0.15
+Name[fr]=Installer LesBin 0.15
+Exec=sudo -E env GTK_THEME=Adwaita /usr/local/libexec/lesbin-install
 Icon=/etc/calamares/branding/void/logo.svg
 Terminal=false
 Categories=System;
