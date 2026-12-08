@@ -106,6 +106,52 @@ class SavepointTests(unittest.TestCase):
                 item.write_bytes(b'local-fixture')
             self.assertEqual(set(savepoints.boot_files(target)), set(expected))
 
+    def test_ext4_copy_and_restore_with_real_rsync(self):
+        with tempfile.TemporaryDirectory(dir='/2tb/anasoft/LesBin/0.15/build') as work:
+            folder = Path(work)
+            target = folder/'système-test'
+            points = folder/'points'
+            catalog = folder/'catalogue.json'
+            fixtures = {
+                'etc/os-release': b'VARIANT_ID=lesbin\n',
+                'etc/test.conf': b'valeur-initiale',
+                'var/db/xbps/pkgdb-0.38.plist': b'paquets-initiales',
+                'boot/vmlinuz-X': b'noyau-initial',
+                'boot/initramfs-X.img': b'initramfs-initial',
+                'efi/lesbin/limine.conf': b'initial',
+                'efi/EFI/Microsoft/bootmgfw.efi': b'autre-systeme',
+                'home/test/privé': b'données-utilisateur',
+            }
+            for name, value in fixtures.items():
+                file = target/name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(value)
+
+            def mounts(path, *, exact=False):
+                if Path(path) == target:
+                    return {'uuid': 'test-racine', 'fstype': 'ext4'}
+                if Path(path) == Path('/'):
+                    return {'uuid': 'live', 'fstype': 'overlay'}
+                return {}
+
+            with patch.object(savepoints, 'POINTS', points), patch.object(savepoints, 'CATALOG', catalog),                  patch.object(savepoints, 'mount', side_effect=mounts),                  patch.object(savepoints, 'guard_mounts'),                  patch.object(savepoints, 'boot_layout', return_value={'boot':'test-fat','efi':'test-esp'}):
+                identifier = savepoints.create('Vérification ext4', target)
+                self.assertEqual(savepoints.catalogue()[0]['id'], identifier)
+                (target/'etc/test.conf').write_bytes(b'changement')
+                (target/'boot/vmlinuz-X').write_bytes(b'nouveau-noyau')
+                (target/'boot/vmlinuz-Y').write_bytes(b'plus-récent')
+                (target/'home/test/privé').write_bytes(b'personnel-conservé')
+                (target/'efi/EFI/Microsoft/bootmgfw.efi').write_bytes(b'chargeur-conservé')
+                savepoints.restore(target, savepoints.point(identifier))
+                self.assertEqual((target/'etc/test.conf').read_bytes(), fixtures['etc/test.conf'])
+                self.assertEqual((target/'boot/vmlinuz-X').read_bytes(), fixtures['boot/vmlinuz-X'])
+                self.assertFalse((target/'boot/vmlinuz-Y').exists())
+                self.assertEqual((target/'home/test/privé').read_bytes(), b'personnel-conservé')
+                self.assertEqual((target/'efi/EFI/Microsoft/bootmgfw.efi').read_bytes(), b'chargeur-conservé')
+                savepoints.retain(1)
+                savepoints.remove(identifier)
+                self.assertEqual(savepoints.catalogue(), [])
+
     def test_unsafe_id_refused_before_lookup(self):
         for bad in ('..','../../etc', '/root', '20260101T222222Z-abcd123x'):
             with self.assertRaises(common.Error):
