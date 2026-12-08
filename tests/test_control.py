@@ -35,6 +35,13 @@ wallpaper: boot():/lesbin/splash.png
 
 
 class BootTests(unittest.TestCase):
+    def test_release_identity_matches_candidate(self):
+        data = (REPO/'lesbin-os-release').read_text().splitlines()
+        self.assertIn('ID=void', data)
+        self.assertIn('VARIANT_ID=lesbin', data)
+        self.assertIn('VERSION_ID="0.15"', data)
+        self.assertIn('PRETTY_NAME="LesBin 0.15"', data)
+
     def test_controls_preserve_entries(self):
         new = limine.render(CONFIG, {'timeout': 8, 'default_entry': 'Windows',
                                       'term_foreground': 'c0ffee', 'wallpaper_disabled': True})
