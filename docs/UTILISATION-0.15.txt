@@ -1,0 +1,69 @@
+LesBin 0.15 — Paramètres système
+================================
+
+Les cinq pages se trouvent dans Paramètres système Cinnamon, rubrique
+Administration. Elles sont aussi ouvrables par cinnamon-settings
+lesbin_savepoints, lesbin_kernel, lesbin_limine, lesbin_driver et lesbin_gaming.
+Le bouton Actualiser lit l'état du système. Les opérations sensibles
+affichent une confirmation et utilisent chacune une action Polkit dédiée.
+La sortie d'XBPS est visible pendant l'opération. Le journal administrateur
+est /var/lib/lesbin-control/private/operations.jsonl.
+
+Points de restauration
+Créer un point avec un libellé, puis utiliser le sélecteur pour le retrouver.
+Sur ext4, le point est une copie système locale par rsync. Sur une racine
+Btrfs, il utilise un snapshot en lecture seule. La sauvegarde enregistre à
+part les noyaux, les initramfs et les fichiers Limine LesBin sur les volumes
+FAT. Le dossier personnel, les répertoires d'exécution et le cache de paquets
+sont exclus. Les snapshots stockés sur la machine couvrent le retour arrière
+du système. Il faut une sauvegarde externe pour protéger les données contre
+la perte du disque.
+
+Les opérations XBPS lancées par les gestionnaires créent un point avant une
+mutation. La rétention se règle avec le nombre de points que l'on souhaite
+conserver. L'interface donne la procédure de restauration hors ligne. Les
+entrées de restauration dans Limine sont réservées à une future validation
+du démarrage de secours.
+
+Noyaux et pilotes
+Choisir un nom versionné dans Noyaux. Vérifier l'aperçu XBPS avant de lancer
+l'installation ou la suppression. Le noyau actif et le dernier noyau
+identifié comme amorçable sont protégés. Les hooks XBPS et Limine existants
+préparent le démarrage. NVIDIA DKMS exige des headers compatibles et une
+vérification d'état après l'installation du noyau.
+
+Pilotes présente les GPU PCI détectés, les pilotes actifs, les versions des
+paquets et les réglages Vulkan. Le chemin NVIDIA 580 est conservateur.
+Il suppose une compatibilité NVIDIA déjà démontrée par le pilote actif et
+la présence d'un noyau de secours. Les bibliothèques Mesa partagées et le
+pilote actif sont protégés contre le retrait dans l'interface.
+
+Limine
+Choisir une entrée existante, un délai, une résolution compatible avec le
+matériel et des couleurs au format indiqué. Le fond LesBin peut être masqué
+ou ajusté. La sauvegarde de la présentation permet de revenir aux réglages
+antérieurs en conservant les entrées actuellement générées. Les réglages
+de présentation sont appliqués par limine-update aux nouveaux menus.
+Les autres chargeurs EFI sont découverts par le générateur existant.
+
+Jeux
+Les profils construisent une ligne d'options Steam par jeu, terminée par
+%command%. Les boutons GameMode et Gamescope vérifient la présence de leurs
+outils. Les réglages sont réversibles par le profil standard. Le bouton
+miniHud appelle le configurateur quand il est installé. L'ISO de référence
+ne contient pas de distribution miniHud vérifiée.
+
+Pour Proton-GE, importer une archive officielle et son SHA-256 publié.
+Les fichiers sont stockés sous $XDG_DATA_HOME/lesbin-control/proton
+(~/.local/share par défaut). Démarrer Steam avec lesbin-steam pour ajouter
+ce dossier à la recherche des outils de compatibilité. Quitter une instance
+Steam déjà ouverte avant ce démarrage. Les outils et sauvegardes déjà
+présents dans l'arborescence Steam ne sont pas modifiés par l'import.
+
+Profil de bureau
+Dans un compte de test, lancer lesbin-desktop-profile leger, puis fermer
+et rouvrir la session. Le profil coupe les effets Cinnamon et remplace
+l'autostart Conky par un widget réglé à dix secondes. Lancer
+lesbin-desktop-profile standard puis rouvrir la session pour restaurer les
+réglages sauvegardés. Les services système et les autostarts hors Conky
+restent configurables indépendamment.

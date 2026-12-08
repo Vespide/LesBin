@@ -1,0 +1,13 @@
+LesBin 0.15 — Candidate locale
+
+- Ajout des cinq pages d'administration Cinnamon et d'un backend commun
+  avec validation, journal d'opérations et autorisations Polkit.
+- Ajout des sauvegardes système ext4 et snapshots Btrfs, des sauvegardes
+  FAT/EFI LesBin, et d'une restauration explicite depuis un média de secours.
+- Ajout des protections XBPS pour les noyaux et les pilotes, ainsi que des
+  réglages de présentation Limine compatibles avec le générateur existant.
+- Ajout des profils de lancement gaming, d'un inventaire Steam/Vulkan et
+  de l'import Proton-GE dans un répertoire géré séparément.
+- Ajout d'un profil Cinnamon/Conky utilisateur réversible.
+- Préparation de l'identité LesBin 0.15 et de la reconstruction du média
+  compatible avec les modes de démarrage de l'ISO 0.14.
