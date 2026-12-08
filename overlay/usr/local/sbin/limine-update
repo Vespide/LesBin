@@ -7,7 +7,7 @@ CMDLINE= CONF= KPATH= BOOT=/boot
 . "$cfg"
 name() { printf '%s' "$1" | tr -d '/\\#\n'; }
 out=$(mktemp); mnt=$(mktemp -d); trap 'rm -f "$out"; rmdir "$mnt"' EXIT
-printf 'timeout: 5\ninterface_branding: LesBin 0.14\n' > "$out"
+printf 'timeout: 5\ninterface_branding: LesBin 0.15\n' > "$out"
 # boot() is the partition Limine was started from, the one holding $CONF
 splash=/usr/share/void-deb/splash.png
 if [ -f "$splash" ] && cp "$splash" "${CONF%/*}/splash.png"; then
@@ -17,7 +17,7 @@ fi
 n=0
 for v in $(ls "$BOOT" | sed -n 's/^vmlinuz-//p' | sort -rV); do
 	[ -s "$BOOT/initramfs-$v.img" ] || continue
-	printf '\n/LesBin 0.14 %s\n    protocol: linux\n    path: %s/vmlinuz-%s\n    module_path: %s/initramfs-%s.img\n    cmdline: %s\n' \
+	printf '\n/LesBin 0.15 %s\n    protocol: linux\n    path: %s/vmlinuz-%s\n    module_path: %s/initramfs-%s.img\n    cmdline: %s\n' \
 		"$v" "$KPATH" "$v" "$KPATH" "$v" "$CMDLINE" >> "$out"
 	n=$((n+1))
 done
@@ -58,4 +58,5 @@ else
 	done
 fi
 # the new file replaces the old one only once fully written
+if [ -x /usr/libexec/lesbin/rewrite-limine ]; then /usr/libexec/lesbin/rewrite-limine "$out"; fi
 cp "$out" "$CONF.new"; sync "$CONF.new"; mv "$CONF.new" "$CONF"; sync

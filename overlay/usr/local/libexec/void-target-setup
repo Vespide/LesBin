@@ -27,7 +27,7 @@ rm -f /etc/runit/runsvdir/default/sshd /etc/motd /usr/sbin/void-installer /usr/b
 	/etc/xdg/autostart/void-live-icon.desktop /usr/local/bin/void-live-icon
 # the live boot hook sets this, the pristine image does not
 sed -i 's/^#*user-session=.*/user-session=cinnamon/' /etc/lightdm/lightdm.conf
-printf 'LesBin 0.14 \\r (\\l)\n\n' > /etc/issue
+printf 'LesBin 0.15 \\r (\\l)\n\n' > /etc/issue
 passwd -l root
 kver=$(ls /usr/lib/modules | sort -V | tail -1)
 dracut --no-hostonly --add-drivers ahci --force "/boot/initramfs-$kver.img" "$kver"
@@ -68,7 +68,7 @@ LIMINE_DEFAULT=/tmp/limine-install limine-update; rm /tmp/limine-install
 # last, once everything it needs is on disk; EFI/boot is left to the other systems
 if [ $fw = uefi ]; then
 	efibootmgr -q -c -d "$(lsblk -nrpo PKNAME "$esp" | head -1)" -p "$(cat "/sys/class/block/${esp##*/}/partition")" \
-		-L "LesBin 0.14" -l '\lesbin\limine.efi'
+		-L "LesBin 0.15" -l '\lesbin\limine.efi'
 else
 	limine bios-install --uninstall-data-file=/var/lib/limine-mbr-backup "$disk"
 fi
