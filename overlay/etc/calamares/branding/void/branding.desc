@@ -8,13 +8,13 @@ windowPlacement: center
 sidebar: widget
 navigation: widget
 strings:
-  productName: "LesBin"
-  shortProductName: "LesBin"
-  version: "1.0"
-  shortVersion: "1.0"
-  versionedName: "LesBin"
-  shortVersionedName: "LesBin"
-  bootloaderEntryName: "LesBin"
+  productName: "LesBin 0.14"
+  shortProductName: "LesBin 0.14"
+  version: "0.14"
+  shortVersion: "0.14"
+  versionedName: "LesBin 0.14"
+  shortVersionedName: "LesBin 0.14"
+  bootloaderEntryName: "LesBin 0.14"
 images:
   productIcon: "logo.svg"
   productLogo: "installer.svg"

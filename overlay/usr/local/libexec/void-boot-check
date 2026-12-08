@@ -1,14 +1,18 @@
 #!/bin/sh
 # Runs before any file is copied: refuses layouts Limine cannot boot. $1 = mounted target
 set -eu
-die() { echo "$*" >&2; exit 1; }
+# Calamares only shows stdout in its error dialog
+die() { echo "$*"; exit 1; }
 src=$(findmnt -nro SOURCE --mountpoint "$1/boot") || die "Limine : a FAT32 /boot partition is required (2 GiB advised)."
 [ "$(findmnt -nro FSTYPE --mountpoint "$1/boot")" = vfat ] || die "Limine : /boot must be FAT32."
 [ "$(df --output=avail -m "$1/boot" | tail -1)" -ge 400 ] || die "Limine : /boot has less than 400 MiB free."
 disk=$(lsblk -nrpo PKNAME "$src" | head -1); pt=$(lsblk -dnro PTTYPE "$disk")
 if [ -d /sys/firmware/efi ]; then
 	[ "$pt" = gpt ] || die "Limine : UEFI needs a GPT disk."
-	findmnt --mountpoint "$1/boot/efi" >/dev/null || die "Limine : an EFI partition mounted on /boot/efi is required."
+	# the EFI partition is either mounted on /boot/efi or is /boot itself
+	esp=$(findmnt -nro SOURCE --mountpoint "$1/boot/efi") || esp=$src
+	[ "$(blkid -p -o value -s PART_ENTRY_TYPE "$esp")" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b ] ||
+		die "Limine : the EFI system partition (flag boot/esp) must be mounted on /boot/efi, or be /boot itself."
 else
 	[ "$pt" = dos ] || die "Limine : BIOS mode needs an MBR (msdos) disk."
 	# replacing the MBR would make a Linux already on this disk unbootable
