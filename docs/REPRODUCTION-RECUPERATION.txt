@@ -49,3 +49,12 @@ d'amorçage et de la base XBPS. La restauration remplace les fichiers du
 système ciblé et conserve les données personnelles. Faire une sauvegarde
 externe de l'installation avant de restaurer un point. Si Limine présente
 plusieurs noyaux, utiliser le noyau de secours en cas d'échec du premier.
+
+Zstandard pour la conversion native des fichiers Debian
+Le build complet embarque le paquet XBPS zstd. Pour une reconstruction
+depuis le média 0.14, utiliser une racine XBPS isolée contenant une copie de
+la base pkgdb et des clés de cette image. Installer uniquement zstd depuis
+le dépôt Void signé dans cette racine, avec XBPS et ses contrôles de
+signatures. Passer cette racine à construire-iso.py avec --zstd-xbps.
+Le script vérifie que la transaction ajoute uniquement zstd, compare les
+empreintes de ses fichiers, puis contrôle la base et le manifeste.
