@@ -13,3 +13,5 @@ LesBin 0.15 — Candidate locale
   compatible avec les modes de démarrage de l'ISO 0.14.
 - Correction du cache du lanceur Calamares dans les sources après le
   test live. Le journal de construction identifie le commit de chaque ISO.
+- Intégration du configurateur de l’AppImage miniHud 0.5 héritée du média,
+  avec priorité au configurateur déjà installé dans le compte.

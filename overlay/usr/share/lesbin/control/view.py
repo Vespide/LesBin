@@ -1,5 +1,6 @@
 """Pages GTK intégrées à Cinnamon Settings 6.6."""
 import json
+import os
 import subprocess
 import threading
 from gettext import gettext
@@ -12,6 +13,7 @@ from SettingsWidgets import SidePage
 
 BACKEND = '/usr/libexec/lesbin/'
 USER = ['/usr/bin/python3', '-I', BACKEND + 'dispatch.py', 'user']
+MINIHUD_APPIMAGE = Path('/etc/skel/Desktop/minihud-0.5-x86_64.AppImage')
 STRINGS = {
     'fr': {'Savepoints': 'Points de restauration', 'Kernel Manager': 'Gestionnaire de noyaux',
            'Limine Manager': 'Gestionnaire Limine', 'Driver Manager': 'Gestionnaire de pilotes',
@@ -266,10 +268,19 @@ class Page:
 
     def minihud(self):
         binary = GLib.find_program_in_path('minihud-settings')
-        if not binary:
-            self.append('miniHud est absent. Installer sa distribution officielle pour ouvrir ses réglages.')
+        local = Path.home()/'.local/bin/minihud-settings'
+        if not binary and local.is_file() and os.access(local, os.X_OK):
+            binary = str(local)
+        if binary:
+            command = [binary]
+            environment = None
+        elif MINIHUD_APPIMAGE.is_file() and os.access(MINIHUD_APPIMAGE, os.X_OK):
+            command = [str(MINIHUD_APPIMAGE), '--settings']
+            environment = {**os.environ, 'APPIMAGE_EXTRACT_AND_RUN': '1'}
+        else:
+            self.append('miniHud est absent du système. Installer sa distribution pour ouvrir ses réglages.')
             return
         try:
-            subprocess.Popen([binary])
+            subprocess.Popen(command, env=environment)
         except OSError as exc:
             self.append(str(exc))

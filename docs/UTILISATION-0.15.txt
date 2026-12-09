@@ -50,8 +50,12 @@ Jeux
 Les profils construisent une ligne d'options Steam par jeu, terminée par
 %command%. Les boutons GameMode et Gamescope vérifient la présence de leurs
 outils. Les réglages sont réversibles par le profil standard. Le bouton
-miniHud appelle le configurateur quand il est installé. L'ISO de référence
-ne contient pas de distribution miniHud vérifiée.
+miniHud ouvre le configurateur présent dans le compte. Sur le média
+reconstruit, il peut aussi lancer l’AppImage miniHud 0.5 issue du média
+d’origine. Celle-ci installe ses outils dans le compte à la première
+ouverture. Elle fournit une surcouche Vulkan et un configurateur de
+métriques. Un build intégral sans cette AppImage demande une distribution
+miniHud déjà installée dans le compte.
 
 Pour Proton-GE, importer une archive officielle et son SHA-512 publié (SHA-256 accepté si fourni).
 Les fichiers sont stockés sous $XDG_DATA_HOME/lesbin-control/proton
