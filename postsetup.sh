@@ -86,6 +86,10 @@ echo 'print(1)' > a.lua; luacheck a.lua; luajit a.lua; lua5.1 a.lua
 for c in lua-language-server jq fd entr gh git zip unzip curl node; do command -v $c; done
 rm -rf /tmp/cc /tmp/a.lua
 C
+# Python bytecode of the modules must not ship: the test suite recreates it in
+# the working tree and mklive copies the overlay as it is.
+find "$r/usr/libexec/lesbin" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+[ -z "$(find "$r/usr/libexec/lesbin" -name '*.pyc' -print -quit)" ] || { echo "bytecode Python dans /usr/libexec/lesbin" >&2; exit 1; }
 # nothing personal may ship
 for f in .credentials.json history.jsonl projects; do [ ! -e "$r/etc/skel/.claude/$f" ] || { echo "personal file in skel: $f" >&2; exit 1; }; done
 # web apps: presets in skel, Signal as a real program (it has no web version)

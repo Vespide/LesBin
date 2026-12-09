@@ -46,3 +46,7 @@ LesBin 0.15 — Candidate locale
 - L'ISO issue du build intégral est installée et démarrée en VM BIOS :
   table MSDOS, Limine dans le MBR, système installé autonome avec session
   Cinnamon, identité 0.15, 14 services runit et 949 paquets.
+- postsetup.sh refuse désormais tout bytecode Python dans
+  /usr/libexec/lesbin : le média précédent embarquait un __pycache__ créé
+  par les tests avant le build. L'ISO reconstruite est vérifiée sans
+  bytecode, avec les cinq modules fonctionnels.
