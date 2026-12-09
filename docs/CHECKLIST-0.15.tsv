@@ -12,7 +12,7 @@
 1	Création avant mutations XBPS	PASS	test_dry_run_and_savepoint_precede_xbps et test_declined_savepoint_stops_xbps
 1	Liste, suppression et rétention	PASS	Tests du catalogue et d'une restauration suivie d'une suppression
 1	Restauration complète du système amorcé	PASS	Restauration hors ligne du clone installé puis démarrage autonome par Limine: racine ext4, fichier système restauré, fichier personnel conservé et délai Limine rétabli. preuves/vm-reprise-secours/redemarrage-restaure.log
-1	Entrée Limine pour restauration automatique	SKIP	Non activée avant validation de la récupération complète
+1	Entrée Limine pour restauration automatique	SKIP	La restauration hors ligne et le démarrage restauré sont validés. L'entrée automatique reste volontairement désactivée avant une qualification supervisée.
 2	Inventaire Kernel Manager	PASS	overlay/usr/libexec/lesbin/system.py
 2	Protéger l'actif et le dernier noyau amorçable	PASS	Refus réel de supprimer le noyau actif dans preuves/vm-reprise-uefi/limine-kernel-actions.log. Dernier noyau couvert par test_cannot_remove_running_or_last_kernel.
 2	Installation, suppression, headers, initramfs	SKIP	Mutations XBPS couvertes par des tests simulés. Reste le remplacement réel d’un noyau en VM.
