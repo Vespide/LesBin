@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PipeWire
+Comment=Start PipeWire
+Icon=pipewire
+Exec=/usr/local/libexec/lesbin-pipewire
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Phase=EarlyInitialization

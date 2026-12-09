@@ -1,0 +1,18 @@
+# Build artefacts and large binaries
+*.iso
+*.img
+*.xbps
+*.AppImage
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Logs and caches
+*.log
+.cache/
+
+# Local overrides that must never be committed
+local/
+*.local

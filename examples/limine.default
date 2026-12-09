@@ -1,0 +1,15 @@
+# LesBin / Limine boot menu settings.
+# Template: replace the UUID / GPT GUID placeholders with the values of the
+# target machine (blkid, lsblk -o PARTUUID), then run: limine-update
+#
+# FIRMWARE=uefi|bios
+# CMDLINE: kernel command line
+# CONF:    where limine-update writes the menu
+# KPATH:   how Limine addresses the partition holding the kernel files
+# BOOT:    directory containing vmlinuz-* and initramfs-*.img
+
+FIRMWARE=uefi
+CMDLINE="root=UUID=<ROOT_PARTITION_UUID> ro loglevel=4"
+CONF=/efi/lesbin/limine.conf
+KPATH="guid(<EFI_PARTITION_GPT_GUID>):/lesbin"
+BOOT=/boot

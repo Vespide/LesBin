@@ -1,0 +1,4 @@
+# Optional: enable sshd automatically on the LesBin live ISO for one test
+# machine, identified by its DMI product serial.
+# Copy to /etc/lesbin/live.conf on the ISO build machine.
+LESBIN_LIVE_SERIAL=CHANGEME

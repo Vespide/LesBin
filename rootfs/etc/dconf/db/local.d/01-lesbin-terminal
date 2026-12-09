@@ -1,0 +1,5 @@
+# Ctrl+C copies and Ctrl+V pastes, as everywhere else. GNOME Terminal keeps Ctrl+C even with nothing selected:
+# to interrupt a program, use Ctrl+Shift+C.
+[org/gnome/terminal/legacy/keybindings]
+copy='<Primary>c'
+paste='<Primary>v'
