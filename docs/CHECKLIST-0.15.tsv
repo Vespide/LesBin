@@ -11,7 +11,7 @@
 1	Snapshots Btrfs	PASS	Création et restauration de fichiers Btrfs sur volumes jetables en VM, preuves/vm-candidate/restauration.log.
 1	Création avant mutations XBPS	PASS	test_dry_run_and_savepoint_precede_xbps et test_declined_savepoint_stops_xbps
 1	Liste, suppression et rétention	PASS	Tests du catalogue et d'une restauration suivie d'une suppression
-1	Restauration complète du système amorcé	SKIP	Les restaurations ext4 et Btrfs portent sur des volumes de test. Reste la restauration du système installé et son amorçage.
+1	Restauration complète du système amorcé	PASS	Restauration hors ligne du clone installé puis démarrage autonome par Limine: racine ext4, fichier système restauré, fichier personnel conservé et délai Limine rétabli. preuves/vm-reprise-secours/redemarrage-restaure.log
 1	Entrée Limine pour restauration automatique	SKIP	Non activée avant validation de la récupération complète
 2	Inventaire Kernel Manager	PASS	overlay/usr/libexec/lesbin/system.py
 2	Protéger l'actif et le dernier noyau amorçable	PASS	Refus réel de supprimer le noyau actif dans preuves/vm-reprise-uefi/limine-kernel-actions.log. Dernier noyau couvert par test_cannot_remove_running_or_last_kernel.
@@ -46,6 +46,7 @@
 7	Redémarrage du système installé UEFI	PASS	Racine ext4 démarrée par Limine sans média live. preuves/vm-reprise-uefi/redémarrage-résultat.txt.
 7	Installation et redémarrage BIOS	SKIP	Le live BIOS a démarré. L’installation BIOS reste à effectuer.
 7	.deb Ubuntu Podman rootless (VM initiale)	FAIL	Cache Calamares inaccessible au compte live. preuves/vm-uefi-install/deb-cache-refuse.log. Correctif source 652ba42.
+7	.deb Ubuntu Podman rootless (candidate corrigée)	PASS	Cache Calamares isolé et corrigé. APT rootless installe hello dans Ubuntu 24.04, l'exporte dans le compte et l'exécute. preuves/vm-reprise-uefi/deb.log.
 7	.deb XBPS natif de bout en bout après ajout de zstd	PASS	Paquet Ubuntu hello téléchargé via APT, converti, installé et exécuté. preuves/vm-uefi-install/deb-native-zstd-valider.log.
 7	.deb XBPS natif sans zstd	FAIL	Paquet compressé en zstd non pris en charge par la première image. preuves/vm-uefi-install/deb-native-zstd-absent.log.
 7	Rendu Cinnamon installé en VGA standard QEMU	FAIL	Processus Cinnamon, applets et fenêtre de gestion présents. Capture noire avec llvmpipe, preuves/vm-reprise-uefi/console-cinnamon-redessin.png.
