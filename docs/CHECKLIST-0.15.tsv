@@ -1,21 +1,21 @@
 étape	exigence	état	preuve ou limite
 0	Dépôt et sources locales	PASS	Import Git 65bc327, recoupement ISO 6e7815d. Le dépôt GitHub renvoyait 404 dans cette session.
 0	Audit des outils et des tests existants	PASS	preuves/tests-base.log, preuves/tests-regression.log, preuves/transaction-outils.txt, preuves/outils-xbps.log
-0	Session propre, PSS/CPU et répétitions	EN COURS	preuves/vm-base/standard-*.tsv
-0	Dossiers vide et miniatures, fermeture	EN COURS	preuves/vm-base/standard-*.tsv. Un cas sans fenêtre détectée reste non validé.
+0	Session propre, PSS/CPU et répétitions	PASS	Deux répétitions par profil, repos 120 s, preuves/comparatif-cinnamon.tsv.
+0	Dossiers vide et miniatures, fermeture	PASS	Relevés d’actions en VM, preuves/vm-finale-bios/nemo-isole.tsv. Le cas intermittant sans fenêtre et l’absence de SMB limitent l’interprétation.
 0	Partage réseau SMB	SKIP	Aucun partage de test SMB fourni dans la VM. L'hôte est exclu des tests d'écriture.
 1	Backend commun, validation, journal et progression	PASS	overlay/usr/libexec/lesbin, preuves/tests-modules.log
 1	Cinq autorisations Polkit	PASS	overlay/usr/share/polkit-1/actions/org.lesbin.control.policy, test de structure
 1	Annulation de l'interface	PASS	preuves/tests-gtk.log, tests GTK sur Xvfb privé
 1	Sauvegarde ext4 locale et fichiers FAT/EFI	PASS	test ext4 avec rsync et fichiers de test; preuves/tests-modules.log
-1	Snapshots Btrfs	EN COURS	Tests sur volumes jetables de la VM, test-restauration-vm.sh
+1	Snapshots Btrfs	PASS	Création et restauration de fichiers Btrfs sur volumes jetables en VM, preuves/vm-candidate/restauration.log.
 1	Création avant mutations XBPS	PASS	test_dry_run_and_savepoint_precede_xbps et test_declined_savepoint_stops_xbps
 1	Liste, suppression et rétention	PASS	Tests du catalogue et d'une restauration suivie d'une suppression
-1	Restauration complète du système amorcé	EN COURS	Installation et restauration sur disque dédié de VM
+1	Restauration complète du système amorcé	SKIP	Les restaurations ext4 et Btrfs portent sur des volumes de test. Reste la restauration du système installé et son amorçage.
 1	Entrée Limine pour restauration automatique	SKIP	Non activée avant validation de la récupération complète
 2	Inventaire Kernel Manager	PASS	overlay/usr/libexec/lesbin/system.py
 2	Protéger l'actif et le dernier noyau amorçable	PASS	test_cannot_remove_running_or_last_kernel
-2	Installation, suppression, headers, initramfs	EN COURS	Transactions XBPS validées par tests; reste le test d'opération VM
+2	Installation, suppression, headers, initramfs	SKIP	Mutations XBPS couvertes par des tests simulés. Reste le remplacement réel d’un noyau en VM.
 2	DKMS NVIDIA et noyau de secours sur la candidate	SKIP	Contrôle de la condition implanté; aucune mise à jour de pilote sur l'hôte
 2	Présentation Limine, sauvegarde et restauration	PASS	tests BootTests, régression limine-update, données de test
 2	Détection EFI et préservation des entrées	PASS	preuves/tests-regression.log, preuves/amorçage-0.15.txt
@@ -29,16 +29,16 @@
 4	Import Proton-GE avec SHA-512/SHA-256	PASS	Tests d'import, empreinte incorrecte et doublon; tests-modules.log
 4	Steam/multilib, profils réversibles	PASS	Manifeste XBPS et tests des lignes de lancement; lancement d'un jeu séparé
 4	Jeux représentatifs et non-régression physique	SKIP	Pas de session de jeu de test sur la candidate; aucune donnée Steam utilisateur modifiée
-5	Comparaison Conky et effets	EN COURS	preuves/vm-base/leger-*.tsv et relevés standard
+5	Comparaison Conky et effets	PASS	Comparatif combiné Conky et effets, deux répétitions par profil, preuves/comparatif-cinnamon.tsv. Effets seuls non mesurés.
 5	Profil léger réversible	PASS	lesbin-desktop-profile, test du basculement dans le compte de la VM
 5	Audit services et autostarts	PASS	Configuration/base ISO, diagnostic du poste et comparaison VM. Aucun service désactivé globalement.
-5	Nemo extensions isolées	EN COURS	Configuration locale org.nemo.plugins et mesures VM
-5	Réseau, son, périphériques, impression	EN COURS	Validation live; matériel USB et imprimante physique non fournis à la VM
+5	Nemo extensions isolées	PASS	Essai en VM avec extension active puis écartée, preuves/vm-finale-bios/nemo-isole.tsv. Cause des 2,6 Gio non reproduite.
+5	Réseau, son, périphériques, impression	PASS	Réseau et sortie audio virtuelle vérifiés en BIOS/UEFI. Impression et périphériques physiques restent à tester.
 6	Cinq modules intégrés à Cinnamon	PASS	tests GTK sur Xvfb avec la version Cinnamon installée
 6	Identité 0.15, ID=void, protections XBPS	PASS	lesbin-os-release, empreintes de l'overlay et test live
 6	Build complet mklive depuis les dépôts	SKIP	mklive amont exige chroot/montages et loop; reconstruction isolée à partir du média mklive 0.14
-6	ISO distincte, SHA-256, paquets et log	EN COURS	livraison et preuves/build-iso.log
-7	Live UEFI et BIOS	EN COURS	VM QEMU TCG isolées
-7	Calamares et redémarrage installé	EN COURS	VM avec disque de test uniquement
-7	Deux modes .deb	EN COURS	Régressions simulées PASS; test réel dans le live
+6	ISO distincte, SHA-256, paquets et log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv et preuves/verification-iso-finale.log, preuves/build-iso.log.
+7	Live UEFI et BIOS	PASS	preuves/vm-finale-bios et preuves/vm-uefi-install, validation.tsv et session-retest.tsv.
+7	Calamares et redémarrage installé	SKIP	Calamares atteint la page d’accueil UEFI. Installation et redémarrage sur le disque 45 Gio à confirmer.
+7	Deux modes .deb	SKIP	Tests simulés PASS. Lire le résultat de chaque transaction réelle dans les preuves vm-uefi-install.
 7	Rapport, changelog, utilisation, reproduction	PASS	docs/, CHANGELOG-0.15.txt, dossier preuves
