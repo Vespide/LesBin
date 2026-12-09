@@ -27,7 +27,9 @@ Les scripts auxiliaires et les chemins de travail sont sous
 0.14 vérifiée, ses fichiers LiveOS/squashfs.img et les configurations GRUB
 et Isolinux dans build/base-iso. Extraire LiveOS/rootfs.img du SquashFS dans
 build/ancien-rootfs, préparer xorriso par XBPS, puis exécuter
-construire-iso.py. Rediriger stdout et stderr vers preuves/build-iso.log.
+construire-iso.py --compression zstd. Rediriger stdout et stderr vers
+preuves/build-iso.log. Le fichier livraison/iso.json donne le commit exact
+de l’overlay candidat.
 Les outils auxiliaires sont extraits de paquets XBPS vérifiés, sans
 installation dans le système hôte. Les manifestes et le fichier iso.json
 sont produits sous livraison.
