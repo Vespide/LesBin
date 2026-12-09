@@ -2,7 +2,7 @@
 0	Dépôt et sources locales	PASS	Import Git 65bc327, recoupement ISO 6e7815d. Le dépôt GitHub renvoyait 404 dans cette session.
 0	Audit des outils et des tests existants	PASS	preuves/tests-base.log, preuves/tests-regression.log, preuves/transaction-outils.txt, preuves/outils-xbps.log
 0	Session propre, PSS/CPU et répétitions	PASS	Deux répétitions par profil, repos 120 s, preuves/comparatif-cinnamon.tsv.
-0	Dossiers vide et miniatures, fermeture	PASS	Relevés d’actions en VM, preuves/vm-finale-bios/nemo-isole.tsv. Le cas intermittant sans fenêtre et l’absence de SMB limitent l’interprétation.
+0	Dossiers vide et miniatures, fermeture	PASS	Relevés d’actions en VM, preuves/vm-finale-bios/nemo-isole.tsv. Le cas intermittent sans fenêtre et l’absence de SMB limitent l’interprétation.
 0	Partage réseau SMB	SKIP	Aucun partage de test SMB fourni dans la VM. L'hôte est exclu des tests d'écriture.
 1	Backend commun, validation, journal et progression	PASS	overlay/usr/libexec/lesbin, preuves/tests-modules.log
 1	Cinq autorisations Polkit	PASS	overlay/usr/share/polkit-1/actions/org.lesbin.control.policy, test de structure
@@ -33,12 +33,15 @@
 5	Profil léger réversible	PASS	lesbin-desktop-profile, test du basculement dans le compte de la VM
 5	Audit services et autostarts	PASS	Configuration/base ISO, diagnostic du poste et comparaison VM. Aucun service désactivé globalement.
 5	Nemo extensions isolées	PASS	Essai en VM avec extension active puis écartée, preuves/vm-finale-bios/nemo-isole.tsv. Cause des 2,6 Gio non reproduite.
-5	Réseau, son, périphériques, impression	PASS	Réseau et sortie audio virtuelle vérifiés en BIOS/UEFI. Impression et périphériques physiques restent à tester.
+5	Réseau et son live	PASS	Réseau et sortie audio virtuelle vérifiés en BIOS et UEFI.
+5	Périphériques et impression physiques	SKIP	Aucun périphérique physique attribué aux VM.
 6	Cinq modules intégrés à Cinnamon	PASS	tests GTK sur Xvfb avec la version Cinnamon installée
 6	Identité 0.15, ID=void, protections XBPS	PASS	lesbin-os-release, empreintes de l'overlay et test live
 6	Build complet mklive depuis les dépôts	SKIP	mklive amont exige chroot/montages et loop; reconstruction isolée à partir du média mklive 0.14
 6	ISO distincte, SHA-256, paquets et log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv et preuves/verification-iso-finale.log, preuves/build-iso.log.
 7	Live UEFI et BIOS	PASS	preuves/vm-finale-bios et preuves/vm-uefi-install, validation.tsv et session-retest.tsv.
-7	Calamares et redémarrage installé	SKIP	Calamares atteint la page d’accueil UEFI. Installation et redémarrage sur le disque 45 Gio à confirmer.
-7	Deux modes .deb	SKIP	Tests simulés PASS. Lire le résultat de chaque transaction réelle dans les preuves vm-uefi-install.
+7	Installation Calamares UEFI (VM initiale)	FAIL	Plantage reproductible Qt6 sous QEMU TCG. preuves/vm-uefi-install/calamares-qt-failure.log.
+7	Redémarrage installé UEFI et installation BIOS	SKIP	Aucun disque invité entièrement installé à ce relevé.
+7	.deb Ubuntu Podman rootless (VM initiale)	FAIL	Cache Calamares inaccessible au compte live. preuves/vm-uefi-install/deb-cache-refuse.log. Correctif source 652ba42.
+7	.deb XBPS natif de bout en bout	SKIP	Vérifier le test indépendant dans preuves/vm-uefi-install/deb-native.log.
 7	Rapport, changelog, utilisation, reproduction	PASS	docs/, CHANGELOG-0.15.txt, dossier preuves

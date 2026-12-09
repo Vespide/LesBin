@@ -11,3 +11,5 @@ LesBin 0.15 — Candidate locale
 - Ajout d'un profil Cinnamon/Conky utilisateur réversible.
 - Préparation de l'identité LesBin 0.15 et de la reconstruction du média
   compatible avec les modes de démarrage de l'ISO 0.14.
+- Correction du cache du lanceur Calamares dans les sources après le
+  test live. Le journal de construction identifie le commit de chaque ISO.
