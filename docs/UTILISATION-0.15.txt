@@ -67,3 +67,27 @@ l'autostart Conky par un widget réglé à dix secondes. Lancer
 lesbin-desktop-profile standard puis rouvrir la session pour restaurer les
 réglages sauvegardés. Les services système et les autostarts hors Conky
 restent configurables indépendamment.
+
+Paquets Debian et Ubuntu
+Depuis Nemo, ouvrir le fichier .deb avec l’installateur LesBin. L’équivalent
+en terminal est deb-install paquet.deb, lancé depuis le compte utilisateur.
+
+La voie par défaut démarre le conteneur Distrobox ubuntu-deb depuis
+l’image Ubuntu 24.04 dans Podman rootless. Le fichier est copié dans un
+répertoire temporaire accessible au conteneur. APT synchronise ses index
+Ubuntu, lit les dépendances Debian, choisit les versions et les alternatives
+disponibles, puis télécharge les paquets nécessaires avec ses vérifications
+habituelles. dpkg installe leurs fichiers et exécute leurs scripts de
+configuration dans Ubuntu. Les commandes et entrées d’application
+exportables sont ensuite intégrées au compte LesBin via Distrobox.
+
+La commande deb-install --native paquet.deb extrait l’archive et passe
+ses fichiers à xdeb. Le convertisseur lit les bibliothèques nécessaires des
+binaires ELF avec objdump et les associe aux paquets Void avec la table
+shlibs. Il construit un .xbps et un index local temporaire. XBPS présente
+la transaction et résout les dépendances déclarées du .xbps à partir de
+sa base installée, de l’index temporaire et des dépôts Void actifs.
+Les scripts Debian sont omis dans cette voie. Les dépendances uniquement
+déclarées dans la métadonnée Debian, les services attendus et les
+incompatibilités ABI demandent une vérification du paquet avant usage.
+Le paquet XBPS zstd fournit la décompression Debian .tar.zst.
