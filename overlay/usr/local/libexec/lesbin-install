@@ -16,6 +16,7 @@ findmnt -rno TARGET | grep -E '^(/run/media/|/media/|/tmp/calamares-root-)' | so
 	mountpoint -q "$m" || continue
 	umount -R "$m" 2>/dev/null || echo "lesbin-install: $m is busy, left mounted" >&2
 done
-# Calamares has no per-firmware layout: in UEFI the EFI partition is /boot (no VOIDBOOT, no /boot/efi)
-[ ! -d /sys/firmware/efi ] || cp /etc/calamares/modules/partition-uefi.conf /etc/calamares/modules/partition.conf
+# One layout for both firmwares: the FAT32 /boot is the ESP itself in UEFI, which
+# void-boot-check accepts ("the EFI partition ... or be /boot itself"). The UEFI
+# installs of 9 December ran on this single file, so there is no second layout.
 exec calamares "$@"

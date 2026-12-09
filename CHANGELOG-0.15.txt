@@ -18,5 +18,12 @@ LesBin 0.15 — Candidate locale
 - Validation de la restauration complète : clone du système installé restauré
   hors ligne depuis un point ext4, puis démarré seul par Limine, avec fichiers
   système restaurés et fichiers personnels conservés.
+- Entrée Limine de restauration automatique laissée désactivée : la
+  restauration hors ligne et le démarrage du clone restauré sont validés, la
+  qualification supervisée sur matériel reste à faire.
 - Validation de la voie .deb Ubuntu par Podman rootless sur la candidate
   corrigée : APT installe le paquet de test et l’exporte dans le compte.
+- Retrait de la disposition de partition UEFI séparée, jamais livrée :
+  lesbin-install ne copie plus un partition-uefi.conf absent. Une seule
+  disposition FAT32 /boot + ext4 / sert les deux firmwares, celle des
+  installations UEFI validées ; void-boot-check accepte l'ESP montée sur /boot.
