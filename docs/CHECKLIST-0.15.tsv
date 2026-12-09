@@ -25,7 +25,8 @@
 3	OpenGL/Vulkan NVIDIA 64 bits sur hôte	PASS	preuves/gaming-materiel-hote.txt; diagnostic physique du système 0.14 uniquement
 3	Vulkan et OpenGL 32 bits en exécution	SKIP	Paquets et chargeurs inventoriés; aucun essai graphique 32 bits représentatif
 4	GameMode et Gamescope	PASS	Choix dans l'interface et ligne de lancement validés. Installation réelle et jeux à valider séparément.
-4	miniHud	SKIP	Absent du dépôt local; version 0.5 détectée sur l'hôte. Le module ouvre son configurateur s'il existe.
+4	miniHud 0.5 et ouverture des réglages	PASS	AppImage héritée du média 0.14, auto-test réussi, fenêtre ouverte. preuves/vm-reprise-uefi/minihud-test-appimage.log et fenetre-minihud.png.
+4	miniHud dans un jeu Vulkan et build intégral	SKIP	Surcouche en jeu non testée. AppImage disponible dans le média remasterisé, absente des sources Git de la base.
 4	Import Proton-GE avec SHA-512/SHA-256	PASS	Tests d'import, empreinte incorrecte et doublon; tests-modules.log
 4	Steam/multilib, profils réversibles	PASS	Manifeste XBPS et tests des lignes de lancement; lancement d'un jeu séparé
 4	Jeux représentatifs et non-régression physique	SKIP	Pas de session de jeu de test sur la candidate; aucune donnée Steam utilisateur modifiée
@@ -48,5 +49,6 @@
 7	.deb XBPS natif de bout en bout après ajout de zstd	PASS	Paquet Ubuntu hello téléchargé via APT, converti, installé et exécuté. preuves/vm-uefi-install/deb-native-zstd-valider.log.
 7	.deb XBPS natif sans zstd	FAIL	Paquet compressé en zstd non pris en charge par la première image. preuves/vm-uefi-install/deb-native-zstd-absent.log.
 7	Rendu Cinnamon installé en VGA standard QEMU	FAIL	Processus Cinnamon, applets et fenêtre de gestion présents. Capture noire avec llvmpipe, preuves/vm-reprise-uefi/console-cinnamon-redessin.png.
+7	Rendu Cinnamon 2D dans la VM installée	PASS	Bureau visible après relance au rendu 2D, preuves/vm-reprise-uefi/console-cinnamon2d-deverrouillee.png.
 7	Sortie PipeWire installée et modules	PASS	preuves/vm-reprise-uefi/session-retest.tsv et redémarrage-résultat.txt.
 7	Rapport, changelog, utilisation, reproduction	PASS	docs/, CHANGELOG-0.15.txt, dossier preuves
