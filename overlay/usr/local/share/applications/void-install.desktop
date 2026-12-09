@@ -2,7 +2,7 @@
 Type=Application
 Name=Install LesBin 0.15
 Name[fr]=Installer LesBin 0.15
-Exec=sudo -E env GTK_THEME=Adwaita /usr/local/libexec/lesbin-install
+Exec=sudo -EH env GTK_THEME=Adwaita XDG_CACHE_HOME=/root/.cache /usr/local/libexec/lesbin-install
 Icon=/etc/calamares/branding/void/logo.svg
 Terminal=false
 Categories=System;
