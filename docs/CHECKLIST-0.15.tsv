@@ -41,7 +41,8 @@
 6	ISO distincte, SHA-256, paquets et log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv et preuves/verification-iso-finale.log, preuves/build-iso.log.
 7	Live UEFI et BIOS	PASS	preuves/vm-finale-bios et preuves/vm-uefi-install, validation.tsv et session-retest.tsv.
 7	Installation Calamares UEFI (VM initiale)	FAIL	Plantage reproductible Qt6 sous QEMU TCG. preuves/vm-uefi-install/calamares-qt-failure.log.
-7	Redémarrage installé UEFI et installation BIOS	SKIP	Aucun disque invité entièrement installé à ce relevé.
+7	Installation Calamares UEFI (candidate corrigée)	PASS	QEMU TCG sans AVX/AVX2 sur disque 45 Gio dédié. preuves/vm-reprise-uefi/installation-résultat.txt.
+7	Redémarrage installé UEFI et installation BIOS	SKIP	Démarrage du disque UEFI en cours. Installation BIOS à exécuter.
 7	.deb Ubuntu Podman rootless (VM initiale)	FAIL	Cache Calamares inaccessible au compte live. preuves/vm-uefi-install/deb-cache-refuse.log. Correctif source 652ba42.
 7	.deb XBPS natif de bout en bout après ajout de zstd	PASS	Paquet Ubuntu hello téléchargé via APT, converti, installé et exécuté. preuves/vm-uefi-install/deb-native-zstd-valider.log.
 7	.deb XBPS natif sans zstd	FAIL	Paquet compressé en zstd non pris en charge par la première image. preuves/vm-uefi-install/deb-native-zstd-absent.log.
