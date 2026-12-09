@@ -43,3 +43,6 @@ LesBin 0.15 — Candidate locale
 - postsetup.sh retire SUDO_USER de l'appel à papirus-folders : l'hôte de
   build le transmet par sudo et ce compte absent de l'image faisait échouer
   le script en sortie 2.
+- L'ISO issue du build intégral est installée et démarrée en VM BIOS :
+  table MSDOS, Limine dans le MBR, système installé autonome avec session
+  Cinnamon, identité 0.15, 14 services runit et 949 paquets.
