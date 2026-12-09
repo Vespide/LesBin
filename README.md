@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/lesbin-logo.svg" width="150" alt="Logo LesBin">
+</p>
+
 # LesBin
 
 **LesBin** est une distribution *overlay* basée sur **Void Linux**, avec **Cinnamon** comme bureau par défaut et une couche d'outils maison. Ce dépôt contient toute la partie « LesBin » : branding, configuration système et bureau, scripts, réglages par défaut, icônes, fonds d'écran et manifeste des paquets.
@@ -8,7 +12,7 @@
 
 ---
 
-## Philosophie
+## Notre approche
 
 LesBin n'est pas un fork compilé de Void Linux. C'est une **surcouche reproductible** posée sur Void :
 
@@ -42,6 +46,7 @@ lesbin/
 ├── rootfs/            # arborescence à copier telle quelle sur /
 │   ├── etc/           # os-release, dconf, xbps, lightdm, skel, rc.local…
 │   └── usr/           # scripts /usr/local, icônes, schémas, fonds d'écran
+├── assets/            # logo LesBin (SVG + PNG) utilisé par ce README
 ├── packages/          # manifeste des paquets + dépôt local
 ├── install/           # installateur de la surcouche
 ├── examples/          # fstab, hosts, limine, live.conf (à adapter)
