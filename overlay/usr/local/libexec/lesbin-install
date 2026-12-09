@@ -1,0 +1,21 @@
+#!/bin/bash
+# Calamares writes its logs and cache as root. Keep the live user's cache writable.
+if [ "$(id -u)" -ne 0 ]; then
+    echo "lesbin-install: Calamares requires root" >&2
+    exit 1
+fi
+if [ -z "${XAUTHORITY:-}" ] && [ -f "${HOME}/.Xauthority" ]; then
+    export XAUTHORITY="${HOME}/.Xauthority"
+fi
+export HOME=/root
+export XDG_CACHE_HOME=/root/.cache
+# Starts Calamares with nothing mounted from the desktop or from an earlier failed run:
+# Calamares only offers "Erase disk" for a disk with no mounted partition.
+findmnt -rno TARGET | grep -E '^(/run/media/|/media/|/tmp/calamares-root-)' | sort -r | while read -r m; do
+	m=$(printf '%b' "$m")
+	mountpoint -q "$m" || continue
+	umount -R "$m" 2>/dev/null || echo "lesbin-install: $m is busy, left mounted" >&2
+done
+# Calamares has no per-firmware layout: in UEFI the EFI partition is /boot (no VOIDBOOT, no /boot/efi)
+[ ! -d /sys/firmware/efi ] || cp /etc/calamares/modules/partition-uefi.conf /etc/calamares/modules/partition.conf
+exec calamares "$@"
