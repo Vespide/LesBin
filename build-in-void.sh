@@ -5,6 +5,9 @@ set -eu
 unset TMPDIR
 here=$(cd "$(dirname "$0")" && pwd); mk=$1; out=$2
 R=https://repo-default.voidlinux.org/current
+# The package builds write several GB of temporary files. A build host whose
+# root filesystem is small can point them at another mount; /root otherwise.
+export LESBIN_BUILD_TMP=${LESBIN_BUILD_TMP:-/root}
 [ -f /root/localrepo/x86_64-repodata ] || sh "$here/build-calamares.sh" /root/localrepo
 [ -f /root/localrepo/waterfox-6.7.9_1.x86_64.xbps ] || sh "$here/build-extras.sh" /root/localrepo
 cd "$mk"
@@ -14,7 +17,11 @@ sed -i 's/void-live >/lesbin-live >/' dracut/vmklive/adduser.sh
 sed -i 's/Void Linux/LesBin/g; /voidlinux\.org/d' data/issue
 grep -rl VOID_LIVE . | xargs -r sed -i 's/VOID_LIVE/LESBIN_LIVE/g'
 ! grep 'lightdm-gtk-greeter cinnamon ' mkiso.sh | grep -q firefox
+# -K keeps the mklive build directory: set LESBIN_KEEP_BUILDDIR=1 to inspect a failure
+keep=
+[ -z "${LESBIN_KEEP_BUILDDIR:-}" ] || keep=-K
 SPLASH_IMAGE="$here/splash.png" ./mkiso.sh -a x86_64 -b cinnamon -d deb-steam -- \
+	$keep \
 	-r /root/localrepo -r $R/nonfree -r $R/multilib -r $R/multilib/nonfree \
 	-k us -l en_US.UTF-8 -T "LesBin" -s xz -i gzip \
 	-p "void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree

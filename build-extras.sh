@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds waterfox and conky-manager2 as local xbps packages. usage: build-extras.sh REPO_DIR (root, Void x86_64)
 set -eu
-here=$(cd "$(dirname "$0")" && pwd); repo=$1; w=$(mktemp -d /root/extra.XXXX); mkdir -p "$repo"
+here=$(cd "$(dirname "$0")" && pwd); repo=$1; w=$(mktemp -d "${LESBIN_BUILD_TMP:-/root}/extra.XXXX"); mkdir -p "$repo"
 wv=6.7.9
 w512=df3b1178ba968665b7fb116c40d7922d8331eea1090811df7662424290bc7f0e353c02146b35c90e7237b0d6968a4ffcc5ead9685d59c4ad42dfe5d23409a0ae
 cm256=d9b2f795e9b0f2a27ffef8d4ecc86b5b954721dc4d99272c25e9491b71d73464

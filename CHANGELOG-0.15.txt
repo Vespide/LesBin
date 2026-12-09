@@ -34,3 +34,12 @@ LesBin 0.15 — Candidate locale
 - Ajout de repo/vm/bios-install.sh, le harnais d'installation BIOS qui
   manquait : qcow2 neuf, SeaBIOS sans firmware UEFI, journal série, socket
   QMP et SSH, phases live et installed.
+- Build void-mklive intégral depuis les dépôts exécuté et réussi : cinq
+  paquets locaux construits puis mkiso xz. Le live de l'ISO produite démarre
+  en BIOS et porte l'identité 0.15, Calamares, Limine et les cinq modules.
+- Le build accepte LESBIN_BUILD_TMP pour sortir les compilations d'un /root
+  trop petit et LESBIN_KEEP_BUILDDIR=1 pour conserver la racine de build
+  après un échec.
+- postsetup.sh retire SUDO_USER de l'appel à papirus-folders : l'hôte de
+  build le transmet par sudo et ce compte absent de l'image faisait échouer
+  le script en sortie 2.

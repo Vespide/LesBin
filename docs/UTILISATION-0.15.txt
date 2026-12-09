@@ -100,8 +100,9 @@ Le paquet XBPS zstd fournit la décompression Debian .tar.zst.
 Limites connues de la candidate
 L'installation BIOS est validée en VM SeaBIOS (table MSDOS, Limine dans le
 MBR, disque installé démarré seul) ; elle n'a pas été rejouée sur matériel
-physique. Le build void-mklive intégral depuis les dépôts n'a pas été
-relancé ; les ISO livrées sont des reconstructions du média 0.14 vérifié.
+physique. Le build void-mklive intégral depuis les dépôts est validé
+(candidate-mklive) ; les ISO de livraison restent des reconstructions du
+média 0.14 vérifié.
 Les remplacements réels de noyau et de pilote NVIDIA DKMS, les jeux, le
 partage SMB et l'impression physique demandent du matériel dédié. En VM, le
 rendu Cinnamon installé en VGA standard QEMU a été noir avec llvmpipe lors

@@ -58,8 +58,15 @@ if chroot "$r" env LD_LIBRARY_PATH=/usr/lib/waterfox ldd /usr/bin/conky-manager2
 # tar and xz of the image: the build host has no xz
 chroot "$r" tar -xJf - -C /usr/share/icons --no-same-owner --skip-old-files < "$(dirname "$0")/icons-src/icon-packs.tar.xz"
 chmod 755 "$r/usr/share/icons" "$r/usr/local/sbin/lesbin-folder-color"
-for t in Papirus Papirus-Dark; do chroot "$r" env USER_HOME=/root XDG_DATA_DIRS=/usr/share papirus-folders -C magenta -t $t; done
-[ "$(readlink "$r/usr/share/icons/Papirus/48x48/places/folder.svg")" = folder-magenta.svg ]
+# SUDO_USER comes from a build host that calls this script through sudo; it names an
+# account the image does not have, and papirus-folders exits 2 when getent cannot
+# resolve it. Unset it so the script resolves root inside the chroot.
+for t in Papirus Papirus-Dark; do
+	chroot "$r" env -u SUDO_USER -u PKEXEC_UID USER_HOME=/root XDG_DATA_DIRS=/usr/share papirus-folders -C magenta -t $t ||
+		{ echo "papirus-folders: echec sur le theme $t" >&2; exit 1; }
+done
+l=$(readlink "$r/usr/share/icons/Papirus/48x48/places/folder.svg")
+[ "$l" = folder-magenta.svg ] || { echo "papirus-folders: folder.svg pointe sur '$l'" >&2; exit 1; }
 grep -qx color=magenta "$r/var/lib/papirus-folders/keep"
 for t in Papirus-Dark Flat-Remix-Magenta-Dark Delft Fluent kora-chameleon Newaita-reborn Rowaita Bloom manasarovar DamaDamas Adwaita++; do [ -f "$r/usr/share/icons/$t/index.theme" ] || { echo "missing icon theme $t" >&2; exit 1; }; done
 echo '/usr/local/sbin/lesbin-folder-color >/dev/null 2>&1 &' >> "$r/etc/rc.local"

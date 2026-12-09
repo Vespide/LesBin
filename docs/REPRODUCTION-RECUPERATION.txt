@@ -15,6 +15,20 @@ dans ce système dédié. Prévoir un noyau avec loop, vfat et squashfs.
 Le script construit d'abord les paquets locaux nécessaires. Le nom de
 sortie de la nouvelle construction est lesbin-0.15-x86_64.iso.
 
+Exécution vérifiée le 9 décembre 2026 sur l'hôte Void x86-64 glibc, sans
+VM : git clone de void-mklive au commit épinglé, 30 Gio libres et les
+paquets xorriso, mtools, squashfs-tools, qemu-img. Le dépôt local est
+/root/localrepo (racine de l'hôte) ; les compilations se placent ailleurs
+avec LESBIN_BUILD_TMP (par défaut /root). Les cinq paquets locaux pèsent
+environ 130 Mio et l'installation des dépendances de compilation de
+Calamares occupe 1,3 Gio sur /. LESBIN_KEEP_BUILDDIR=1 conserve la racine
+de build après un échec (environ 15 Gio). Prévoir 10 à 15 minutes pour les
+paquets, puis 10 à 20 minutes pour le squashfs xz.
+Deux pannes de l'hôte rencontrées et corrigées : un qca-qt6 déclaré cassé
+faute de base XBPS à jour, réparé par xbps-install -fy botan, et un
+papirus-folders qui sortait en 2 parce que sudo transmet SUDO_USER, un
+compte absent de l'image (postsetup.sh le retire de l'environnement).
+
 Reconstruction de la candidate de travail
 Le processus local utilise une image ext4 isolée extraite du média
 void-mklive 0.14. Il applique les fichiers 0.15, vérifie leurs empreintes

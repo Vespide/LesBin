@@ -38,8 +38,8 @@
 5	Périphériques et impression physiques	SKIP	Aucun périphérique physique attribué aux VM.
 6	Cinq modules intégrés à Cinnamon	PASS	tests GTK sur Xvfb avec la version Cinnamon installée
 6	Identité 0.15, ID=void, protections XBPS	PASS	lesbin-os-release, empreintes de l'overlay et test live
-6	Build complet mklive depuis les dépôts	SKIP	mklive amont exige chroot/montages et loop; reconstruction isolée à partir du média mklive 0.14
-6	ISO distincte, SHA-256, paquets et log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv et preuves/verification-iso-finale.log, preuves/build-iso.log.
+6	Build complet mklive depuis les dépôts	PASS	void-mklive épinglé 92e580a exécuté en root sur l'hôte Void, sans VM: loop, 30 Gio libres. Cinq paquets locaux construits (calamares 3.4.3, waterfox 6.7.9, conky-manager2 2.7, lesbin-luacheck 1.1.2, webapp-manager 1.4.6) puis mkiso -s xz. ISO de 4 261 412 864 octets, SHA-256 14c27d7e1956d26da3935f4e4a90ddf9dc5f8e81148fc7b954f286a770aa2956, 953 paquets. candidate-mklive/build-mklive.log et manifeste-paquets.tsv.
+6	ISO distincte, SHA-256, paquets et log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv et preuves/verification-iso-finale.log, preuves/build-iso.log. Le build intégral produit candidate-mklive/lesbin-0.15-x86_64.iso, dont le live est vérifié en BIOS et en UEFI (preuves/vm-mklive-bios, preuves/vm-mklive-uefi).
 7	Live UEFI et BIOS	PASS	preuves/vm-finale-bios et preuves/vm-uefi-install, validation.tsv et session-retest.tsv.
 7	Installation Calamares UEFI (VM initiale)	FAIL	Plantage reproductible Qt6 sous QEMU TCG. preuves/vm-uefi-install/calamares-qt-failure.log.
 7	Installation Calamares UEFI (candidate corrigée)	PASS	QEMU TCG sans AVX/AVX2 sur disque 45 Gio dédié. preuves/vm-reprise-uefi/installation-résultat.txt.

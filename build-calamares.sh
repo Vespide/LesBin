@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds calamares as a local xbps package. usage: build-calamares.sh REPO_DIR (root, Void x86_64)
 set -eu
-here=$(cd "$(dirname "$0")" && pwd); repo=$1; w=$(mktemp -d /root/cala.XXXX)
+here=$(cd "$(dirname "$0")" && pwd); repo=$1; w=$(mktemp -d "${LESBIN_BUILD_TMP:-/root}/cala.XXXX")
 echo "144cbbf6bdcebfb21685950db4f0777218519df095f62f4aa392f28348110d18  $here/calamares-src/calamares-3.4.3.tar.gz" | sha256sum -c
 xbps-install -Sy gcc cmake ninja pkg-config extra-cmake-modules qt6-base-devel qt6-tools-devel qt6-tools qt6-svg-devel \
 	yaml-cpp-devel kpmcore-devel libpwquality-devel python3-devel polkit-qt6-devel kf6-kcoreaddons-devel \
