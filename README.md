@@ -83,9 +83,11 @@ Des **modèles** sont fournis dans `examples/` pour tout ce qui dépend de la ma
 
 ## État et licence
 
-- Projet privé, en développement actif (version 0.14).
+- Projet public, en développement actif.
+- **Dernier build : LesBin 0.14** (`lesbin-0.14-x86_64.iso`).
+  SHA-256 : `f80ba931847464ccb5d094ea759a7cab1eb4323eda01cde543efa5a5539cb95d`
 - Les scripts LesBin sont fournis pour ce projet.
-- Les ressources tierces (fonds d'écran, polices, icônes, thème Conky, Cinnamon, Void) gardent **leurs licences respectives** — voir `NOTICE.md` avant toute publication.
+- Les ressources tierces (fonds d'écran, polices, icônes, thème Conky, Cinnamon, Void) gardent **leurs licences respectives** — voir `NOTICE.md`.
 
 ---
 
@@ -102,3 +104,4 @@ Des **modèles** sont fournis dans `examples/` pour tout ce qui dépend de la ma
 | `docs/07-build-iso.md` | Construction de l'ISO |
 | `docs/08-security.md` | Sécurité et durcissement |
 | `docs/09-audit-0.14.md` | Audit de la version 0.14 |
+| `docs/10-release-0.14.md` | Build officiel 0.14 (ISO, empreinte) |
