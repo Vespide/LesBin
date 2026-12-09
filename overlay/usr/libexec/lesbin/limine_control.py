@@ -2,7 +2,8 @@
 import re
 from pathlib import Path
 
-from common import STATE, Error, atomic, atomic_json, event, json_file, mount
+from common import BOOT_STATUS, STATE, Error, atomic, atomic_json, event, json_file, mount
+from system import bootable
 
 SETTINGS = STATE / 'limine.json'
 CONFIGS = (Path('/efi/lesbin/limine.conf'), Path('/boot-fat/limine/limine.conf'), Path('/boot/lesbin/limine.conf'), Path('/boot/efi/EFI/lesbin/limine.conf'),
@@ -12,11 +13,16 @@ PROPERTIES = {'timeout', 'default_entry', 'term_foreground', 'term_background',
               'interface_resolution', 'wallpaper_style', 'wallpaper_disabled'}
 
 
-def config_path():
+def configured_path():
     file = Path('/etc/default/limine')
     value = file.read_text() if file.exists() else ''
     match = re.search(r'^CONF=["\']?(/(?:boot(?:-fat)?|efi)/[^\s"\']+/limine\.conf)["\']?\s*$', value, re.M | re.I)
-    candidates = (Path(match[1]),) if match else CONFIGS
+    return Path(match[1]) if match else None
+
+
+def config_path():
+    configured = configured_path()
+    candidates = (configured,) if configured else CONFIGS
     for p in candidates:
         if p.is_file() and not p.is_symlink() and mount(p).get('target') != '/':
             return p
@@ -26,6 +32,25 @@ def config_path():
 def entry_names(text):
     return [line[1:].strip() for line in text.splitlines()
             if line.startswith('/') and not line.startswith('//')]
+
+
+def publish(path, boot=Path('/boot')):
+    text = path.read_text()
+    atomic_json(BOOT_STATUS, {'amorçables': bootable(boot), 'limine': {
+        'chemin': str(configured_path() or path), 'entrées': entry_names(text), 'sauvegarde': BACKUP.exists(),
+    }})
+
+
+def inventory():
+    try:
+        path = config_path()
+        return {'chemin': str(path), 'entrées': entry_names(path.read_text()),
+                'sauvegarde': BACKUP.exists()}
+    except (Error, PermissionError) as exc:
+        status = json_file(BOOT_STATUS, {}).get('limine')
+        if status and mount('/boot', exact=True):
+            return status
+        return {'diagnostic': str(exc)}
 
 
 def validate(options):
@@ -98,6 +123,7 @@ def save(options):
         atomic(BACKUP, current.encode(), 0o600)
     atomic(path, new.encode())
     atomic_json(SETTINGS, options)
+    publish(path)
 
 
 def restore():
@@ -112,3 +138,4 @@ def restore():
     render(result, {})
     atomic(path, result.encode())
     SETTINGS.unlink(missing_ok=True)
+    publish(path)

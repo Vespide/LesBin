@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from common import Error, LINUX, event, output, perform
+from common import BOOT_STATUS, Error, LINUX, event, json_file, mount, output, perform
 import savepoints
 
 XBPS_QUERY = '/usr/bin/xbps-query'
@@ -34,8 +34,11 @@ def family(release):
     return f'linux{match[1]}' if match else ''
 
 
-def bootable():
-    boot = Path('/boot')
+def bootable(boot=Path('/boot')):
+    if os.geteuid() and not os.access(boot, os.R_OK | os.X_OK):
+        if not mount(boot, exact=True):
+            return []
+        return json_file(BOOT_STATUS, {}).get('amorçables', [])
     found = []
     for path in boot.glob('vmlinuz-*'):
         release = path.name.removeprefix('vmlinuz-')

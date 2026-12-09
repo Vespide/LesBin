@@ -66,6 +66,35 @@ class BootTests(unittest.TestCase):
         system.kernel_guard('linux6.12',['6.12.3_1','6.18.6_1'],'6.18.6_1')
 
 
+    def test_inventory_with_boot_files_reserved_for_root(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            status = folder/'boot-status.json'
+            config = folder/'limine.conf'
+            config.write_text(CONFIG)
+            canonical = Path('/efi/lesbin/limine.conf')
+            with (
+                patch.object(limine, 'BOOT_STATUS', status),
+                patch.object(limine, 'BACKUP', folder/'backup'),
+                patch.object(limine, 'configured_path', return_value=canonical),
+                patch.object(limine, 'bootable', return_value=['6.18.6_1']),
+            ):
+                limine.publish(config)
+            self.assertEqual(status.stat().st_mode & 0o777, 0o644)
+            with (
+                patch.object(limine, 'BOOT_STATUS', status),
+                patch.object(limine, 'config_path', side_effect=common.Error('Lecture privée.')),
+                patch.object(limine, 'mount', return_value={'fstype': 'vfat'}),
+                patch.object(system, 'BOOT_STATUS', status),
+                patch.object(system, 'mount', return_value={'fstype': 'vfat'}),
+                patch.object(system.os, 'geteuid', return_value=1000),
+                patch.object(system.os, 'access', return_value=False),
+            ):
+                self.assertEqual(limine.inventory()['entrées'], ['LesBin 0.15 libre', 'Windows'])
+                self.assertEqual(limine.inventory()['chemin'], str(canonical))
+                self.assertEqual(system.bootable(), ['6.18.6_1'])
+
+
 class PermissionsTests(unittest.TestCase):
     def test_distinct_polkit_executables(self):
         policies = ET.parse(REPO/'overlay/usr/share/polkit-1/actions/org.lesbin.control.policy')

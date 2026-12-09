@@ -17,7 +17,9 @@ WRITERS = ('savepoints', 'kernel', 'limine', 'driver', 'gaming')
 
 def read(feature):
     if feature == 'savepoints':
-        boot = {'root': mount('/'), 'boot': mount('/boot', exact=True), 'efi': mount('/boot/efi', exact=True)}
+        boot = {'root': mount('/'), 'boot': mount('/boot', exact=True),
+                'efi': mount('/efi', exact=True) or mount('/boot/efi', exact=True),
+                'boot-fat': mount('/boot-fat', exact=True)}
         return {'installation': installed(), 'volumes': boot, 'points': savepoints.catalogue()}
     if feature == 'kernel':
         return system.kernel_inventory()
@@ -26,12 +28,7 @@ def read(feature):
     if feature == 'gaming':
         return gaming.inventory()
     if feature == 'limine':
-        try:
-            path = limine_control.config_path()
-            return {'chemin': str(path), 'entrées': limine_control.entry_names(path.read_text()),
-                    'sauvegarde': limine_control.BACKUP.exists()}
-        except Error as exc:
-            return {'diagnostic': str(exc)}
+        return limine_control.inventory()
     raise Error('Module inconnu.')
 
 

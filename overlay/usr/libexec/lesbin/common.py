@@ -11,6 +11,7 @@ from pathlib import Path
 STATE = Path('/var/lib/lesbin-control')
 PRIVATE = STATE / 'private'
 CATALOG = STATE / 'savepoints.json'
+BOOT_STATUS = Path('/etc/lesbin-boot-status.json')
 LINUX = re.compile(r'linux[1-9][0-9]?\.[0-9]{1,3}\Z')
 ENV = {'PATH': '/usr/bin:/usr/sbin:/bin:/sbin', 'LC_ALL': 'C', 'HOME': '/root'}
 
