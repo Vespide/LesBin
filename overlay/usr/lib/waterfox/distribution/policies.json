@@ -1,0 +1,5 @@
+{
+  "policies": {
+    "Extensions": { "Install": ["file:///usr/share/lesbin/ublock-origin.xpi"] }
+  }
+}

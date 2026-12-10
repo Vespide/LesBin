@@ -1,0 +1,5 @@
+# General settings, "Disable compositing for full-screen windows": on by default.
+# The schema default is false, which keeps vsync on but costs frames in games.
+# Full-screen windows now bypass Muffin's compositor; windowed apps are unaffected.
+[org/cinnamon/muffin]
+unredirect-fullscreen-windows=true

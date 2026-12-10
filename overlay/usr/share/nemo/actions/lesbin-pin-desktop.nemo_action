@@ -1,0 +1,9 @@
+[Nemo Action]
+Name=Pin to Desktop
+Name[fr]=Épingler sur le bureau
+Comment=Put a shortcut to the selection on the desktop
+Exec=lesbin-pin-desktop %U
+Quote=double
+Selection=NotNone
+Extensions=any;
+Icon-Name=view-pin

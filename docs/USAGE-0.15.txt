@@ -1,0 +1,103 @@
+LesBin 0.15 — System settings
+================================
+
+The five pages live in Cinnamon System Settings, under Administration. They
+also open with cinnamon-settings lesbin_savepoints, lesbin_kernel,
+lesbin_limine, lesbin_driver and lesbin_gaming. The Refresh button reads the
+system state. Sensitive operations ask for confirmation and each uses a
+dedicated Polkit action. XBPS output is visible during the operation. The
+administrator log is /var/lib/lesbin-control/private/operations.jsonl.
+
+Savepoints
+Create a savepoint with a label, then use the selector to find it again. On
+ext4 the savepoint is a local system copy made with rsync. On a Btrfs root it
+uses a read-only snapshot. The backup stores the kernels, initramfs and LesBin
+Limine files on FAT volumes separately. The home directory, runtime
+directories and the package cache are excluded. Snapshots kept on the machine
+cover rolling the system back. An external backup is needed to protect the
+data against disk loss.
+
+XBPS operations started from the managers create a savepoint before a
+mutation. Retention is set with the number of savepoints to keep. The
+interface gives the offline restore procedure. That offline restore and the
+boot of the restored system are validated. The automatic restore entry in
+Limine stays disabled until a supervised qualification on hardware.
+
+Kernels and drivers
+Choose a versioned name under Kernels. Check the XBPS preview before starting
+the installation or the removal. The running kernel and the last kernel
+identified as bootable are protected. The existing XBPS and Limine hooks
+prepare the boot. NVIDIA DKMS requires compatible headers and a status check
+after the kernel installation.
+
+Drivers lists the detected PCI GPUs, the active drivers, the package versions
+and the Vulkan settings. The NVIDIA 580 path is conservative. It assumes
+NVIDIA compatibility already demonstrated by the active driver and the
+presence of a fallback kernel. The shared Mesa libraries and the active driver
+are protected against removal in the interface.
+
+Limine
+Choose an existing entry, a timeout, a resolution compatible with the hardware
+and colours in the indicated format. The LesBin background can be hidden or
+adjusted. The presentation backup allows returning to the previous settings
+while keeping the entries currently generated. The presentation settings are
+applied by limine-update to the new menus. The other EFI loaders are discovered
+by the existing generator.
+
+Gaming
+Profiles build a Steam option line per game, ending in %command%. The GameMode
+and Gamescope buttons check that their tools are present. The settings are
+reversible through the standard profile. The miniHud button opens the
+configurator present in the account. On the rebuilt medium it can also launch
+the miniHud 0.5 AppImage from the original medium. That one installs its tools
+in the account on first launch. It provides a Vulkan overlay and a metrics
+configurator. A full build without that AppImage needs a miniHud distribution
+already installed in the account.
+
+For Proton-GE, import an official archive and its published SHA-512 (SHA-256
+accepted if provided). The files are stored under
+$XDG_DATA_HOME/lesbin-control/proton (~/.local/share by default). Start Steam
+with lesbin-steam to add that folder to the compatibility tool search. Quit an
+already running Steam instance before that start. The tools and backups
+already present in the Steam tree are not modified by the import.
+
+Desktop profile
+In a test account, run lesbin-desktop-profile light, then close and reopen the
+session. The profile disables the Cinnamon effects and replaces the Conky
+autostart with a widget set to ten seconds. Run lesbin-desktop-profile
+standard then reopen the session to restore the saved settings. System
+services and autostarts outside Conky remain configurable independently.
+
+Debian and Ubuntu packages
+From Nemo, open the .deb file with the LesBin installer. The terminal
+equivalent is deb-install package.deb, run from the user account.
+
+The default path starts the ubuntu-deb Distrobox container from the Ubuntu
+24.04 image in rootless Podman. The file is copied to a temporary directory
+accessible to the container. APT synchronises its Ubuntu indexes, reads the
+Debian dependencies, picks the available versions and alternatives, then
+downloads the needed packages with its usual checks. dpkg installs their files
+and runs their configuration scripts inside Ubuntu. The exportable commands
+and application entries are then integrated into the LesBin account through
+Distrobox.
+
+The deb-install --native package.deb command extracts the archive and hands
+its files to xdeb. The converter reads the libraries the ELF binaries need with
+objdump and maps them to the Void packages with the shlibs table. It builds an
+.xbps and a temporary local index. XBPS shows the transaction and resolves the
+declared dependencies of the .xbps from its installed database, the temporary
+index and the active Void repositories. The Debian scripts are omitted on this
+path. Dependencies declared only in the Debian metadata, the expected services
+and ABI incompatibilities require a check of the package before use. The XBPS
+zstd package provides Debian .tar.zst decompression.
+
+Known limits of the candidate
+The BIOS installation is validated in a SeaBIOS VM (MSDOS table, Limine in the
+MBR, installed disk booted alone); it has not been replayed on physical
+hardware. The full void-mklive build from the repositories is validated
+(candidate-mklive); the delivery ISOs remain rebuilds of the verified 0.14
+medium.
+Real kernel and NVIDIA DKMS driver replacements, games, SMB sharing and
+physical printing need dedicated hardware. In a VM, the Cinnamon desktop
+installed on standard QEMU VGA was black with llvmpipe during the UEFI attempt;
+2D rendering works and the BIOS session of that attempt displayed normally.

@@ -1,0 +1,67 @@
+#!/bin/sh
+# Writes the Limine menu: installed kernels, then the other systems. Settings: /etc/default/limine
+set -eu
+cfg=${LIMINE_DEFAULT:-/etc/default/limine}
+[ -f "$cfg" ] || exit 0
+CMDLINE= CONF= KPATH= BOOT=/boot
+. "$cfg"
+name() { printf '%s' "$1" | tr -d '/\\#\n'; }
+out=$(mktemp); mnt=$(mktemp -d); trap 'rm -f "$out"; rmdir "$mnt"' EXIT
+printf 'timeout: 5\ninterface_branding: LesBin 0.15\n' > "$out"
+# boot() is the partition Limine was started from, the one holding $CONF
+splash=/usr/share/void-deb/splash.png
+if [ -f "$splash" ] && cp "$splash" "${CONF%/*}/splash.png"; then
+	[ "$FIRMWARE" = uefi ] && dir=/lesbin || dir=/limine
+	printf 'wallpaper: boot():%s/splash.png\nwallpaper_style: centered\nbackdrop: 000000\nterm_background: ff000000\n' "$dir" >> "$out"
+fi
+n=0
+for v in $(ls "$BOOT" | sed -n 's/^vmlinuz-//p' | sort -rV); do
+	[ -s "$BOOT/initramfs-$v.img" ] || continue
+	printf '\n/LesBin 0.15 %s\n    protocol: linux\n    path: %s/vmlinuz-%s\n    module_path: %s/initramfs-%s.img\n    cmdline: %s\n' \
+		"$v" "$KPATH" "$v" "$KPATH" "$v" "$CMDLINE" >> "$out"
+	n=$((n+1))
+done
+[ "$n" -gt 0 ] || { echo "limine-update: no bootable kernel in $BOOT, menu left unchanged" >&2; exit 1; }
+
+# UEFI: every loader found on the EFI partitions
+esp_entries() { # mountpoint partuuid
+	for d in "$1"/EFI/*/ "$1"/*/; do  # /<distro>/limine.efi: other systems' Limine
+		case $(basename "$d" | tr A-Z a-z) in boot|lesbin|efi) continue ;; esac
+		for f in "$d"Boot/bootmgfw.efi "$d"shimx64.efi "$d"grubx64.efi "$d"systemd-bootx64.efi "$d"limine.efi; do
+			[ -f "$f" ] || continue
+			t=$(basename "$d"); [ "$t" != Microsoft ] || t=Windows; case $t in limine) t="Other Limine" ;; mint) t="Linux Mint" ;; esac
+			printf '\n/%s\n    protocol: efi\n    path: guid(%s):%s\n' "$(name "$t")" "$2" "${f#"$1"}" >> "$out"
+			break
+		done
+	done
+}
+if [ "$FIRMWARE" = uefi ]; then
+	lsblk -nrpo PATH,PARTTYPE,PARTUUID | while read -r dev type uuid; do
+		[ "$type" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b ] && [ -n "$uuid" ] || continue
+		at=$(findmnt -nro TARGET -S "$dev" | head -1)
+		if [ -n "$at" ]; then esp_entries "$at" "$uuid"
+		elif mount -t vfat -o ro "$dev" "$mnt" 2>/dev/null; then esp_entries "$mnt" "$uuid"; umount "$mnt"; fi
+	done
+else
+	# -v -T: $BOOT is a bind of <fat>/lesbin, or that folder itself during the install
+	own=$(lsblk -nrpo PKNAME "$(findmnt -nvro SOURCE -T "$BOOT")" | head -1)
+	{ os-prober 2>/dev/null || :; } | while IFS=: read -r dev title _ kind; do
+		disk=$(lsblk -nrpo PKNAME "$dev" | head -1)
+		id=$(lsblk -dnro PTUUID "$disk"); key=mbr_id
+		[ "$(lsblk -dnro PTTYPE "$disk")" = dos ] || key=gpt_guid
+		case $kind in
+			chain) part=$(cat "/sys/class/block/${dev##*/}/partition") ;;
+			linux) [ "$disk" != "$own" ] || continue; part=0 ;;
+			*) continue ;;
+		esac
+		printf '\n/%s\n    protocol: bios_chainload\n    %s: %s\n    partition: %s\n' "$(name "$title")" "$key" "$id" "$part" >> "$out"
+	done
+fi
+# the new file replaces the old one only once fully written
+if [ -x /usr/libexec/lesbin/rewrite-limine ]; then /usr/libexec/lesbin/rewrite-limine "$out"; fi
+cp "$out" "$CONF.new"; sync "$CONF.new"; mv "$CONF.new" "$CONF"; sync
+
+# Publish the only view Cinnamon needs when /boot is restricted to root.
+if [ "$(id -u)" -eq 0 ] && [ -x /usr/libexec/lesbin/publish-boot-info ]; then
+    /usr/libexec/lesbin/publish-boot-info "$CONF" "$BOOT"
+fi

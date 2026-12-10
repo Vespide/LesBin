@@ -1,0 +1,28 @@
+---
+componentName: void
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: "LesBin 0.15"
+  shortProductName: "LesBin 0.15"
+  version: "0.15"
+  shortVersion: "0.15"
+  versionedName: "LesBin 0.15"
+  shortVersionedName: "LesBin 0.15"
+  bootloaderEntryName: "LesBin 0.15"
+images:
+  productIcon: "logo.svg"
+  productLogo: "installer.svg"
+  productWelcome: "installer.svg"
+style:
+  SidebarBackground: "#2a3344"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#ffffff"
+  SidebarBackgroundCurrent: "#cd7ebf"
+slideshow: [ "installer.png" ]
+slideshowAPI: 1

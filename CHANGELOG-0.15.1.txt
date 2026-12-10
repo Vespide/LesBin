@@ -1,0 +1,87 @@
+LesBin 0.15 — Rebuilt medium, 10 December 2026
+Release of the original 0.15 candidate, second image
+
+This image takes the validated 0.15 candidate and adds three requested
+items. The system identity remains 0.15: /etc/os-release still reports
+VERSION_ID="0.15", no version migration is performed.
+
+- Added the Spicy Clipboard Manager applet (spicy-clipboard-applet@Twilight0,
+  Twilight0, latest release of 7 July 2026) in
+  /usr/share/cinnamon/applets/, so it is available to all accounts. It is
+  enabled by default on the left panel, in position 2, identifier 16, through
+  the enabled-applets of 90_void-deb.gschema.override; next-applet-id moves
+  from 16 to 17 so that Cinnamon does not reassign that identifier.
+  Installed dependencies: yad 15.0_1, xclip 0.13_2, xdotool 4.20260303.1_1.
+  The LesBin session runs under Xorg; the Wayland path of the applet (dotool)
+  is not installed and is not used.
+
+- Added BlueZ: bluez 5.88_1, bluez-obex 5.88_1 and libspa-bluetooth 1.6.12_2,
+  with libspa-bluez5.so and its codecs (SBC, AAC, aptX, FastStream, LDAC, LC3,
+  Opus, mSBC, CVSD, HFP). The bluetoothd service is linked in
+  /etc/runit/runsvdir/default/, so it is started by runit at boot, both live
+  and on the installed system. bluetoothctl is present for pairing.
+
+- Enabled by default the Cinnamon option "Disable compositing for full-screen
+  windows": org.cinnamon.muffin unredirect-fullscreen-windows=true in a new
+  dconf file (02-lesbin-compositing). The schema default is false; full-screen
+  windows now bypass the Muffin compositor, windowed applications are
+  unchanged.
+
+Checks run
+
+- test.sh, 18 checks, including two new blocks: the applet ships with a
+  consistent metadata.json, present exactly once on the panel with identifier
+  16 and next-applet-id at 17, and the bluez, bluez-obex, libspa-bluetooth,
+  yad, xclip and xdotool packages are indeed in the build list; the dconf file
+  carries the key unredirect-fullscreen-windows=true and postsetup.sh installs
+  the bluetoothd link.
+- tests/test_control.py, 15 tests.
+- postsetup.sh now refuses an image without the bluetoothd service, without
+  bluetoothctl, yad, xclip or xdotool, without the libspa-bluez5 plugin, or
+  without the spicy clipboard applet: an omission makes the build fail instead
+  of producing a silently incomplete image.
+- Check in the final image, ext4 root mounted from the squashfs: the five
+  applet files, the bluetoothd link to /etc/sv/bluetoothd, the four
+  executables, the ten BlueZ SPA codecs, no __pycache__ or .pyc in
+  /usr/libexec/lesbin, the applet string present in gschemas.compiled, the
+  compositing key present in the compiled local dconf, and gsettings on the
+  image schemas returning
+  'panel1:left:2:spicy-clipboard-applet@Twilight0:16'.
+
+Image produced
+
+- candidate-mklive-bluetooth/lesbin-0.15-x86_64.iso
+- 4 308 885 504 bytes, that is 47 472 640 bytes more than the clean image
+  (4 261 412 864), which matches the new packages and the applet icon.
+- SHA-256 f7832aef5846f69fad793795641e4f565df79b536456d4dde361ac2c466db6af
+- Full void-mklive build, 1 013 packages unpacked according to the log, xz
+  compressor, isolinux and GRUB EFI boot produced.
+- Log: preuves/build-iso-bluetooth/build.log
+- Copy to the Transcend 128 GB Ventoy key, checksum read back identical after
+  copy and sync.
+
+Boot of the live system in a BIOS VM
+
+The live system of this image was booted in a SeaBIOS VM (KVM, 8 GiB, SSH
+port 22041) after the build, and checked in the real session:
+
+- `LesBin 0.15` identity;
+- `sv status bluetoothd`: run, process 981 `bluetoothd -n`, bluetoothctl 5.88;
+- applet present in /usr/share/cinnamon/applets and visible in the left
+  vertical panel, under the window group icons (capture session-live.png);
+- `gsettings get org.cinnamon.enabled-applets` then `dconf read` in the anon
+  user session return 'panel1:left:2:spicy-clipboard-applet@Twilight0:16' and
+  true for unredirect-fullscreen-windows, so the default values do reach the
+  session from the schema compilation;
+- yad, xclip and xdotool executable in the live system.
+
+Evidence: preuves/vm-live-bluetooth/verification-live.txt and
+session-live.png.
+
+Limits
+
+- No Bluetooth radio was tested: QEMU exposes no adapter, `bluetoothctl list`
+  is empty. The service starts and the codecs are there; no pairing was done.
+- The Calamares installation of this image was not replayed, neither in BIOS
+  nor in UEFI: only the live image was booted.
+- The effect of compositing on in-game performance is not measured.

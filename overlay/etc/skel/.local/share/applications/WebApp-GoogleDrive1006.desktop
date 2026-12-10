@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=Google Drive
+Comment=Web App
+Exec=lesbin-webapp GoogleDrive1006 lesbin-webapp-google-drive https://drive.google.com/
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=lesbin-webapp-google-drive
+Categories=GTK;WebApps;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-GoogleDrive1006
+StartupNotify=true
+X-WebApp-Browser=Waterfox
+X-WebApp-URL=https://drive.google.com/
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true

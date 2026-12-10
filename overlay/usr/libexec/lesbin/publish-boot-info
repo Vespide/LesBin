@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+"""Publish the boot information used by the Cinnamon modules."""
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, '/usr/libexec/lesbin')
+import limine_control
+
+if os.geteuid() != 0 or len(sys.argv) != 3:
+    raise SystemExit(2)
+limine_control.publish(Path(sys.argv[1]), Path(sys.argv[2]))

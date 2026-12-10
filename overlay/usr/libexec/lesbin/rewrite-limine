@@ -1,0 +1,11 @@
+#!/usr/bin/python3 -I
+"""Apply the presentation settings after Limine generation."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, '/usr/libexec/lesbin')
+from limine_control import apply
+
+if len(sys.argv) != 2:
+    raise SystemExit(2)
+apply(Path(sys.argv[1]))

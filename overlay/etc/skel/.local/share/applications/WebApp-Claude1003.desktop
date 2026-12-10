@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=Claude
+Comment=Web App
+Exec=lesbin-webapp Claude1003 lesbin-webapp-claude https://claude.ai/
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=lesbin-webapp-claude
+Categories=GTK;WebApps;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-Claude1003
+StartupNotify=true
+X-WebApp-Browser=Waterfox
+X-WebApp-URL=https://claude.ai/
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true

@@ -1,0 +1,24 @@
+Audit of the real base
+======================
+The local sources are under "Voide Cinamon/sources". They contained no Git
+repository. The GitHub reference given returned HTTP 404, including for remote
+reading. The local branch starts at 65bc327.
+The final 0.14 ISO is kept in its original location and its SHA-256 is checked
+in preuves/iso-0.14.sha256.log. The 6e7815d reconciliation reproduces the
+Calamares and Limine scripts read from that medium.
+
+Void glibc and runit, Cinnamon/Xorg, LightDM, PipeWire, Steam/multilib,
+NVIDIA 580, the AI agents, the local packages and deb-install already existed.
+The exact package inventory comes from the XBPS registry in the live system.
+The void-mklive repository declared in the sources was inspected at the
+expected commit. It has to mount an ext4 file through loop, mount a FAT
+partition for GRUB and run chroots. The local build takes the image from that
+pipeline into derived files under /2tb.
+
+The initial host measurements are a hint. The VM protocol performs two standard
+reconnects and two reconnects with the light profile applied to the test
+account. Each reading at rest follows a 120-second wait and uses smaps_rollup
+plus a CPU delta over two seconds. The Nemo trials use an empty folder and 72
+synthetic PNGs, with readings before, during and after a requested close. The
+traces marked window-absent do not validate navigation. The host and the
+personal SMB share were not used as mutation surfaces.

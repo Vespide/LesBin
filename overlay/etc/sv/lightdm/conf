@@ -1,0 +1,2 @@
+# runit services get no locale: greeter language
+set -a; [ ! -r /etc/locale.conf ] || . /etc/locale.conf; set +a

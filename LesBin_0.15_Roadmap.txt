@@ -1,0 +1,90 @@
+LESBIN 0.15 — PROPOSED OFFICIAL ROADMAP
+Control Center & Desktop Optimization Update
+
+GOAL
+Build an administration suite integrated into Cinnamon settings and slim the desktop down without sacrificing gaming stability or LesBin 0.14 software compatibility.
+
+BASE TO PRESERVE
+- Void Linux x86-64 glibc, XBPS, runit (PID 1), Cinnamon 6.6 / Xorg, LightDM, Nemo, Muffin, PipeWire and WirePlumber.
+- Limine, limine-update, kernel hooks, EFI detection and the LesBin identity protected across updates.
+- Steam, Vulkan 32/64-bit, multilib, NVIDIA 580 DKMS support depending on hardware and kernel compatibility.
+- deb-install: Ubuntu 24.04 through rootless Podman and APT by default; .deb to .xbps conversion with --native; Nemo association.
+- Existing customisation, applications, AI agents and local packages. Preserve their features without forcing them to start permanently.
+- void-mklive build and Calamares installation.
+
+PROPOSED ARCHITECTURE
+Python/GTK3, Cinnamon Settings modules, a shared backend with strict validation, logging independent of systemd and Polkit permissions limited per action. Unprivileged interface; system operations in dedicated helpers. Show progress, errors and real results. No arbitrary commands run as root.
+
+1. DRIVER MANAGER
+[ ] Detect the PCI hardware and the active drivers.
+[ ] Identify the NVIDIA, AMD and Intel drivers compatible with the hardware and the available repositories.
+[ ] Install, replace and uninstall drivers with a preview of the changes.
+[ ] Check DKMS, headers, initramfs and the modules of the target kernel.
+[ ] Check OpenGL, Vulkan and the 32/64-bit multilib libraries.
+[ ] Keep a fallback configuration; never remove a working driver without validation.
+
+2. KERNEL MANAGER
+[ ] Show the installed kernels, the ones available through XBPS and the running kernel.
+[ ] Install and remove kernels and manage the matching headers.
+[ ] Forbid removing the running kernel and the last bootable kernel.
+[ ] Check DKMS and initramfs before declaring a kernel ready.
+[ ] Refresh Limine through the existing hooks and keep a fallback kernel.
+
+3. LIMINE MANAGER
+[ ] Customise wallpaper, colours and resolution according to the capabilities of the installed version.
+[ ] Set the boot timeout and the default entry.
+[ ] Detect the other EFI loaders without modifying their files.
+[ ] Back up, validate and restore the configuration.
+[ ] Preserve the existing entries and the automatic generation through limine-update.
+
+4. GAMING TWEAKS
+[ ] Enable/disable GameMode.
+[ ] Configure miniHud (replaces MangoHud in the roadmap; check its actual implementation).
+[ ] Manage the Proton-GE versions without overwriting user installations.
+[ ] Configure Gamescope when compatible.
+[ ] Check Steam, Vulkan 32/64-bit, drivers and multilib.
+[ ] Manage reversible performance profiles, with no aggressive optimisation by default.
+[ ] Test launching Steam and representative games before/after the update; document the results and the hardware.
+
+5. SAVEPOINTS MANAGER
+[ ] Detect the file system and the real partitioning.
+[ ] If Btrfs: study Snapper, manual and automatic creation before risky XBPS operations.
+[ ] Show, restore and delete the savepoints; retention policy and available space.
+[ ] Integrate the recovery into Limine if technically validated.
+[ ] Back up the FAT /boot and the LesBin EFI files separately; keep kernel/initramfs/snapshot consistent.
+[ ] If ext4: provide a verified backup/restore alternative; never convert partitions automatically.
+[ ] Test the full restore in a VM before enabling it by default.
+
+6. CINNAMON OPTIMIZATION
+Codex finding: Nemo 2.6 GiB of PSS, Cinnamon 232 MiB, Nemo desktop 34 MiB. Single measurement, cause not established. No setting changed during the reading.
+[ ] Measure a clean session after two minutes at rest: PSS, idle CPU, time until the desktop is usable. Repeat under identical conditions and record hardware, versions and method.
+[ ] Isolate Nemo: empty local folder, thumbnail-rich folder, SMB share; test extensions one by one (including custom ones), memory before navigation, after navigation and after closing.
+[ ] Compare several Conky instances with a single widget refreshed less often.
+[ ] Test the reduction of Cinnamon effects separately; measure the gains.
+[ ] Inventory Docker, CUPS, SSH, Tailscale and the other services/autostarts; disable only the unnecessary items after validating the usages.
+[ ] Formalise a light profile in a separate account; version the Cinnamon/Nemo settings, autostarts and runit services.
+[ ] Check network, SMB, sound, devices, printing if used, AI agents, .deb integration and gaming.
+[ ] Integrate only the settings whose benefit is reproducible and free of regression; keep an option to return to the standard profile.
+runit documentation: https://docs.voidlinux.org/config/services/index.html
+
+DEVELOPMENT ORDER
+0. Repository audit and Nemo/Cinnamon baseline measurements (first concrete task).
+1. Shared backend and Savepoints; test the recovery.
+2. Kernel Manager then Limine Manager.
+3. Driver Manager.
+4. Gaming Tweaks.
+5. Finish the light Cinnamon profile (the investigations can proceed in parallel).
+6. ISO integration, tests, documentation and candidate publication.
+
+0.15 VALIDATION
+[ ] Successful ISO build, logs kept, SHA-256 and package manifest.
+[ ] Live boot and Calamares installation in a UEFI VM; BIOS if supported, otherwise documented limitation.
+[ ] Reboot of the installed system, Cinnamon session, runit, network, audio and devices.
+[ ] Five modules visible and working; tests of permissions, cancellations, errors and protections.
+[ ] Recovery, kernel, Limine and driver tests; physical GPU tests if hardware available.
+[ ] Tests of both .deb modes on compatible trusted packages; no promise of universal compatibility.
+[ ] Cinnamon/Nemo comparison before/after, repeated measurements and gaming results with no observed regression.
+[ ] User documentation, known limitations and changelog.
+
+OUT OF SCOPE
+The universal LesPkg and the advanced LesAI system remain for later versions. The names, the Btrfs/Snapper choices and the backend architecture are proposals to be confirmed in the repository. Do not announce gains or hardware compatibility that were not measured.

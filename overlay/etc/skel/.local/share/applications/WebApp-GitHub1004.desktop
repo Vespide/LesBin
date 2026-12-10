@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=GitHub
+Comment=Web App
+Exec=lesbin-webapp GitHub1004 lesbin-webapp-github https://github.com/
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=lesbin-webapp-github
+Categories=GTK;WebApps;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-GitHub1004
+StartupNotify=true
+X-WebApp-Browser=Waterfox
+X-WebApp-URL=https://github.com/
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true

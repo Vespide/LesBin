@@ -1,0 +1,6 @@
+#!/bin/sh
+# Puts the installer icon on the live user's desktop.
+[ -b /dev/mapper/live-base ] || exit 0
+d=$(xdg-user-dir DESKTOP); mkdir -p "$d"
+cp /usr/local/share/applications/void-install.desktop "$d/" && chmod 755 "$d/void-install.desktop"
+gio set "$d/void-install.desktop" metadata::trusted true 2>/dev/null

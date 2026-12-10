@@ -1,0 +1,53 @@
+LesBin 0.15 — Candidate
+========================
+
+- Added the five Cinnamon administration pages and a shared backend with
+  validation, an operations log and Polkit authorisations.
+- Added the ext4 system backups and Btrfs snapshots, the LesBin FAT/EFI
+  backups, and an explicit restore from a rescue medium.
+- Added the XBPS protections for kernels and drivers, and Limine presentation
+  settings compatible with the existing generator.
+- Added the gaming launch profiles, a Steam/Vulkan inventory and the Proton-GE
+  import into a separately managed directory.
+- Added a reversible Cinnamon/Conky user profile.
+- Prepared the LesBin 0.15 identity and the medium rebuild compatible with the
+  boot modes of the 0.14 ISO.
+- Fixed the Calamares launcher cache in the sources after the live test. The
+  build log identifies the commit of each ISO.
+- Integrated the configurator of the miniHud 0.5 AppImage inherited from the
+  medium, giving priority to the configurator already installed in the account.
+- Validated the full restore: clone of the installed system restored offline
+  from an ext4 savepoint, then booted alone by Limine, with system files
+  restored and personal files kept.
+- Automatic restore Limine entry left disabled: the offline restore and the
+  boot of the restored clone are validated, the supervised qualification on
+  hardware remains to be done.
+- Validated the Ubuntu .deb path through rootless Podman on the fixed
+  candidate: APT installs the test package and exports it into the account.
+- Removed the separate UEFI partition layout, never shipped: lesbin-install no
+  longer copies a missing partition-uefi.conf. A single FAT32 /boot + ext4 /
+  layout serves both firmwares, the one of the validated UEFI installations;
+  void-boot-check accepts the ESP mounted on /boot.
+- Validated the BIOS installation in a SeaBIOS VM: MSDOS table, Limine
+  installed in the MBR with a boot sector backup, installed disk booted alone
+  then a Cinnamon session, and offline check of the 0.15 identity, the fstab
+  and the runit services.
+- Added repo/vm/bios-install.sh, the missing BIOS installation harness: fresh
+  qcow2, SeaBIOS without UEFI firmware, serial log, QMP socket and SSH, live
+  and installed phases.
+- Full void-mklive build from the repositories run and successful: five local
+  packages built then mkiso xz. The live system of the produced ISO boots in
+  BIOS mode and carries the 0.15 identity, Calamares, Limine and the five
+  modules.
+- The build accepts LESBIN_BUILD_TMP to move the compilations out of a /root
+  that is too small, and LESBIN_KEEP_BUILDDIR=1 to keep the build root after a
+  failure.
+- postsetup.sh removes SUDO_USER from the papirus-folders call: the build host
+  passes it through sudo and that account, absent from the image, made the
+  script fail with exit code 2.
+- The ISO from the full build is installed and booted in a BIOS VM: MSDOS
+  table, Limine in the MBR, standalone installed system with a Cinnamon
+  session, 0.15 identity, 14 runit services and 949 packages.
+- postsetup.sh now refuses any Python bytecode in /usr/libexec/lesbin: the
+  previous medium shipped a __pycache__ created by the tests before the build.
+  The rebuilt ISO is verified without bytecode, with the five working modules.

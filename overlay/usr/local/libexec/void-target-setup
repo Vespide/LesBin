@@ -1,0 +1,76 @@
+#!/bin/sh
+# Runs chrooted in the freshly installed system (Calamares shellprocess).
+set -eu
+# Calamares writes fr_FR.utf8, Void's locale list says fr_FR.UTF-8
+sed -i 's/\.utf8$/.UTF-8/' /etc/locale.conf
+lang=$(sed -n 's/^LANG=//p' /etc/locale.conf | tr -d '"'); : "${lang:=C.UTF-8}"
+for l in $(sed -n 's/^L[A-Z_]*=//p' /etc/locale.conf | tr -d '"' | sort -u); do
+	sed -i "/^#${l} /s/^#//" /etc/default/libc-locales
+done
+grep -q "^${lang} " /etc/default/libc-locales || [ "$lang" = C.UTF-8 ]
+xbps-reconfigure -f glibc-locales
+# Calamares writes vconsole.conf, Void reads rc.conf
+map=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d '"')
+[ -z "$map" ] || sed -i "s|^#*KEYMAP=.*|KEYMAP=$map|" /etc/rc.conf
+# Cinnamon: chosen layout first, then the other of us/fr (Super+Space switches)
+f=/usr/share/glib-2.0/schemas/90_void-deb.gschema.override
+opt() { sed -n "s/.*\"$1\" *\"\([^\"]*\)\".*/\1/p" /etc/X11/xorg.conf.d/00-keyboard.conf | head -1; }
+l=$(opt XkbLayout | cut -d, -f1); v=$(opt XkbVariant | cut -d, -f1); l=${l:-us}
+other=us; [ "$l" != us ] || other=fr
+sed -i "s|^sources=.*|sources=[('xkb', '$l${v:++$v}'), ('xkb', '$other')]|" "$f"
+glib-compile-schemas /usr/share/glib-2.0/schemas
+# fresh machine id (Calamares' machineid module needs systemd)
+rm -f /etc/machine-id /var/lib/dbus/machine-id
+mkdir -p /var/lib/dbus; dbus-uuidgen --ensure=/etc/machine-id; ln -s /etc/machine-id /var/lib/dbus/machine-id
+# live-only pieces
+rm -f /etc/runit/runsvdir/default/sshd /etc/motd /usr/sbin/void-installer /usr/bin/void-installer \
+	/etc/xdg/autostart/void-live-icon.desktop /usr/local/bin/void-live-icon
+# the live boot hook sets this, the pristine image does not
+sed -i 's/^#*user-session=.*/user-session=cinnamon/' /etc/lightdm/lightdm.conf
+printf 'LesBin 0.15 \\r (\\l)\n\n' > /etc/issue
+passwd -l root
+kver=$(ls /usr/lib/modules | sort -V | tail -1)
+dracut --no-hostonly --add-drivers ahci --force "/boot/initramfs-$kver.img" "$kver"
+# Limine instead of GRUB
+xbps-remove -y calamares grub-x86_64-efi grub-i386-efi grub
+rm -rf /boot/grub /etc/default/grub
+part=$(findmnt -nro SOURCE /boot); disk=$(lsblk -nrpo PKNAME "$part" | head -1)
+root=$(findmnt -nro UUID /); L=/usr/share/limine
+# rule: each system keeps its kernels and its Limine in /<distro>/ of the FAT32 partition. The FAT32 /boot
+# (void-boot-check) gets its own mount point, and /boot becomes a bind of its lesbin/ folder.
+if [ -d /sys/firmware/efi ]; then
+	# void-boot-check allowed the EFI partition on /boot/efi or as /boot itself
+	if esp=$(findmnt -nro SOURCE /boot/efi); then espdir=/boot/efi; kmnt=/boot-fat; else esp=$part; espdir=/boot; kmnt=/efi; fi
+	fw=uefi; mkdir -p /efi
+	# Limine reads limine.conf next to its .efi first
+	mkdir -p $espdir/lesbin; cp $L/BOOTX64.EFI $espdir/lesbin/limine.efi
+	conf=$espdir/lesbin/limine.conf; fconf=/efi/lesbin/limine.conf; kpath="guid($(lsblk -dnro PARTUUID "$part")):/lesbin"
+else
+	# Limine BIOS only looks for its files in standard paths (/limine/); the kernels still go to lesbin/
+	fw=bios; kmnt=/boot-fat; mkdir -p /boot/limine; cp $L/limine-bios.sys /boot/limine/
+	conf=/boot/limine/limine.conf; fconf=$kmnt/limine/limine.conf; kpath="boot():/lesbin"
+fi
+mkdir -p /boot/lesbin "$kmnt"
+# only LesBin's kernel files: the FAT32 partition may be shared with other systems
+for v in $(ls /usr/lib/modules); do
+	for f in /boot/*-"$v" /boot/*-"$v".img; do [ ! -e "$f" ] || mv "$f" /boot/lesbin/; done
+done
+# fstab-begin (test.sh runs this line)
+awk -v k="$kmnt" '$2 == "/boot" { $2 = k } $2 == "/boot/efi" { $2 = "/efi" } { print } END { print k "/lesbin /boot none bind 0 0" }' /etc/fstab > /etc/fstab.new
+# fstab-end
+cat /etc/fstab.new > /etc/fstab; rm /etc/fstab.new
+# the installed system's paths, and this chroot's mounts for the first menu
+def() { printf '# after a change: sudo limine-update\nFIRMWARE=%s\nCMDLINE="root=UUID=%s ro loglevel=4"\nCONF=%s\nKPATH="%s"\nBOOT=%s\n' "$fw" "$root" "$1" "$kpath" "$2"; }
+def "$fconf" /boot > /etc/default/limine
+def "$conf" /boot/lesbin > /tmp/limine-install
+[ -n "$root" ] && [ "${kpath%%)*}" != "guid(" ]
+LIMINE_DEFAULT=/tmp/limine-install limine-update; rm /tmp/limine-install
+# last, once everything it needs is on disk; EFI/boot is left to the other systems
+if [ $fw = uefi ]; then
+	efibootmgr -q -c -d "$(lsblk -nrpo PKNAME "$esp" | head -1)" -p "$(cat "/sys/class/block/${esp##*/}/partition")" \
+		-L "LesBin 0.15" -l '\lesbin\limine.efi'
+else
+	limine bios-install --uninstall-data-file=/var/lib/limine-mbr-backup "$disk"
+fi
+rm -rf /etc/calamares /usr/local/lib/calamares
+rm -f /usr/local/libexec/void-target-setup /usr/local/libexec/void-boot-check /usr/local/libexec/lesbin-install /usr/local/share/applications/void-install.desktop

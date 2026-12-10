@@ -1,0 +1,64 @@
+step	requirement	state	evidence or limit
+0	Repository and local sources	PASS	Git import 65bc327, ISO reconciliation 6e7815d. The GitHub repository returned 404 in that session.
+0	Audit of the existing tools and tests	PASS	preuves/tests-base.log, preuves/tests-regression.log, preuves/transaction-outils.txt, preuves/outils-xbps.log
+0	Clean session, PSS/CPU and repetitions	PASS	Two repetitions per profile, 120 s at rest, preuves/comparatif-cinnamon.tsv.
+0	Empty and thumbnail folders, closing	PASS	Action readings in the VM, preuves/vm-finale-bios/nemo-isole.tsv. The intermittent no-window case and the absence of SMB limit the interpretation.
+0	SMB network share	SKIP	No SMB test share provided in the VM. The host is excluded from the write tests.
+1	Shared backend, validation, log and progress	PASS	overlay/usr/libexec/lesbin, preuves/tests-modules.log
+1	Five Polkit authorisations	PASS	overlay/usr/share/polkit-1/actions/org.lesbin.control.policy, structure test
+1	Interface cancellation	PASS	preuves/tests-gtk.log, GTK tests on a private Xvfb
+1	Local ext4 backup and FAT/EFI files	PASS	ext4 test with rsync and test files; preuves/tests-modules.log
+1	Btrfs snapshots	PASS	Creation and restore of Btrfs files on disposable volumes in the VM, preuves/vm-candidate/restauration.log.
+1	Creation before XBPS mutations	PASS	test_dry_run_and_savepoint_precede_xbps and test_declined_savepoint_stops_xbps
+1	Listing, removal and retention	PASS	Tests of the catalogue and of a restore followed by a removal
+1	Full restore of the booted system	PASS	Offline restore of the installed clone then standalone boot by Limine: ext4 root, restored system file, personal file kept and Limine timeout restored. preuves/vm-reprise-secours/redemarrage-restaure.log
+1	Limine entry for automatic restore	SKIP	The offline restore and the restored boot are validated. The automatic entry stays deliberately disabled before a supervised qualification.
+2	Kernel Manager inventory	PASS	overlay/usr/libexec/lesbin/system.py
+2	Protect the running and the last bootable kernel	PASS	Real refusal to remove the running kernel in preuves/vm-reprise-uefi/limine-kernel-actions.log. Last kernel covered by test_cannot_remove_running_or_last_kernel.
+2	Installation, removal, headers, initramfs	SKIP	XBPS mutations covered by simulated tests. The real replacement of a kernel in a VM remains.
+2	NVIDIA DKMS and fallback kernel on the candidate	SKIP	Condition check implemented; no driver update on the host
+2	Limine presentation, backup and restore	PASS	Change then restore with fingerprint on the installed FAT, preuves/vm-reprise-uefi/limine-kernel-actions.log.
+2	EFI detection and entry preservation	PASS	preuves/tests-regression.log, preuves/amorçage-0.15.txt
+3	PCI and active driver detection	PASS	preuves/gaming-materiel-hote.txt and module system.py
+3	Repository inventory and NVIDIA protection	PASS	test_driver_absent_and_active_removal; conservative restrictions
+3	Replacement/removal of physical drivers	SKIP	No mutation authorised on the host machine
+3	OpenGL/Vulkan NVIDIA 64-bit on the host	PASS	preuves/gaming-materiel-hote.txt; physical diagnosis of the 0.14 system only
+3	Vulkan and OpenGL 32-bit at runtime	SKIP	Packages and loaders inventoried; no representative 32-bit graphics test
+4	GameMode and Gamescope	PASS	Choice in the interface and launch line validated. Real installation and games to validate separately.
+4	miniHud 0.5 and opening the settings	PASS	AppImage inherited from the 0.14 medium, self-test passed, window opened. preuves/vm-reprise-uefi/minihud-test-appimage.log and fenetre-minihud.png.
+4	miniHud inside a Vulkan game and full build	SKIP	In-game overlay not tested. AppImage available in the remastered medium, absent from the Git sources of the base.
+4	Proton-GE import with SHA-512/SHA-256	PASS	Import, wrong checksum and duplicate tests; tests-modules.log
+4	Steam/multilib, reversible profiles	PASS	XBPS manifest and launch line tests; game launch handled separately
+4	Representative games and physical non-regression	SKIP	No test gaming session on the candidate; no user Steam data modified
+5	Conky and effects comparison	PASS	Combined Conky and effects comparison, two repetitions per profile, preuves/comparatif-cinnamon.tsv. Effects alone not measured.
+5	Reversible light profile	PASS	lesbin-desktop-profile, switching test in the VM account
+5	Service and autostart audit	PASS	ISO base configuration, workstation diagnosis and VM comparison. No service disabled globally.
+5	Isolated Nemo extensions	PASS	VM trial with an extension active then dropped, preuves/vm-finale-bios/nemo-isole.tsv. Cause of the 2.6 GiB not reproduced.
+5	Live network and sound	PASS	Network and virtual audio output checked in BIOS and UEFI.
+5	Physical devices and printing	SKIP	No physical device assigned to the VMs.
+6	Five modules integrated into Cinnamon	PASS	GTK tests on Xvfb with the installed Cinnamon version
+6	Identity 0.15, ID=void, XBPS protections	PASS	lesbin-os-release, overlay checksums and live test
+6	Full mklive build from the repositories	PASS	void-mklive pinned 92e580a run as root on the Void host, without a VM: loop, 30 GiB free. Five local packages built (calamares 3.4.3, waterfox 6.7.9, conky-manager2 2.7, lesbin-luacheck 1.1.2, webapp-manager 1.4.6) then mkiso -s xz. ISO of 4 261 412 864 bytes, SHA-256 14c27d7e1956d26da3935f4e4a90ddf9dc5f8e81148fc7b954f286a770aa2956, 953 packages. candidate-mklive/build-mklive.log and manifeste-paquets.tsv.
+6	Distinct ISO, SHA-256, packages and log	PASS	livraison/lesbin-0.15-x86_64.iso, manifeste-paquets.tsv and preuves/verification-iso-finale.log, preuves/build-iso.log. The full build produces candidate-mklive/lesbin-0.15-x86_64.iso, whose live system is verified in BIOS and in UEFI (preuves/vm-mklive-bios, preuves/vm-mklive-uefi).
+7	Live UEFI and BIOS	PASS	preuves/vm-finale-bios and preuves/vm-uefi-install, validation.tsv and session-retest.tsv.
+7	Calamares UEFI installation (initial VM)	FAIL	Reproducible Qt6 crash under QEMU TCG. preuves/vm-uefi-install/calamares-qt-failure.log.
+7	Calamares UEFI installation (fixed candidate)	PASS	QEMU TCG without AVX/AVX2 on a dedicated 45 GiB disk. preuves/vm-reprise-uefi/installation-résultat.txt.
+7	Common BIOS/UEFI partition layout	PASS	single partition.conf: FAT32 /boot (ESP in UEFI) and ext4 /. void-boot-check accepts the ESP on /boot. The dead UEFI branch of lesbin-install is removed; the validated UEFI installations ran on this single file.
+7	Reboot of the installed UEFI system	PASS	ext4 root booted by Limine without live media. preuves/vm-reprise-uefi/redémarrage-résultat.txt.
+7	BIOS installation and reboot	PASS	QEMU KVM SeaBIOS, fresh 45 GiB qcow2 disk. Calamares creates an MSDOS table (vda1 bootable FAT32 VOIDBOOT 2 GiB at sector 2048, vda2 ext4), limine bios-install writes the LIMINE signature into the MBR and /var/lib/limine-mbr-backup. The installed disk boots alone and opens a Cinnamon session. preuves/vm-bios-install/verification-installee.txt and 16-session.png.
+7	Versioned BIOS installation harness	PASS	repo/vm/bios-install.sh: fresh qcow2, SeaBIOS without OVMF, serial log, QMP and SSH 22031, live and installed phases. preuves/vm-bios-install/demarrages.tsv.
+6	Rebuild without Python bytecode	PASS	postsetup.sh removes the __pycache__ of /usr/libexec/lesbin and fails if any .pyc remains. ISO candidate-mklive-propre, SHA-256 d39a179760e954e5885e37a7df2de74215ed01fb2a8d1913a080f3ba332a8c1a, live BIOS verified without bytecode and five working modules. preuves/vm-mklive-propre.
+7	Installation and first boot of the full ISO	PASS	ISO candidate-mklive in a SeaBIOS VM. Calamares creates an MSDOS table, limine bios-install writes LIMINE into the MBR, the disk boots alone, LightDM then a Cinnamon session (host lesbin-mklive-test). Offline: identity 0.15, kernel 6.18.67_1, fstab with /boot-fat and a bind, 14 runit services, 5 Polkit actions, 949 packages. preuves/vm-mklive-install/verification-installee.txt and 15-session.png.
+7	Ubuntu .deb rootless Podman (initial VM)	FAIL	Calamares cache unreachable from the live account. preuves/vm-uefi-install/deb-cache-refuse.log. Source fix 652ba42.
+7	Ubuntu .deb rootless Podman (fixed candidate)	PASS	Calamares cache isolated and fixed. Rootless APT installs hello in Ubuntu 24.04, exports it into the account and runs it. preuves/vm-reprise-uefi/deb.log.
+7	Native XBPS .deb end to end after adding zstd	PASS	Ubuntu hello package downloaded through APT, converted, installed and run. preuves/vm-uefi-install/deb-native-zstd-valider.log.
+7	Native XBPS .deb without zstd	FAIL	Package compressed with zstd not supported by the first image. preuves/vm-uefi-install/deb-native-zstd-absent.log.
+7	Installed Cinnamon rendering on standard QEMU VGA	FAIL	Cinnamon process, applets and management window present. Black capture with llvmpipe, preuves/vm-reprise-uefi/console-cinnamon-redessin.png. Not reproduced on the BIOS installation, whose desktop displayed (preuves/vm-bios-install/16-session.png).
+7	Cinnamon 2D rendering in the installed VM	PASS	Desktop visible after restarting on 2D rendering, preuves/vm-reprise-uefi/console-cinnamon2d-deverrouillee.png.
+7	Installed PipeWire output and modules	PASS	preuves/vm-reprise-uefi/session-retest.tsv and redémarrage-résultat.txt.
+7	Report, changelog, usage, reproduction	PASS	docs/, CHANGELOG-0.15.txt, preuves folder
+6	Spicy Clipboard applet shipped and enabled by default	PASS	spicy-clipboard-applet@Twilight0 in /usr/share/cinnamon/applets, enabled on the left panel (position 2, id 16) by 90_void-deb.gschema.override, next-applet-id=17. gsettings on the schemas of the extracted root returns the line. yad, xclip and xdotool installed. preuves/build-iso-bluetooth/build.log
+6	BlueZ installed and started at boot	PASS	bluez 5.88_1, bluez-obex 5.88_1, libspa-bluetooth 1.6.12_2; bluetoothd link to /etc/sv/bluetoothd in runsvdir/default; libspa-bluez5.so and ten codecs checked in the extracted root. No radio adapter tested.
+6	Compositing disabled for full-screen windows by default	PASS	org.cinnamon.muffin unredirect-fullscreen-windows=true in etc/dconf/db/local.d/02-lesbin-compositing, key present in the compiled local dconf of the image. In-game effect not measured.
+7	Image rebuilt with the three additions, copied to the key	PASS	candidate-mklive-bluetooth/lesbin-0.15-x86_64.iso, 4 308 885 504 bytes, SHA-256 f7832aef5846f69fad793795641e4f565df79b536456d4dde361ac2c466db6af, identical checksum on the Ventoy key. Image not booted, neither live nor installation.
+7	Live of the new image booted in a BIOS VM	PASS	QEMU SeaBIOS KVM 8 GiB, port 22041. LesBin 0.15 identity, bluetoothd running (pid 981), bluetoothctl 5.88, applet visible in the vertical panel, gsettings and dconf return unredirect-fullscreen-windows=true and panel1:left:2:spicy-clipboard-applet@Twilight0:16. preuves/vm-live-bluetooth/verification-live.txt and session-live.png. No Bluetooth adapter and no Calamares installation in that run.

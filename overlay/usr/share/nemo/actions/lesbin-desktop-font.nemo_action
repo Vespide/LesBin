@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Desktop Font
+Name[fr]=Police du bureau
+Exec=lesbin-desktop-font
+Icon-Name=cs-fonts
+Selection=None
+Extensions=any;
+Conditions=desktop;
