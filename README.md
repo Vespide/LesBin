@@ -72,20 +72,6 @@ Puis adapter `examples/` (fstab, limine, hosts) et redémarrer. Voir `docs/06-in
 
 ---
 
-## Ce qui n'est **pas** dans ce dépôt
-
-Pour rester portable, la **machine de référence** est volontairement exclue :
-
-- matériel, pilotes GPU, réglages NVIDIA, fréquences CPU ;
-- UUID de partitions, GUID, `fstab` réel, `limine.conf` réel ;
-- nom d'hôte, compte utilisateur, chemins `/home/...`, `/2tb` ;
-- clés SSH, jetons, `.aws`, historiques, sauvegardes, jeux, AppImages ;
-- binaires lourds (`/opt/lesbin-claude`, polices tierces, thème Conky externe).
-
-Des **modèles** sont fournis dans `examples/` pour tout ce qui dépend de la machine.
-
----
-
 ## État et licence
 
 - Projet public, en développement actif.
