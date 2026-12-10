@@ -1,54 +1,55 @@
-# Build officiel — LesBin 0.14
+# Official build — LesBin 0.14
 
-**LesBin 0.14 est le dernier build publié.** Ce document fige son identité.
+**LesBin 0.14 is the latest published build.** This document freezes its
+identity.
 
 ## Image
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Nom | `lesbin-0.14-x86_64.iso` |
-| Taille | ≈ 4,1 Gio (4 342 947 840 octets) |
-| Date | 3 décembre 2026 |
+| Name | `lesbin-0.14-x86_64.iso` |
+| Size | ≈ 4.1 GiB (4,342,947,840 bytes) |
+| Date | 3 December 2026 |
 | SHA-256 | `f80ba931847464ccb5d094ea759a7cab1eb4323eda01cde543efa5a5539cb95d` |
 
-L'image n'est pas versionnée dans ce dépôt (dépasse la limite GitHub). Elle est
-conservée sur le serveur, dans `partage/LesBin/`.
+The image is not versioned in this repository (it exceeds the GitHub limit). It
+is kept on the server, in `share/LesBin/`.
 
-## Identité du système
+## System identity
 
-| Élément | Valeur |
+| Item | Value |
 |---|---|
 | Distribution | LesBin |
 | Version | 0.14 |
 | Base | Void Linux (glibc, x86_64) |
 | Init | runit |
-| Paquets | XBPS 0.60.7, ~970 paquets |
-| Bureau | Cinnamon 6.6.7 (X11) |
-| Session | LightDM + greeter GTK |
-| Noyau | 6.18.x |
+| Packages | XBPS 0.60.7, ~970 packages |
+| Desktop | Cinnamon 6.6.7 (X11) |
+| Session | LightDM + GTK greeter |
+| Kernel | 6.18.x |
 | Boot | UEFI + Limine |
-| Audio | PipeWire / WirePlumber + égaliseur 2 bandes |
+| Audio | PipeWire / WirePlumber + 2-band equalizer |
 
-## Contenu
+## Contents
 
-- branding complet (`os-release`, `issue`, logo, splash, fonds d'écran) ;
-- bureau verrouillé par dconf / GSettings ;
-- outils maison : `lesbin-webapp`, `lesbin-pin-desktop`,
+- full branding (`os-release`, `issue`, logo, splash, wallpapers);
+- desktop locked through dconf / GSettings;
+- home-grown tools: `lesbin-webapp`, `lesbin-pin-desktop`,
   `lesbin-desktop-font`, `lesbin-font-integrate`, `lesbin-folder-color`,
-  `limine-update`, `lesbin-pipewire`, `lesbin_eq.py` ;
-- 4 paquets locaux : `waterfox`, `webapp-manager`, `conky-manager2`,
-  `lesbin-luacheck` ;
-- `/etc/skel` prêt à l'emploi (Cinnamon, Conky, Claude, conteneurs).
+  `limine-update`, `lesbin-pipewire`, `lesbin_eq.py`;
+- 4 local packages: `waterfox`, `webapp-manager`, `conky-manager2`,
+  `lesbin-luacheck`;
+- `/etc/skel` ready to use (Cinnamon, Conky, Claude, containers).
 
-## Vérifier l'image
+## Verify the image
 
 ```sh
 sha256sum lesbin-0.14-x86_64.iso
 # f80ba931847464ccb5d094ea759a7cab1eb4323eda01cde543efa5a5539cb95d
 ```
 
-## Historique
+## History
 
-- **0.14** — dernier build publié (ce document).
-- Les builds antérieurs et le contenu de l'ancien dépôt GitHub sont conservés
-  dans la branche `legacy-2026-12-02`.
+- **0.14** — latest published build (this document).
+- Earlier builds and the contents of the former GitHub repository are kept in
+  the `legacy-2026-12-02` branch.

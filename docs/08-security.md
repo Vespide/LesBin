@@ -1,29 +1,28 @@
-# Sécurité
+# Security
 
-## État de la version 0.14
+## State of version 0.14
 
 | Point | Observation |
 |---|---|
-| Init | runit (pas de systemd) |
-| Services actifs | `sshd`, `tailscaled`, `docker`, `containerd`, `cupsd`, `NetworkManager`, `lightdm` |
-| Pare-feu | **aucun service pare-feu** détecté |
-| Comptes | utilisateur dans `wheel` (sudo) ; appartient à `docker` ? à vérifier |
-| Secrets | aucun secret ne doit être versionné (voir ci-dessous) |
+| Init | runit (no systemd) |
+| Active services | `sshd`, `tailscaled`, `docker`, `containerd`, `cupsd`, `NetworkManager`, `lightdm` |
+| Firewall | **no firewall service** detected |
+| Accounts | user in `wheel` (sudo); member of `docker`? to be verified |
+| Secrets | no secret must ever be committed (see below) |
 
-## Risques
+## Risks
 
-1. **Pas de pare-feu** : si la machine est exposée (Tailscale, LAN), ajouter
-   `nftables`.
-2. **Docker actif sans conteneur** : le démon tourne inutilement ; le désactiver
-   si non utilisé.
-3. **SSH** : `sshd` est actif ; vérifier `PermitRootLogin`, les clés autorisées
-   et la politique de mot de passe.
-4. **`rc.local`** exécute des scripts root à chaque boot : les garder en
-   lecture seule et relire toute modification.
-5. **Patchs au boot** : ils modifient des fichiers Python de Cinnamon ; une MAJ
-   amont peut les casser silencieusement (`2>/dev/null`).
+1. **No firewall**: if the machine is exposed (Tailscale, LAN), add `nftables`.
+2. **Docker running with no container**: the daemon runs for nothing; disable it
+   when unused.
+3. **SSH**: `sshd` is active; check `PermitRootLogin`, the authorized keys and
+   the password policy.
+4. **`rc.local`** runs root scripts at every boot: keep them read-only and
+   re-read every change.
+5. **Boot patches**: they modify Cinnamon Python files; an upstream update can
+   break them silently (`2>/dev/null`).
 
-## Pare-feu minimal (nftables)
+## Minimal firewall (nftables)
 
 ```sh
 sudo xbps-install -S nftables
@@ -45,20 +44,20 @@ EOF
 sudo ln -sfn /etc/sv/nftables /var/service/
 ```
 
-## Secrets : ne jamais committer
+## Secrets: never commit them
 
-- `~/.ssh/*`, `~/.aws/*`, `~/.claude.json` personnel, jetons `gh`/Forgejo ;
-- fichiers `mot-de-passe*`, `.env`, `*.key`, `*.pem` ;
-- historiques shell et sauvegardes.
+- `~/.ssh/*`, `~/.aws/*`, personal `~/.claude.json`, `gh`/Forgejo tokens;
+- `password*` files, `.env`, `*.key`, `*.pem`;
+- shell histories and backups.
 
-`install/install.sh` ne copie que `rootfs/`. Avant un `git push` public :
+`install/install.sh` only copies `rootfs/`. Before a public `git push`:
 
 ```sh
 grep -rInE 'BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|api[_-]?key|secret|password|token' .
 ```
 
-## Publication publique
+## Public release
 
-Le dépôt contient des ressources tierces (fonds d'écran, polices, icônes).
-Avant de le rendre public, vérifier `NOTICE.md` et retirer ce qui n'est pas
-redistribuable.
+The repository contains third-party assets (wallpapers, fonts, icons). Before
+making it public, check `NOTICE.md` and remove anything that is not
+redistributable.

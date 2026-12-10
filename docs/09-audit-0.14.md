@@ -1,61 +1,61 @@
 # Audit — LesBin 0.14
 
-Synthèse de l'analyse de la version 0.14 (sans la machine de référence).
+Summary of the analysis of version 0.14 (without the reference machine).
 
-## Identité
+## Identity
 
-| Élément | Valeur |
+| Item | Value |
 |---|---|
-| Nom | LesBin |
+| Name | LesBin |
 | Version | 0.14 |
-| Base | Void Linux (non officiel) |
+| Base | Void Linux (unofficial) |
 | Init | runit |
-| Paquets | XBPS 0.60.7 |
-| Bureau | Cinnamon 6.6.7 (X11) |
-| Noyau | 6.18.x |
+| Packages | XBPS 0.60.7 |
+| Desktop | Cinnamon 6.6.7 (X11) |
+| Kernel | 6.18.x |
 | Boot | UEFI + Limine |
 
 ## Architecture
 
-- surcouche de système de fichiers, pas un fork ;
-- identité protégée par `noextract=/etc/os-release` ;
-- 4 paquets locaux, le reste vient de Void ;
-- patchs Cinnamon/Nemo rejoués au boot.
+- filesystem overlay, not a fork;
+- identity protected by `noextract=/etc/os-release`;
+- 4 local packages, everything else comes from Void;
+- Cinnamon/Nemo patches replayed at boot.
 
-## Points forts
+## Strengths
 
-- branding et expérience cohérents ;
-- outils réellement utiles (web-apps isolées, égaliseur, épinglage, menu
-  multi-OS) ;
-- base Void légère et rapide ;
-- poste préconfiguré pour l'IA et les conteneurs ;
-- `/etc/skel` reproductible.
+- consistent branding and experience;
+- genuinely useful tools (isolated web-apps, equalizer, pinning, multi-OS menu);
+- light and fast Void base;
+- workstation preconfigured for AI and containers;
+- reproducible `/etc/skel`.
 
-## Points faibles
+## Weaknesses
 
-1. **Pas de dépôt LesBin versionné** : les paquets locaux et les patchs ne sont
-   pas distribuables proprement.
-2. **Patchs au boot fragiles** : dépendants des fichiers internes de Cinnamon.
-3. **Rolling release sans épinglage** : reproductibilité limitée.
-4. **Pas de pare-feu** et services réseau actifs.
-5. **Swap faible** sur les configurations à beaucoup de RAM.
-6. **Héritage hétérogène** (scripts matériels, thèmes utilisateur).
-7. **Assets tiers** à vérifier avant publication.
+1. **No versioned LesBin repository**: the local packages and patches cannot be
+   distributed cleanly.
+2. **Fragile boot patches**: they depend on Cinnamon's internal files.
+3. **Rolling release without pinning**: limited reproducibility.
+4. **No firewall** and active network services.
+5. **Small swap** on high-RAM configurations.
+6. **Mixed legacy** (hardware scripts, user themes).
+7. **Third-party assets** to check before release.
 
-## Recommandations
+## Recommendations
 
-1. Créer un dépôt (Forgejo/GitHub) avec `rootfs/` + paquets + méta-paquet
-   `lesbin-base`.
-2. Remplacer les patchs au boot par des paquets qui embarquent les fichiers
-   modifiés, ou des hooks XBPS.
-3. Épingler noyau / NVIDIA / Cinnamon ou maintenir un snapshot de dépôt.
-4. Ajouter `nftables` et durcir SSH.
-5. Documenter chaque version (ce dépôt).
-6. Tester l'ISO en VM avant diffusion.
+1. Create a repository (Forgejo/GitHub) with `rootfs/` + packages + a
+   `lesbin-base` meta-package.
+2. Replace the boot patches with packages that ship the modified files, or with
+   XBPS hooks.
+3. Pin kernel / NVIDIA / Cinnamon or keep a repository snapshot.
+4. Add `nftables` and harden SSH.
+5. Document every version (this repository).
+6. Test the ISO in a VM before distributing it.
 
-## Fiche synthétique
+## One-page summary
 
-> LesBin 0.14 — remix Void Linux (runit, XBPS, glibc, x86_64) avec Cinnamon,
-> branding complet, ~970 paquets dont 4 builds locaux, et une couche d'outils
-> maison (web-apps Waterfox, égaliseur PipeWire, patchs Cinnamon auto-réparants,
-> Conky, menu Limine multi-OS). Projet cohérent et fonctionnel, encore artisanal.
+> LesBin 0.14 — Void Linux remix (runit, XBPS, glibc, x86_64) with Cinnamon,
+> full branding, ~970 packages including 4 local builds, and a home-grown tool
+> layer (Waterfox web-apps, PipeWire equalizer, self-repairing Cinnamon patches,
+> Conky, multi-OS Limine menu). A coherent and functional project, still
+> hand-crafted.

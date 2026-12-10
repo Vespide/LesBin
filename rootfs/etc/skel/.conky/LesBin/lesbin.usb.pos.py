@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Garde lesbin.usb juste au-dessus de lesbin.vm, même quand lesbin.vm grandit (conky ne sait pas le faire).
-# Version LesBin de lstr.usb.pos.py : xdotool au lieu de python-xlib (absent de l'ISO).
+# Keeps lesbin.usb just above lesbin.vm, even when lesbin.vm grows (conky cannot do it).
+# LesBin version of lstr.usb.pos.py: xdotool instead of python-xlib (missing from the ISO).
 import fcntl, os, subprocess, sys, time
-GAP = 9                 # entre fenêtres ; + 2 de marges = 11 px de vide
+GAP = 9                 # between windows; + 2 of margins = 11 px of gap
 lock = open(os.path.join(os.environ.get('XDG_RUNTIME_DIR', '/tmp'), 'lesbin.usb.pos.lock'), 'w')
 
 def x(*a):
@@ -22,9 +22,9 @@ if '--test' in sys.argv:
     sys.exit('ok')
 
 try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-except OSError: raise SystemExit           # déjà lancé
+except OSError: raise SystemExit           # already running
 miss = 0
-while miss < 60:                           # plus de widgets depuis ~60 s : fin
+while miss < 60:                           # no widgets for ~60 s: exit
     try:
         u, v = find('lesbin.usb'), find('lesbin.vm')
         if not (u and v): miss += 1; time.sleep(1); continue

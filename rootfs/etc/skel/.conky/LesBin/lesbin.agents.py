@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-# Tous les agents IA de la machine pour lesbin.agents.conf. Lecture seule, aucun accès réseau.
-# N'affiche que titres de session, descriptions d'étapes et noms de fichiers.
-# Les journaux sont lus de façon incrémentale (cache dans XDG_RUNTIME_DIR).
+# All AI agents on the machine, for lesbin.agents.conf. Read-only, no network access.
+# Only shows session titles, step descriptions and file names.
+# Logs are read incrementally (cache in XDG_RUNTIME_DIR).
 import glob, json, os, pickle, re, sys, time, unicodedata
 from datetime import datetime
-WMIN, WMAX, WSTEP = 32, 56, 4      # largeur en caractères : mini, maxi, pas d'agrandissement
-MAXLINES = int((sys.argv[1:] or [88])[0])  # au-delà le panneau toucherait le widget disques
-STEPS = 5                          # étapes affichées par agent quand il y a la place
-SILENT = 900                       # sous-agent sans écriture depuis 15 min : signalé
-FMT = 2                            # à changer si la structure du cache change
+WMIN, WMAX, WSTEP = 32, 56, 4      # width in characters: min, max, grow step
+MAXLINES = int((sys.argv[1:] or [88])[0])  # beyond that the panel would touch the disks widget
+STEPS = 5                          # steps shown per agent when there is room
+SILENT = 900                       # sub-agent with no write for 15 min: flagged
+FMT = 2                            # change if the cache structure changes
 LOGO = '${goto 68}'
-LOGOCH = 11                        # largeur du logo en caractères
+LOGOCH = 11                        # logo width in characters
 HOME = os.path.expanduser('~/.claude')
 RUN = os.environ.get('XDG_RUNTIME_DIR')
 TCK = os.sysconf('SC_CLK_TCK')
@@ -22,7 +22,7 @@ NOTIF = re.compile(r'<task-id>([^<]+)</task-id>(?:.*?<tool-use-id>([^<]+)</tool-
 
 def clean(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode()
-    return ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # actifs dans conky
+    return ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # active in conky
 
 def cut(s, n): return s if len(s) <= n else s[:max(0, n - 1)] + '~'
 
@@ -113,7 +113,7 @@ def read(cache, path, side=False):
     if size > s['off']:
         with open(path, 'rb') as f:
             f.seek(s['off']); data = f.read()
-        data = data[:data.rfind(b'\n') + 1]        # ligne en cours d'écriture : au prochain passage
+        data = data[:data.rfind(b'\n') + 1]        # line being written: next pass
         s['off'] += len(data)
         for l in data.splitlines():
             if b'"message"' in l or b'"ai-title"' in l or b'<task-notification>' in l:
@@ -123,7 +123,7 @@ def read(cache, path, side=False):
     return s
 
 # ---- processus ----------------------------------------------------------------
-def stat(pid):                         # (ppid, ticks cpu, ticks de départ)
+def stat(pid):                         # (ppid, cpu ticks, start ticks)
     with open('/proc/%s/stat' % pid) as f: p = f.read().rsplit(')', 1)[1].split()
     return int(p[1]), int(p[11]) + int(p[12]), p[19]
 
@@ -131,7 +131,7 @@ def sessions():
     for f in glob.glob(HOME + '/sessions/*.json'):
         try:
             with open(f) as h: d = json.load(h)
-            if d.get('procStart') in (None, stat(d['pid'])[2]): yield d   # pid réutilisé : ignoré
+            if d.get('procStart') in (None, stat(d['pid'])[2]): yield d   # reused pid: ignored
         except (OSError, ValueError, KeyError, IndexError): pass
 
 def foreign(cache, known):             # autres IA en ligne de commande, tous utilisateurs
@@ -151,14 +151,14 @@ def foreign(cache, known):             # autres IA en ligne de commande, tous ut
     for pid, (n, cpu, start, uid) in sorted(hit.items()):
         p = pid
         while p and not (p in known or (p != pid and p in hit)): p = par.get(p, 0)
-        if p: continue                 # déjà compté via sa session ou son processus parent
+        if p: continue                 # already counted via its session or parent process
         cpus[pid] = cpu
-        busy = cpu - cache['cpu'].get(pid, cpu) >= 4      # au moins 40 ms de calcul depuis le dernier passage
+        busy = cpu - cache['cpu'].get(pid, cpu) >= 4      # at least 40 ms of CPU since the last pass
         out.append((OTHERS[n], pid, uid, busy, up - int(start) / TCK))
     cache['cpu'] = cpus
     return out
 
-# ---- modèle ---------------------------------------------------------------------
+# ---- model ---------------------------------------------------------------------
 def subagents(cache, path, d, parent):
     logs = []
     root = path[:-6] + '/subagents'
@@ -206,7 +206,7 @@ def build(cache):
             n, q = 1, x[1].get('parentAgentId')
             while q in ids and n < 4: n, q = n + 1, ids[q][1].get('parentAgentId')
             return n
-        def walk(q):                   # enfants juste sous leur parent
+        def walk(q):                   # children directly under their parent
             for x in run:
                 pa = x[1].get('parentAgentId')
                 if (pa if pa in ids and pa != x[0] else None) == q:
@@ -227,7 +227,7 @@ def build(cache):
 # ---- affichage -------------------------------------------------------------------
 ST = {'run': ('4', 'RUNNING'), 'wait': ('2', 'NEEDS YOU'), 'idle': ('3', 'IDLE'), 'quiet': ('3', 'SILENT'), 'hold': ('3', 'WAITING')}
 
-def rows(A, k, full):                  # ligne = (couleur+texte à gauche, à droite)
+def rows(A, k, full):                  # row = (color+text on the left, on the right)
     R = []
     for a in A:
         col, word = ST[a['st']]
@@ -272,7 +272,7 @@ def emit(A):
     head = [([('0', 'LesBin 0.14 '), ('4' if live else '3', '%d active' % live)]
              + ([('2', '  %d waiting' % wait)] if wait else []), '%d agent%s' % (len(A), 's' * (len(A) > 1)))]
     for k, full in [(n, True) for n in range(STEPS, -1, -1)] + [(1, False), (0, False)]:
-        R = head + rows(A, k, full)    # on réduit le détail avant de cacher un agent
+        R = head + rows(A, k, full)    # shrink the detail before hiding an agent
         if len(R) <= MAXLINES: break
     if len(R) > MAXLINES:
         R = R[:MAXLINES - 1] + [([('2', '... +%d agents' % (len(R) - MAXLINES + 1))], '')]
@@ -283,8 +283,8 @@ def emit(A):
         for c, x in left:
             x = cut(x, room); room -= len(x)
             o += '${color%s}%s' % (c, x)
-        # complété à W pour que la fenêtre prenne exactement la largeur voulue
-        # conky oublie le ${goto} en mesurant la fenêtre : la 1re ligne réserve la place du logo
+        # padded to W so the window takes exactly the wanted width
+        # conky ignores ${goto} when measuring the window: the 1st line reserves room for the logo
         print(LOGO + o + (' ' * (room + 1) + '${color1}' + right if right else ' ' * room) + ' ' * (LOGOCH if n == 0 else 0))
 
 def main():

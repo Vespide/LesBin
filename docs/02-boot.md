@@ -1,50 +1,51 @@
-# Démarrage
+# Boot
 
-## Chaîne de boot
+## Boot chain
 
-| Élément | Choix LesBin |
+| Item | LesBin choice |
 |---|---|
 | Firmware | UEFI |
-| Chargeur | **Limine** |
-| Configuration | `/etc/default/limine` → menu écrit dans `/efi/lesbin/limine.conf` |
-| Noyau | série `linux6.18` |
+| Bootloader | **Limine** |
+| Configuration | `/etc/default/limine` → menu written to `/efi/lesbin/limine.conf` |
+| Kernel | `linux6.18` series |
 | Init | **runit** |
-| Carte graphique | Xorg (session Cinnamon) |
+| Graphics | Xorg (Cinnamon session) |
 
-### Particularité : pas de partition `/boot`
+### Specifics: no `/boot` partition
 
-Le noyau et l'initramfs vivent dans `/efi/lesbin`, et `/boot` est un **bind
-mount** de ce dossier :
+The kernel and initramfs live in `/efi/lesbin`, and `/boot` is a **bind mount**
+of that directory:
 
 ```
 /efi/lesbin  /boot  none  bind  0 0
 ```
 
-Cela simplifie l'ESP unique mais impose de dimensionner correctement la
-partition EFI (plusieurs noyaux + initramfs).
+This simplifies the single ESP but requires sizing the EFI partition
+correctly (several kernels + initramfs).
 
 ## `limine-update`
 
-Script : `/usr/local/sbin/limine-update`.
+Script: `/usr/local/sbin/limine-update`.
 
-Il :
+It:
 
-1. lit `/etc/default/limine` (`FIRMWARE`, `CMDLINE`, `CONF`, `KPATH`, `BOOT`) ;
-2. liste les `vmlinuz-*` de `$BOOT` et écrit une entrée `LesBin 0.14 <version>` ;
-3. copie `splash.png` sur l'ESP et règle le fond du menu ;
-4. **scanne tous les ESP** et ajoute les autres systèmes (Windows, Mint, autres
-   Limine) en EFI ou en chainload BIOS ;
-5. remplace le menu de façon atomique (`*.new` → `mv`).
+1. reads `/etc/default/limine` (`FIRMWARE`, `CMDLINE`, `CONF`, `KPATH`, `BOOT`);
+2. lists the `vmlinuz-*` files in `$BOOT` and writes a `LesBin 0.14 <version>`
+   entry;
+3. copies `splash.png` to the ESP and sets the menu background;
+4. **scans every ESP** and adds the other systems (Windows, Mint, other Limine
+   installs) as EFI or BIOS chainload entries;
+5. replaces the menu atomically (`*.new` → `mv`).
 
-À lancer après chaque mise à jour du noyau :
+Run it after every kernel update:
 
 ```sh
 sudo limine-update
 ```
 
-## Modèle de configuration
+## Configuration template
 
-`rootfs/etc/default/limine` contient des **placeholders** :
+`rootfs/etc/default/limine` contains **placeholders**:
 
 ```sh
 FIRMWARE=uefi
@@ -54,29 +55,29 @@ KPATH="guid(<EFI_PARTITION_GPT_GUID>):/lesbin"
 BOOT=/boot
 ```
 
-Remplacer les valeurs avec `blkid` / `lsblk -o PARTUUID`, puis lancer
+Replace the values using `blkid` / `lsblk -o PARTUUID`, then run
 `limine-update`.
 
 ## `rc.local`
 
-`/etc/rc.local` est exécuté par runit avant les services. Il assure :
+`/etc/rc.local` is run by runit before the services. It handles:
 
-- `mount --make-rshared /` (nécessaire aux conteneurs) ;
-- `lesbin-font-integrate` et `lesbin-folder-color` (patchs rejoués au boot) ;
-- désactivation de l'échantillonnage **kfence** sur NVIDIA ;
-- activation optionnelle de `sshd` sur l'ISO live (via `/etc/lesbin/live.conf`).
+- `mount --make-rshared /` (needed by containers);
+- `lesbin-font-integrate` and `lesbin-folder-color` (patches replayed at boot);
+- disabling **kfence** sampling on NVIDIA;
+- optional `sshd` activation on the live ISO (through `/etc/lesbin/live.conf`).
 
-## ISO live
+## Live ISO
 
-Les traces dans `rc.local` (`root=live:`) et le splash indiquent que LesBin est
-aussi produit comme **image live**. Voir `07-build-iso.md` pour la procédure
-recommandée.
+The traces in `rc.local` (`root=live:`) and the splash show that LesBin is also
+produced as a **live image**. See `07-build-iso.md` for the recommended
+procedure.
 
-## Dépannage
+## Troubleshooting
 
-| Symptôme | Piste |
+| Symptom | Lead |
 |---|---|
-| Menu Limine vide | `$BOOT` sans `vmlinuz-*` / `initramfs-*`, ou `KPATH` faux |
-| Noyau non listé | lancer `limine-update` après la MAJ |
-| `/boot` absent | bind mount `/efi/lesbin` manquant dans `fstab` |
-| Écran noir NVIDIA | vérifier le module propriétaire et `kfence` |
+| Empty Limine menu | `$BOOT` without `vmlinuz-*` / `initramfs-*`, or a wrong `KPATH` |
+| Kernel not listed | run `limine-update` after the update |
+| `/boot` missing | bind mount of `/efi/lesbin` missing from `fstab` |
+| NVIDIA black screen | check the proprietary module and `kfence` |

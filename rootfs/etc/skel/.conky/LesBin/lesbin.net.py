@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-# Réseau Tailscale / SSH / transferts pour lesbin.net.conf. Lecture seule, sans root.
+# Tailscale / SSH / transfer network for lesbin.net.conf. Read-only, no root.
 import glob, json, os, re, subprocess, sys, time, unicodedata
 from datetime import datetime
 ROWS, NAME = 4, 18
 RUN = os.environ.get('XDG_RUNTIME_DIR', '/tmp')
 IF = '/sys/class/net/tailscale0/statistics/'
 XFER = re.compile(r'^(rsync|scp|sftp|wormhole|syncthing)$')
-BUSY = 20 * 1024                                   # octets/s au-dessus desquels la barre s'anime
+BUSY = 20 * 1024                                   # bytes/s above which the bar animates
 
 def clean(s, n):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode()
-    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # caractères actifs de conky
+    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # conky-active characters
     return s if len(s) <= n else s[:n - 1] + '~'
 
 def read(p):
@@ -31,7 +31,7 @@ def ago(s):
     return '%dd' % (s // 86400) if s >= 86400 else '%dh' % (s // 3600) if s >= 3600 else '%dm' % (s // 60)
 
 def link(p, now):
-    """Etat d'un pair : DIRECT, RELAY <ville> ou depuis quand il est hors ligne."""
+    """Peer state: DIRECT, RELAY <city> or how long it has been offline."""
     if p.get('Online'):
         return '${color2}DIRECT' if p.get('CurAddr') else '${color1}RELAY ' + clean(p.get('Relay') or '?', 5)
     try: return '${color3}seen -' + ago(now - datetime.fromisoformat(p['LastSeen']).timestamp())
@@ -44,7 +44,7 @@ def tailscale():
     except (OSError, subprocess.SubprocessError, ValueError): return None
 
 def procs():
-    """Sessions SSH entrantes et transferts en cours (nom du programme + dernier argument)."""
+    """Incoming SSH sessions and ongoing transfers (program name + last argument)."""
     ssh, xfer = 0, []
     for p in glob.glob('/proc/[0-9]*'):
         try: a = read(p + '/cmdline').split('\0')

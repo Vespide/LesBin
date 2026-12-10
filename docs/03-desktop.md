@@ -1,98 +1,97 @@
-# Bureau
+# Desktop
 
-## Pile
+## Stack
 
-| Élément | Choix |
+| Item | Choice |
 |---|---|
-| Environnement | **Cinnamon 6.6** |
-| Serveur graphique | X11 (Xorg) |
-| Gestionnaire de session | **LightDM** (greeter GTK) |
+| Environment | **Cinnamon 6.6** |
+| Display server | X11 (Xorg) |
+| Session manager | **LightDM** (GTK greeter) |
 | Audio | **PipeWire / WirePlumber** |
-| Fichiers | **Nemo** (patché) |
-| Thème | **Otis** |
-| Icônes | **Papirus-Dark** (`papirus-folders`) |
-| Curseur | **Bibata-Modern-Amber** |
-| Police système | Sans 9 |
-| Police du bureau Nemo | Oswald 10 |
-| Terminal | GNOME Terminal, police Oswald Code 12 |
+| Files | **Nemo** (patched) |
+| Theme | **Otis** |
+| Icons | **Papirus-Dark** (`papirus-folders`) |
+| Cursor | **Bibata-Modern-Amber** |
+| System font | Sans 9 |
+| Nemo desktop font | Oswald 10 |
+| Terminal | GNOME Terminal, Oswald Code 12 font |
 
-## Réglages verrouillés (dconf)
+## Locked settings (dconf)
 
-`/etc/dconf/db/local.d/` :
+`/etc/dconf/db/local.d/`:
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
 | `00-lesbin-taskmanager` | `Ctrl+Shift+Esc` → btop++ |
-| `01-lesbin-terminal` | `Ctrl+C` / `Ctrl+V` copier/coller |
-| `10-lesbin-desktop` | panneau, applets, raccourcis, thèmes, polices, Nemo, gestes |
+| `01-lesbin-terminal` | `Ctrl+C` / `Ctrl+V` copy/paste |
+| `10-lesbin-desktop` | panel, applets, shortcuts, themes, fonts, Nemo, gestures |
 
-`/etc/dconf/profile/user` charge `user-db:user` puis `system-db:local` : les
-valeurs LesBin sont des **défauts**, l'utilisateur peut les surcharger.
+`/etc/dconf/profile/user` loads `user-db:user` then `system-db:local`: the
+LesBin values are **defaults**, the user can override them.
 
-Appliquer après modification :
+Apply after a change:
 
 ```sh
 sudo dconf update
 ```
 
-## Défauts GSettings
+## GSettings defaults
 
-`/usr/share/glib-2.0/schemas/90_void-deb.gschema.override` fixe :
+`/usr/share/glib-2.0/schemas/90_void-deb.gschema.override` sets:
 
-- sources clavier `us` + `fr` ;
-- panneau unique à gauche, hauteur 37 px ;
-- icône de menu `lesbin-penguin-hex-lisere` ;
-- applets : menu, fenêtres groupées, systray, notifications, périphériques,
-  clavier, favoris, KDE Connect, réseau, son, alimentation, calendrier, coin ;
-- extension `OsdWithNumber` ;
-- fond d'écran `penguin-linux-4k-83.jpg` (zoom) ;
-- thème Otis, icônes Papirus-Dark, curseur Bibata ;
-- Nemo : double-clic, dates ISO, lancement des fichiers exécutables…
+- keyboard sources `us` + `fr`;
+- single panel on the left, 37 px high;
+- menu icon `lesbin-penguin-hex-lisere`;
+- applets: menu, grouped windows, systray, notifications, devices, keyboard,
+  favorites, KDE Connect, network, sound, power, calendar, corner;
+- `OsdWithNumber` extension;
+- wallpaper `penguin-linux-4k-83.jpg` (zoom);
+- Otis theme, Papirus-Dark icons, Bibata cursor;
+- Nemo: double-click, ISO dates, launching executable files…
 
-Recompiler :
+Recompile:
 
 ```sh
 sudo glib-compile-schemas /usr/share/glib-2.0/schemas
 ```
 
-## Patchs Cinnamon / Nemo
+## Cinnamon / Nemo patches
 
-Trois éléments sont ajoutés à des fichiers de paquets, donc rejoués au boot :
+Three things are added to package files, so they are replayed at boot:
 
-1. **`lesbin-font-integrate`** — bouton « Police du bureau » dans Réglages →
-   Polices, et lien dans la fenêtre « Personnaliser » de Nemo.
-2. **`lesbin-folder-color`** — restaure la couleur Papirus après une MAJ de
-   `papirus-icon-theme`.
-3. **`lesbin-nemo`** — overlay Glade via `G_RESOURCE_OVERLAYS`
+1. **`lesbin-font-integrate`** — "Desktop font" button in Settings → Fonts, and
+   a link in Nemo's "Customize" window.
+2. **`lesbin-folder-color`** — restores the Papirus color after a
+   `papirus-icon-theme` update.
+3. **`lesbin-nemo`** — Glade overlay through `G_RESOURCE_OVERLAYS`
    (`/etc/profile.d/lesbin-nemo.sh`).
 
 ## PipeWire
 
-`/etc/xdg/autostart/pipewire.desktop` lance `/usr/local/libexec/lesbin-pipewire`
-en *EarlyInitialization* : PipeWire démarre avant `csd-media-keys`, sinon les
-touches de volume restent mortes.
+`/etc/xdg/autostart/pipewire.desktop` starts `/usr/local/libexec/lesbin-pipewire`
+in *EarlyInitialization*: PipeWire starts before `csd-media-keys`, otherwise the
+volume keys stay dead.
 
-## Égaliseur
+## Equalizer
 
-`/usr/local/share/lesbin/lesbin_eq.py` écrit
-`~/.config/wireplumber/wireplumber.conf.d/60-lesbin-eq.conf` et pilote les
-sorties actives via `pw-cli`. Deux bandes : 25 Hz et 9 kHz, ±12 dB, préampli
-automatique pour éviter l'écrêtage.
+`/usr/local/share/lesbin/lesbin_eq.py` writes
+`~/.config/wireplumber/wireplumber.conf.d/60-lesbin-eq.conf` and drives the
+active outputs through `pw-cli`. Two bands: 25 Hz and 9 kHz, ±12 dB, automatic
+preamp to avoid clipping.
 
 ## Conky
 
-`/etc/skel/.conky/LesBin/` contient 7 modules autonomes :
+`/etc/skel/.conky/LesBin/` holds 7 self-contained modules:
 
-| Module | Rôle |
+| Module | Role |
 |---|---|
-| `lesbin.system` | CPU, RAM, température, gouverneur |
-| `lesbin.agents` | processus IA (Claude, Codex…) |
-| `lesbin.audio` | volume, sortie |
-| `lesbin.net` | trafic, IP |
-| `lesbin.usb` | périphériques USB |
-| `lesbin.vm` | conteneurs / VM |
-| `lesbin.nowplaying` | lecteur média |
+| `lesbin.system` | CPU, RAM, temperature, governor |
+| `lesbin.agents` | AI processes (Claude, Codex…) |
+| `lesbin.audio` | volume, output |
+| `lesbin.net` | traffic, IP |
+| `lesbin.usb` | USB devices |
+| `lesbin.vm` | containers / VMs |
+| `lesbin.nowplaying` | media player |
 
-Le dock externe `shor12NarrowDock44[purple-pink.X11]` **n'est pas inclus**
-(ressources tierces, ~20 Mo) ; `conky-startup.sh` le lance seulement s'il est
-présent.
+The external dock `shor12NarrowDock44[purple-pink.X11]` **is not included**
+(third-party assets, ~20 MB); `conky-startup.sh` only starts it if present.

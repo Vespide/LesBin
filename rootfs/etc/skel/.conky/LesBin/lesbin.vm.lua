@@ -1,7 +1,7 @@
--- Barre de téléchargement sur toute la longueur, en bas (indicateur d'activité, pas un pourcentage réel)
+-- Full-length download bar at the bottom (activity indicator, not a real percentage)
 require 'cairo'
 pcall(require, 'cairo_xlib')
-local M, H, BOTTOM = 8, 6, 7        -- marge latérale, hauteur, distance au bas
+local M, H, BOTTOM = 8, 6, 7        -- side margin, height, distance from the bottom
 local SEGS, GAP, PAUSE = 32, 2, 6
 local FILE = (os.getenv('XDG_RUNTIME_DIR') or '/tmp') .. '/lesbin.vm.state'
 local n, busy = 0, false

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-# Vidéos et musiques actives, pour NowPlaying.conf (dessin et boutons : NowPlaying.lua).
-# Sans argument : écrit l'état. « cmd ACTION BUS » : commande un lecteur. « fetch URL PNG » : pochette.
-# Seul accès réseau : les pochettes Spotify (*.scdn.co, *.spotifycdn.com).
-# Sources : lecteurs MPRIS (Firefox, VLC, Spotify...) puis flux audio PulseAudio/PipeWire restants.
+# Active videos and music, for NowPlaying.conf (drawing and buttons: NowPlaying.lua).
+# No argument: writes the state. "cmd ACTION BUS": controls a player. "fetch URL PNG": cover art.
+# Only network access: Spotify cover art (*.scdn.co, *.spotifycdn.com).
+# Sources: MPRIS players (Firefox, VLC, Spotify...) then remaining PulseAudio/PipeWire audio streams.
 import hashlib, io, json, os, re, subprocess, sys, time, urllib.request
 from urllib.parse import unquote, urlparse
 import dbus
 
-MAX = 4                            # nombre max de médias
+MAX = 4                            # maximum number of media
 SUBST = {'œ': 'oe', 'Œ': 'OE', '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...'}
 MP = 'org.mpris.MediaPlayer2'
 RUN = os.environ.get('XDG_RUNTIME_DIR', '/tmp')
 MUSIC = ('spotify', 'rhythmbox', 'audacious', 'clementine', 'strawberry', 'lollypop', 'music', 'mpd', 'cmus')
 VIDEO = ('vlc', 'mpv', 'celluloid', 'totem', 'smplayer', 'hypnotix', 'kodi')
 
-def clean(s):                      # retire les caractères actifs de conky
-    for k, v in SUBST.items(): s = str(s).replace(k, v)   # signes absents de la police
+def clean(s):                      # strips the conky-active characters
+    for k, v in SUBST.items(): s = str(s).replace(k, v)   # signs missing from the font
     s = ''.join(c for c in str(s) if c.isprintable())
     return ' '.join(s.translate(str.maketrans('', '', '$#{}\\')).split())
 
@@ -25,7 +25,7 @@ def kind(name, url, artist, path=''):
     if ext in ('.mp3', '.flac', '.ogg', '.opus', '.m4a', '.wav', '.aac'): return 'MUSIC'
     if ext in ('.mp4', '.mkv', '.avi', '.webm', '.mov', '.ts'): return 'VIDEO'
     if host.startswith('music.') or any(h in host for h in ('spotify', 'deezer', 'soundcloud', 'bandcamp')): return 'MUSIC'
-    if artist.endswith(' - Topic'): return 'MUSIC'    # chaînes musicales automatiques de YouTube
+    if artist.endswith(' - Topic'): return 'MUSIC'    # automatic YouTube music channels
     if host or any(v in n for v in VIDEO): return 'VIDEO'
     return 'MUSIC' if any(m in n for m in MUSIC) else 'MEDIA'
 
@@ -57,7 +57,7 @@ def players():
                    kind=kind(app, url, artist, path), pos=pos,
                    len=int(m.get('mpris:length', 0) or 0), art=str(m.get('mpris:artUrl', '')))
 
-def streams(pids, apps):           # programmes qui jouent du son sans MPRIS
+def streams(pids, apps):           # programs playing sound without MPRIS
     try:
         r = subprocess.run(['pactl', '-f', 'json', 'list', 'sink-inputs'], capture_output=True, text=True, timeout=1)
         data = json.loads(r.stdout or '[]')
@@ -84,7 +84,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, hdrs, new):
         return super().redirect_request(req, fp, code, msg, hdrs, new) if spotify(new) else None
 
-def to_png(src, dst):              # PNG carré 64x64 rogné au centre
+def to_png(src, dst):              # 64x64 square PNG cropped at the center
     from PIL import Image, ImageOps
     with Image.open(src) as i:
         ImageOps.fit(i.convert('RGB'), (64, 64)).save(dst + '.t', 'PNG')
@@ -96,7 +96,7 @@ def fetch(url, dst):
     with urllib.request.build_opener(SafeRedirect).open(r, timeout=8) as h: data = h.read(4_000_001)
     if len(data) <= 4_000_000: to_png(io.BytesIO(data), dst)
 
-def cover(url):                    # chemin du PNG prêt à dessiner, ou ''
+def cover(url):                    # path of the ready-to-draw PNG, or ''
     url = re.sub(r'^https?://open\.spotify\.com/image/', 'https://i.scdn.co/image/', url)
     local = unquote(urlparse(url).path) if url.startswith('file://') else ''
     if not local and not spotify(url): return ''
@@ -104,9 +104,9 @@ def cover(url):                    # chemin du PNG prêt à dessiner, ou ''
         key = local + str(os.stat(local).st_mtime) if local else url
         dst = os.path.join(RUN, 'lesbin.nowplaying-%s.png' % hashlib.md5(key.encode()).hexdigest()[:12])
         if os.path.exists(dst): return dst
-        mark = dst + '.try'         # au plus un essai par minute
+        mark = dst + '.try'         # at most one attempt per minute
         if os.path.exists(mark) and time.time() - os.stat(mark).st_mtime < 60: return ''
-        for o in os.listdir(RUN):   # supprime les anciennes pochettes
+        for o in os.listdir(RUN):   # removes old cover art
             if o.startswith('lesbin.nowplaying-'): os.unlink(os.path.join(RUN, o))
         open(mark, 'w').close()
         if local: to_png(local, dst); return dst
@@ -124,7 +124,7 @@ def main():
     l = list(players())
     l += streams({str(x['pid']) for x in l}, {x['app'].lower() for x in l})
     l.sort(key=lambda x: not x['play'])
-    # dernier lecteur affiché : reste en tête s'il n'y a pas d'autre lecture (pause puis reprise)
+    # last displayed player: stays first if nothing else is playing (pause then resume)
     last = ''
     try: last = open(STATE).readline().split('\t')[0]
     except OSError: pass

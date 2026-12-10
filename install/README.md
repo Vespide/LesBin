@@ -2,25 +2,25 @@
 
 ## `install.sh`
 
-Applique `rootfs/` sur `/`.
+Applies `rootfs/` onto `/`.
 
-| Option | Effet |
+| Option | Effect |
 |---|---|
-| *(aucune)* | copie + sauvegarde des fichiers écrasés |
-| `--dry-run` | liste les fichiers, ne modifie rien |
-| `--seed-user LOGIN` | copie `rootfs/etc/skel` dans le home (sans écraser) |
-| `--no-backup` | pas de sauvegarde |
+| *(none)* | copy + back up overwritten files |
+| `--dry-run` | list the files, change nothing |
+| `--seed-user LOGIN` | copy `rootfs/etc/skel` into the home (no overwrite) |
+| `--no-backup` | no backup |
 
-Sauvegardes : `/var/backups/lesbin-<date>/`.
+Backups: `/var/backups/lesbin-<date>/`.
 
-## Sécurité
+## Safety
 
-- refuse de tourner sans root ;
-- vérifie `ID=void` (avertit seulement) ;
-- ne touche pas aux services runit (à activer manuellement) ;
-- ne modifie pas `fstab` ni `limine.conf` (modèles dans `examples/`).
+- refuses to run without root;
+- checks `ID=void` (warning only);
+- does not touch runit services (enable them manually);
+- does not modify `fstab` or `limine.conf` (templates in `examples/`).
 
-## Après installation
+## After installation
 
 ```sh
 sudo glib-compile-schemas /usr/share/glib-2.0/schemas
@@ -29,4 +29,4 @@ sudo limine-update
 sudo reboot
 ```
 
-Voir `../docs/06-install.md`.
+See `../docs/06-install.md`.

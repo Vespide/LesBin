@@ -1,7 +1,7 @@
--- Barre d'activité réseau sur toute la longueur, en bas : s'anime pendant un transfert (pas un pourcentage réel)
+-- Full-length network activity bar at the bottom: animates during a transfer (not a real percentage)
 require 'cairo'
 pcall(require, 'cairo_xlib')
-local M, H, BOTTOM = 8, 6, 7        -- marge latérale, hauteur, distance au bas
+local M, H, BOTTOM = 8, 6, 7        -- side margin, height, distance from the bottom
 local SEGS, GAP, PAUSE = 32, 2, 6
 local FILE = (os.getenv('XDG_RUNTIME_DIR') or '/tmp') .. '/lesbin.net.state'
 local n, busy = 0, false

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Processus qui utilisent les clés et disques USB, pour lesbin.usb.conf. Lecture seule (/proc et /sys), sans root.
-# shortcut: les processus root sont invisibles (seul leur débit apparaît dans L/E) ; passer par un service root si besoin
+# Processes using USB keys and disks, for lesbin.usb.conf. Read-only (/proc and /sys), no root.
+# shortcut: root processes are invisible (only their throughput shows in L/E); use a root service if needed
 import glob, json, os, re, sys, time, unicodedata
 ROWS, NAME = 5, 24
 RUN = os.environ.get('XDG_RUNTIME_DIR', '/tmp')
@@ -8,14 +8,14 @@ HZ = os.sysconf('SC_CLK_TCK')
 
 def clean(s, n):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode()
-    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # caractères actifs de conky
+    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # conky-active characters
     return s if len(s) <= n else s[:n - 1] + '~'
 
 def read(p):
     with open(p, 'rb') as f: return f.read().decode('utf8', 'replace')
 
 def devices():
-    """{'sdd': ['sdd', 'sdd1', ...]} pour les disques branchés en USB."""
+    """{'sdd': ['sdd', 'sdd1', ...]} for disks plugged in over USB."""
     d = {}
     for b in glob.glob('/sys/block/*'):
         if '/usb' in os.path.realpath(b):
@@ -25,7 +25,7 @@ def devices():
 
 def io(dev):
     s = read('/sys/block/%s/stat' % dev).split()
-    return int(s[2]) * 512, int(s[6]) * 512         # octets lus, écrits
+    return int(s[2]) * 512, int(s[6]) * 512         # bytes read, written
 
 def fds(pid):
     for f in os.listdir('/proc/%s/fd' % pid):
@@ -39,15 +39,15 @@ def fds(pid):
         except (OSError, KeyError, ValueError): pass
 
 def pct(f, others):
-    """Avancement : position dans la source lue ; pour une écriture, la source est l'autre fichier ouvert en lecture."""
+    """Progress: position in the source being read; for a write, the source is the other file open for reading."""
     src = f if not f['wr'] else max((o for o in others if not o['wr'] and o['size'] > 0), key=lambda o: o['size'], default=None)
     if not src or src['size'] <= 0: return None
-    # Nemo/cp copient par copy_file_range : la position lue reste à 0, on compare alors la taille déjà écrite
+    # Nemo/cp copy through copy_file_range: the read position stays at 0, so the already-written size is compared
     done = f['size'] if f['wr'] and src['pos'] == 0 else src['pos']
     return min(100, 100 * done // src['size'])
 
 def step(text):
-    """Dernier « NN% » ou « [x/y] » affiché, en pourcentage ; None s'il n'y en a pas (copie de lesbin.vm.py)."""
+    """Last "NN%" or "[x/y]" displayed, as a percentage; None if there is none (copied from lesbin.vm.py)."""
     for l in reversed(re.split(r'[\r\n]+', text)):
         m = re.findall(r'(?<![\d.])(\d{1,3})(?:\.\d+)?\s?%|\[\s*(\d+)/(\d+)\]', l)
         if not m: continue
@@ -56,13 +56,13 @@ def step(text):
         if v <= 100: return v
 
 def total(pid):
-    """Avancement global affiché par la commande (rsync --info=progress2, pv...) dans un fichier de log,
-    sur la sortie du processus ou d'un parent (rsync écrit depuis un processus fils)."""
+    """Overall progress displayed by the command (rsync --info=progress2, pv...) in a log file,
+    on the process output or on a parent's (rsync writes from a child process)."""
     for _ in range(4):
         for fd in (1, 2):
             try:
                 f = os.readlink('/proc/%s/fd/%d' % (pid, fd))
-                if not os.path.isfile(f): continue     # jamais un tube ni un terminal : on volerait ses données
+                if not os.path.isfile(f): continue     # never a pipe or a terminal: we would steal its data
                 with open(f, 'rb') as h:
                     h.seek(max(0, os.path.getsize(f) - 4096)); v = step(h.read(4096).decode('utf8', 'replace'))
                 if v is not None: return v
@@ -83,8 +83,8 @@ def collect(devs):
         if int(pid) == os.getpid(): continue
         try:
             all_ = list(fds(pid))
-            mine = [f for f in all_ if f['dev'] in ids and f['mode'] & 0o170000 == 0o100000      # fichier de la clé
-                    or f['rdev'] in ids and f['mode'] & 0o170000 == 0o060000]                    # périphérique entier
+            mine = [f for f in all_ if f['dev'] in ids and f['mode'] & 0o170000 == 0o100000      # file on the key
+                    or f['rdev'] in ids and f['mode'] & 0o170000 == 0o060000]                    # whole device
             if not mine: continue
             f = max(mine, key=lambda f: (f['wr'], f['size']))
             st = read(p + '/stat'); name = st[st.index('(') + 1:st.rindex(')')]; s = st.rsplit(')', 1)[1].split()
@@ -129,7 +129,7 @@ def main():
     elif not n: print('${color3}No visible process on the drives')
     shown = items if n <= ROWS else items[:ROWS - 1]
     for i in shown:
-        # avancement global juste à côté du nom, comme lesbin.vm ; la colonne orange reste celle du fichier en cours
+        # overall progress right next to the name, like lesbin.vm; the orange column stays the current file's
         name = clean(i['name'], NAME - 5) + (' --%' if i['tot'] is None else ' ${color4}%d%%${color0}' % i['tot'])
         name += ' ' * (NAME - len(re.sub(r'\$\{\w+\}', '', name)))
         print('${color4}%s${color0} %s ${color2}%4s ${color1}%-5s${alignr}${color3}%s' %

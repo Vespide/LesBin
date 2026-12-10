@@ -1,48 +1,48 @@
-# Third-party assets — licences & provenance
+# Third-party assets — licenses & provenance
 
-Ce dépôt contient des ressources qui ne sont pas créées par le projet LesBin.
-Elles restent la propriété de leurs auteurs et sont soumises à leurs licences.
-**Vérifier chaque licence avant de rendre le dépôt public.**
+This repository contains assets that are not created by the LesBin project.
+They remain the property of their authors and are subject to their licenses.
+**Check every license before making the repository public.**
 
-## Système et bureau
+## System and desktop
 
-| Ressource | Provenance | Licence |
+| Asset | Provenance | License |
 |---|---|---|
-| Void Linux | https://voidlinux.org | divers (voir paquets) |
+| Void Linux | https://voidlinux.org | various (see packages) |
 | Cinnamon, Nemo, Muffin | Linux Mint | GPL / LGPL |
-| Thème **Otis** | paquet Void `otis` | selon l'auteur |
-| Icônes **Papirus** | Papirus Development Team | GPL-3.0 |
-| Curseur **Bibata** | ful1e5 | MIT |
+| **Otis** theme | Void package `otis` | per the author |
+| **Papirus** icons | Papirus Development Team | GPL-3.0 |
+| **Bibata** cursor | ful1e5 | MIT |
 | `papirus-folders` | Papirus | GPL-3.0 |
-| PipeWire / WirePlumber | projets upstream | MIT / LGPL |
+| PipeWire / WirePlumber | upstream projects | MIT / LGPL |
 
-## Fonds d'écran
+## Wallpapers
 
-`rootfs/usr/share/backgrounds/void-deb/` : images issues de *backiee* et de
-banques d'images libres, rassemblées pour Void/Debian. Vérifier les droits de
-diffusion de chaque image avant publication.
+`rootfs/usr/share/backgrounds/void-deb/`: images from *backiee* and free image
+banks, collected for Void/Debian. Check the distribution rights of each image
+before publishing.
 
-## Polices
+## Fonts
 
-- `rootfs/etc/skel/.conky/fonts/` : AvantGarde LT, GE Inspira, Ubuntu.
-  Certaines sont **propriétaires** — ne pas redistribuer publiquement sans droit.
-- La suite Conky externe `shor12NarrowDock44[purple-pink.X11]` (non incluse)
-  contient des polices Lato/PT Sans (OFL), Roboto (Apache-2.0), etc.
+- `rootfs/etc/skel/.conky/fonts/`: AvantGarde LT, GE Inspira, Ubuntu.
+  Some are **proprietary** — do not redistribute them publicly without rights.
+- The external Conky suite `shor12NarrowDock44[purple-pink.X11]` (not included)
+  contains Lato/PT Sans fonts (OFL), Roboto (Apache-2.0), etc.
 
-## Outils embarqués sur la machine de référence (non inclus)
+## Tools installed on the reference machine (not included)
 
-| Outil | Licence |
+| Tool | License |
 |---|---|
 | Waterfox | MPL-2.0 |
 | WebApp Manager (Linux Mint) | GPL-3.0 |
 | Conky Manager 2 | GPL-3.0 |
 | `lesbin-luacheck` (luacheck) | MIT |
-| Claude Code / Graphify / REA | selon leurs auteurs |
+| Claude Code / Graphify / REA | per their authors |
 | distrobox | GPL-3.0 |
-| xdeb | selon l'auteur |
+| xdeb | per the author |
 
-## Icônes LesBin
+## LesBin icons
 
-Les SVG `lesbin-*.svg` et le splash `splash.png` sont produits pour le projet
-LesBin. Le manchot est dérivé de Tux (Larry Ewing, CC0 / GPL selon la source) —
-à créditer.
+The `lesbin-*.svg` files and the `splash.png` splash are produced for the LesBin
+project. The penguin is derived from Tux (Larry Ewing, CC0 / GPL depending on
+the source) — credit it.

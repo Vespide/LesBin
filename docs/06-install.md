@@ -1,13 +1,13 @@
 # Installation
 
-## Prérequis
+## Requirements
 
-- Void Linux installé (glibc, x86_64), **runit**, XBPS fonctionnel ;
-- session graphique souhaitée : **Cinnamon** + **LightDM** ;
-- UEFI + Limine pour le menu de boot (ou adapter à votre chargeur) ;
-- accès root.
+- Void Linux installed (glibc, x86_64), **runit**, working XBPS;
+- the desktop session you want: **Cinnamon** + **LightDM**;
+- UEFI + Limine for the boot menu (or adapt to your bootloader);
+- root access.
 
-Paquets de base recommandés :
+Recommended base packages:
 
 ```sh
 sudo xbps-install -S cinnamon cinnamon-settings-daemon nemo \
@@ -18,41 +18,41 @@ sudo xbps-install -S cinnamon cinnamon-settings-daemon nemo \
   waterfox webapp-manager
 ```
 
-## 1. Récupérer le dépôt
+## 1. Get the repository
 
 ```sh
-git clone <votre-depot> lesbin
+git clone <your-repository> lesbin
 cd lesbin
 ```
 
-## 2. Vérifier
+## 2. Check
 
 ```sh
 sudo ./install/install.sh --dry-run
 ```
 
-Le mode `--dry-run` liste les fichiers qui seraient copiés, sans rien modifier.
+`--dry-run` lists the files that would be copied without changing anything.
 
-## 3. Appliquer
+## 3. Apply
 
 ```sh
 sudo ./install/install.sh
 ```
 
-Le script :
+The script:
 
-1. vérifie qu'on est bien sur Void et qu'on est root ;
-2. copie `rootfs/` sur `/` (avec sauvegarde des fichiers écrasés dans
-   `/var/backups/lesbin-<date>/`) ;
-3. recompile les schémas GSettings, met à jour dconf, les icônes, le cache de
-   polices et la base MIME ;
-4. lance `limine-update` si présent.
+1. checks that this is Void and that it runs as root;
+2. copies `rootfs/` onto `/` (backing up overwritten files to
+   `/var/backups/lesbin-<date>/`);
+3. recompiles the GSettings schemas and updates dconf, the icon cache, the font
+   cache and the MIME database;
+4. runs `limine-update` if present.
 
-## 4. Adapter la machine
+## 4. Adapt the machine
 
 ### fstab
 
-Copier `examples/fstab.example` et remplacer les UUID :
+Copy `examples/fstab.example` and replace the UUIDs:
 
 ```sh
 blkid
@@ -63,7 +63,7 @@ sudo nano /etc/fstab
 
 ```sh
 sudo cp examples/limine.default /etc/default/limine
-# remplacer <ROOT_PARTITION_UUID> et <EFI_PARTITION_GPT_GUID>
+# replace <ROOT_PARTITION_UUID> and <EFI_PARTITION_GPT_GUID>
 sudo limine-update
 ```
 
@@ -71,53 +71,53 @@ sudo limine-update
 
 ```sh
 sudo cp examples/hosts.example /etc/hosts
-sudo nano /etc/hosts   # remplacer <HOSTNAME>
+sudo nano /etc/hosts   # replace <HOSTNAME>
 ```
 
-### Live (optionnel)
+### Live (optional)
 
 ```sh
 sudo mkdir -p /etc/lesbin
 sudo cp examples/live.conf.example /etc/lesbin/live.conf
-# renseigner le serial DMI de la machine de test
+# fill in the DMI serial of the test machine
 ```
 
-## 5. Compte utilisateur
+## 5. User account
 
-`/etc/skel` ne s'applique qu'aux **nouveaux** comptes. Pour un compte existant :
+`/etc/skel` only applies to **new** accounts. For an existing account:
 
 ```sh
 sudo ./install/install.sh --seed-user <login>
 ```
 
-Cette option copie le contenu de `rootfs/etc/skel/` dans le home de
-l'utilisateur, sans écraser (`cp -an`).
+This option copies the contents of `rootfs/etc/skel/` into the user's home
+without overwriting anything (`cp -an`).
 
-## 6. Redémarrer
+## 6. Reboot
 
 ```sh
 sudo reboot
 ```
 
-Au premier boot, `rc.local` applique les patchs Cinnamon/Nemo.
+On first boot, `rc.local` applies the Cinnamon/Nemo patches.
 
-## Désinstallation
+## Uninstalling
 
-Le dépôt ne fournit pas encore de désinstalleur automatique. Les fichiers
-ajoutés sont listés par :
+The repository does not provide an automatic uninstaller yet. The files that
+were added are listed by:
 
 ```sh
 find rootfs -type f | sed 's|^rootfs||'
 ```
 
-Les sauvegardes se trouvent dans `/var/backups/lesbin-*`.
+Backups are stored in `/var/backups/lesbin-*`.
 
-## Dépannage
+## Troubleshooting
 
-| Problème | Solution |
+| Problem | Solution |
 |---|---|
-| Pas de menu Limine | vérifier `/etc/default/limine` puis `limine-update` |
-| Touches de volume mortes | vérifier `pipewire.desktop` et `lesbin-pipewire` |
-| Pas de bouton « Police du bureau » | lancer `lesbin-font-integrate` |
-| Icônes redevenues bleues | lancer `lesbin-folder-color` |
-| Conky absent | `~/.conky/conky-startup.sh` + session Cinnamon |
+| No Limine menu | check `/etc/default/limine` then run `limine-update` |
+| Dead volume keys | check `pipewire.desktop` and `lesbin-pipewire` |
+| No "Desktop font" button | run `lesbin-font-integrate` |
+| Icons turned blue again | run `lesbin-folder-color` |
+| Conky missing | `~/.conky/conky-startup.sh` + Cinnamon session |

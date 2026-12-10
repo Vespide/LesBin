@@ -1,22 +1,22 @@
--- GGAudioViz : spectre à bandes LED rebondissantes (dessin cairo, analyse dans GGAudioViz.py)
+-- GGAudioViz: bouncing LED-band spectrum (cairo drawing, analysis in GGAudioViz.py)
 require 'cairo'
 pcall(require, 'cairo_xlib')
 
--- ===== Réglages =====
+-- ===== Settings =====
 local BARS    = 32      -- nombre de bandes
-local GAP     = 4       -- espace entre bandes (px)
+local GAP     = 4       -- gap between bands (px)
 local SEG_H   = 4       -- hauteur d'un segment LED (px)
-local SEG_GAP = 2       -- espace entre segments (px)
-local SPRING  = 420     -- nervosité de la montée/descente
+local SEG_GAP = 2       -- gap between segments (px)
+local SPRING  = 420     -- rise/fall responsiveness
 local DAMP    = 22      -- amorti (plus petit = plus de rebond)
-local GRAVITY = 2.2     -- chute des pics
-local BOUNCE  = 0.45    -- rebond des pics (0 = aucun, 0.9 = balle)
+local GRAVITY = 2.2     -- peak fall
+local BOUNCE  = 0.45    -- peak bounce (0 = none, 0.9 = ball)
 local LOW     = {0.45, 0.00, 0.00}   -- bas de bande
 local MID     = {1.00, 0.05, 0.05}   -- milieu
 local TOP     = {1.00, 0.55, 0.45}   -- haut
 local CAP     = {1.00, 1.00, 1.00}   -- pics
-local LINE    = 2       -- épaisseur de la ligne blanche du wallpaper (bas de fenêtre)
-local DT      = 0.04    -- = update_interval du .conf
+local LINE    = 2       -- thickness of the wallpaper white line (bottom of window)
+local DT      = 0.04    -- = update_interval of the .conf
 -- ====================
 
 local DIR = debug.getinfo(1, 'S').source:match('^@(.*)/[^/]*$') or '.'
@@ -25,10 +25,10 @@ local target, pos, vel, cap, cvel = {}, {}, {}, {}, {}
 for i = 1, BARS do target[i], pos[i], vel[i], cap[i], cvel[i] = 0, 0, 0, 0, 0 end
 
 local function start()
-    local p = io.popen('echo $PPID')   -- pid de conky : l'analyseur s'arrête avec lui
+    local p = io.popen('echo $PPID')   -- conky pid: the analyzer stops with it
     local pid = p:read('*n'); p:close()
     out = (os.getenv('XDG_RUNTIME_DIR') or '/tmp') .. '/lesbin.audio.' .. pid
-    -- rechargement de la config : arrête l'analyseur précédent de ce même conky
+    -- config reload: stops the previous analyzer of this same conky
     os.execute(string.format("pkill -f '[l]esbin.audio.py %d ' ; sleep 0.1", pid))
     os.execute(string.format("python3 '%s/lesbin.audio.py' %d '%s' %d >/dev/null 2>&1 </dev/null &", DIR, pid, out, BARS))
 end
@@ -60,7 +60,7 @@ local function physics(i)
         if pos[i] > 1 then pos[i], vel[i] = 1, 0 end
         cvel[i] = cvel[i] - GRAVITY * h
         cap[i] = cap[i] + cvel[i] * h
-        if cap[i] <= pos[i] then          -- la bande frappe le pic : il est lancé ou rebondit
+        if cap[i] <= pos[i] then          -- the band hits the peak: it is launched or bounces
             cap[i] = pos[i]
             cvel[i] = math.max(math.abs(cvel[i]) * BOUNCE, math.min(vel[i] * 0.25, 1.0))
             if cvel[i] < 0.12 then cvel[i] = 0 end
@@ -83,7 +83,7 @@ function conky_ggviz()
     local pitch = SEG_H + SEG_GAP
     local rows = math.floor((h - LINE) / pitch)
     local bw = math.floor((w + GAP) / BARS) - GAP
-    for r = 0, rows - 1 do               -- une seule passe par couleur : léger pour le CPU
+    for r = 0, rows - 1 do               -- a single pass per color: easy on the CPU
         local t = r / (rows - 1)
         local R, G, B
         if t < 0.5 then R, G, B = mix(LOW, MID, t * 2) else R, G, B = mix(MID, TOP, t * 2 - 1) end
@@ -97,7 +97,7 @@ function conky_ggviz()
     cairo_set_source_rgba(cr, CAP[1], CAP[2], CAP[3], 1)
     for i = 1, BARS do
         local up = cap[i] * rows * pitch
-        -- au repos, la ligne du wallpaper tient lieu de pic
+        -- at rest, the wallpaper line acts as the peak
         if up > 0.5 then cairo_rectangle(cr, (i - 1) * (bw + GAP), h - LINE - up, bw, 2) end
     end
     cairo_fill(cr)

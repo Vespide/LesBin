@@ -1,18 +1,18 @@
-# Construire l'ISO
+# Building the ISO
 
-> Cette procédure décrit l'approche recommandée. La version 0.14 a été produite
-> à partir de Void Linux + Limine + une image live ; les scripts de build
-> d'origine ne sont pas dans ce dépôt et sont à reconstituer.
+> This procedure describes the recommended approach. Version 0.14 was produced
+> from Void Linux + Limine + a live image; the original build scripts are not in
+> this repository and have to be reconstructed.
 
-## Principe
+## Principle
 
-1. partir d'un rootfs Void (`void-mklive` ou `xbps-install -r`) ;
-2. y appliquer `rootfs/` de ce dépôt ;
-3. installer Limine sur l'image ;
-4. activer le mode live (`root=live:`), le splash et `rc.local` ;
-5. produire une image ISO hybride.
+1. start from a Void rootfs (`void-mklive` or `xbps-install -r`);
+2. apply this repository's `rootfs/` to it;
+3. install Limine on the image;
+4. enable live mode (`root=live:`), the splash and `rc.local`;
+5. produce a hybrid ISO image.
 
-## Avec void-mklive
+## With void-mklive
 
 ```sh
 git clone https://github.com/void-linux/void-mklive
@@ -24,8 +24,8 @@ sudo ./mklive.sh -a x86_64 -o lesbin.iso \
   -I lesbin-overlay
 ```
 
-`-I` pointe vers un répertoire dont le contenu est copié dans l'image. On peut
-y placer :
+`-I` points to a directory whose contents are copied into the image. You can put
+there:
 
 ```
 lesbin-overlay/
@@ -33,7 +33,7 @@ lesbin-overlay/
 └── usr/        ← rootfs/usr
 ```
 
-## Aprés le rootfs
+## After the rootfs
 
 ```sh
 sudo chroot <rootfs> /bin/sh -c '
@@ -46,21 +46,21 @@ sudo chroot <rootfs> /bin/sh -c '
 
 ## Limine
 
-- écrire `/etc/default/limine` avec `FIRMWARE=uefi` ;
-- `KPATH` doit pointer vers la partition de l'ISO (`guid(...):/lesbin`) ;
-- le splash est copié depuis `/usr/share/void-deb/splash.png` ;
-- lancer `limine-update` dans le rootfs (ou adapter le script).
+- write `/etc/default/limine` with `FIRMWARE=uefi`;
+- `KPATH` must point to the ISO partition (`guid(...):/lesbin`);
+- the splash is copied from `/usr/share/void-deb/splash.png`;
+- run `limine-update` inside the rootfs (or adapt the script).
 
-## Mode live
+## Live mode
 
-`rc.local` détecte `root=live:` et peut activer `sshd` sur une machine de test
-via `/etc/lesbin/live.conf` (voir `examples/live.conf.example`).
+`rc.local` detects `root=live:` and can enable `sshd` on a test machine through
+`/etc/lesbin/live.conf` (see `examples/live.conf.example`).
 
-## Vérifications avant publication
+## Checks before publishing
 
-- [ ] aucun UUID / hostname / compte de la machine de référence ;
-- [ ] aucun secret (clés, jetons, mots de passe) ;
-- [ ] licences des fonds d'écran / polices vérifiées (`NOTICE.md`) ;
-- [ ] `limine.conf` généré et testé en VM ;
-- [ ] session Cinnamon + web-apps + audio testés ;
-- [ ] taille de l'ISO et de l'ESP compatibles.
+- [ ] no UUID / hostname / account from the reference machine;
+- [ ] no secret (keys, tokens, passwords);
+- [ ] licenses of the wallpapers / fonts checked (`NOTICE.md`);
+- [ ] `limine.conf` generated and tested in a VM;
+- [ ] Cinnamon session + web-apps + audio tested;
+- [ ] ISO and ESP size fit.

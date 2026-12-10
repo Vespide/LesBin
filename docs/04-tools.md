@@ -1,89 +1,92 @@
-# Outils LesBin
+# LesBin tools
 
-Tous les outils sont dans `rootfs/usr/local/`. Ils sont écrits en POSIX sh ou
-Python 3 et n'ont pas de dépendance exotique.
+All tools live in `rootfs/usr/local/`. They are written in POSIX sh or Python 3
+and have no exotic dependency.
 
-## Utilisateur (`/usr/local/bin`)
+## User tools (`/usr/local/bin`)
 
 ### `lesbin-webapp CODENAME ICON URL`
 
-Lance une **web-app Waterfox** avec un profil isolé, créé au premier lancement
-(car `/etc/skel` ne peut pas contenir de chemins absolus).
+Starts a **Waterfox web-app** with an isolated profile, created on first launch
+(because `/etc/skel` cannot contain absolute paths).
 
 ```sh
 lesbin-webapp Claude1003 lesbin-webapp-claude https://claude.ai/
 ```
 
-Utilisé par les lanceurs `~/.local/share/applications/WebApp-*.desktop`
+Used by the `~/.local/share/applications/WebApp-*.desktop` launchers
 (Claude, Discord, GitHub, Gmail, Telegram, Drive).
 
-### `lesbin-pin-desktop [file://URI | chemin]...`
+### `lesbin-pin-desktop [file://URI | path]...`
 
-Épingle fichiers, dossiers et lanceurs sur le bureau :
+Pins files, folders and launchers to the desktop:
 
-- les lanceurs `.desktop` sont **copiés** ;
-- le reste est **lié** (symlink) ;
-- rien n'est jamais écrasé (`nom (2).ext`) ;
-- un `.desktop` n'est rendu exécutable que s'il est déjà installé/exécutable.
+- `.desktop` launchers are **copied**;
+- everything else is **symlinked**;
+- nothing is ever overwritten (`name (2).ext`);
+- a `.desktop` file is made executable only if it is already installed and
+  executable.
 
-Appelé par Nemo (« Épingler au bureau »).
+Called by Nemo ("Pin to desktop").
 
 ### `lesbin-desktop-font`
 
-Sélecteur de police du bureau Nemo (Tkinter + `gsettings`). Ajouté aux Réglages
-Cinnamon par `lesbin-font-integrate`.
+Nemo desktop font picker (Tkinter + `gsettings`). Added to Cinnamon Settings by
+`lesbin-font-integrate`.
 
 ### `docker` (shim)
 
-Nomme les conteneurs sans `--name` d'après l'utilisateur (`login`, `login-2`…),
-y compris sous `sudo` (via `SUDO_USER`). Tout le reste passe à `/usr/bin/docker`.
+Names containers created without `--name` after the user (`login`, `login-2`…),
+including under `sudo` (through `SUDO_USER`). Everything else is passed to
+`/usr/bin/docker`.
 
 ### `claude`
 
-Lanceur système de Claude Code : pas d'auto-update, plugins préchargés depuis
+System launcher for Claude Code: no auto-update, plugins preloaded from
 `/opt/lesbin-claude/seed`.
 
 ### `deb-install` / `deb-install-gui`
 
-Installe un `.deb` sur Void :
+Installs a `.deb` on Void:
 
-- par défaut : vrai `apt` dans un conteneur Ubuntu, export des menus/commandes ;
-- `--native` : conversion en paquet XBPS via `xdeb`.
+- default: real `apt` inside an Ubuntu container, with menu entries and commands
+  exported;
+- `--native`: conversion to an XBPS package through `xdeb`.
 
-`deb-install-gui` garde le terminal ouvert pour lire le résultat.
+`deb-install-gui` keeps the terminal open so the result can be read.
 
-## Système (`/usr/local/sbin`)
+## System tools (`/usr/local/sbin`)
 
 ### `lesbin-font-integrate`
 
-Ajoute « Police du bureau… » dans **Réglages → Polices**, **Réglages →
-Bureau** et la fenêtre de personnalisation Nemo. Idempotent, rejoué au boot.
+Adds "Desktop font…" to **Settings → Fonts**, **Settings → Desktop** and the
+Nemo customization window. Idempotent, replayed at boot.
 
 ### `lesbin-folder-color`
 
-Restaure la couleur Papirus enregistrée dans `/var/lib/papirus-folders/keep`
-après une mise à jour de `papirus-icon-theme`.
+Restores the Papirus color stored in `/var/lib/papirus-folders/keep` after a
+`papirus-icon-theme` update.
 
 ### `limine-update`
 
-Génère le menu Limine multi-OS (voir `02-boot.md`).
+Generates the multi-OS Limine menu (see `02-boot.md`).
 
-## Ressources (`/usr/local/share/lesbin`)
+## Resources (`/usr/local/share/lesbin`)
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `lesbin_eq.py` | égaliseur 2 bandes pour Cinnamon/WirePlumber |
-| `nemo-desktop-overlay.glade` | overlay de la fenêtre « Personnaliser » de Nemo |
+| `lesbin_eq.py` | 2-band equalizer for Cinnamon/WirePlumber |
+| `nemo-desktop-overlay.glade` | overlay for Nemo's "Customize" window |
 
-## Lancement précoce (`/usr/local/libexec`)
+## Early startup (`/usr/local/libexec`)
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `lesbin-pipewire` | démarre PipeWire avant `csd-media-keys` (sinon touches volume mortes) |
+| `lesbin-pipewire` | starts PipeWire before `csd-media-keys` (otherwise the volume keys are dead) |
 
-## Ajouter un outil
+## Adding a tool
 
-1. déposer le script dans `rootfs/usr/local/bin/` (ou `sbin/`) ;
-2. `chmod +x` ;
-3. documenter ici ;
-4. si l'outil dépend d'un paquet, l'ajouter à `packages/README.md`.
+1. drop the script into `rootfs/usr/local/bin/` (or `sbin/`);
+2. `chmod +x`;
+3. document it here;
+4. if the tool depends on a package, add it to `packages/README.md`.

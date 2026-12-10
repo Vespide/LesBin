@@ -1,9 +1,9 @@
--- Dessin en pilule et boutons cliquables de NowPlaying (données : NowPlaying.py)
+-- Pill drawing and clickable buttons for NowPlaying (data: NowPlaying.py)
 require 'cairo'
 pcall(require, 'cairo_xlib')
 local FONT = 'Perfect DOS VGA 437 Win'
 local FILE = (os.getenv('XDG_RUNTIME_DIR') or '/tmp') .. '/lesbin.nowplaying.state'
-local H, ROW, GAP = 76, 20, 4       -- hauteur de la pilule, des lignes secondaires, espace
+local H, ROW, GAP = 76, 20, 4       -- pill height, secondary line height, gap
 local X0 = 1
 local SCALE = 0.85                  -- taille generale ; .conf : largeur = 450*SCALE, hauteur = 150*SCALE
 local rows, n = {}, 0
@@ -60,7 +60,7 @@ local function text(cr, s, x, y, c)
     cairo_move_to(cr, x, y); cairo_show_text(cr, s)
 end
 
-local function clipped(cr, s, x, y, w, c, move)   -- coupé à la largeur, défile si demandé
+local function clipped(cr, s, x, y, w, c, move)   -- clipped to the width, scrolls when asked
     cairo_save(cr)
     cairo_rectangle(cr, x, y - 12, w, 16); cairo_clip(cr)
     local tw = width(cr, s)
@@ -79,7 +79,7 @@ local function dur(us)
     return string.format('%d:%02d', s // 60, s % 60)
 end
 
-local function tri(cr, x, y, d, h)      -- triangle pointant vers d (+1 droite, -1 gauche)
+local function tri(cr, x, y, d, h)      -- triangle pointing to d (+1 right, -1 left)
     cairo_move_to(cr, x, y - h); cairo_line_to(cr, x, y + h)
     cairo_line_to(cr, x + d * h * 1.5, y); cairo_close_path(cr); cairo_fill(cr)
 end
@@ -155,7 +155,7 @@ local function main_panel(cr, W)
         end
         text(cr, t, x + w - tw, 65, LIGHT)
     end
-    -- boutons, seulement si le lecteur se pilote
+    -- buttons, only if the player can be controlled
     if p.bus ~= '' then
         button(cr, 'Previous', bx + 15, cy, 13, p)
         button(cr, 'PlayPause', bx + 50, cy, 17, p)
@@ -176,7 +176,7 @@ function conky_np()
     buttons = {}
     local W = conky_window.width / SCALE - 2 * X0
     main_panel(cr, W)
-    for i = 2, #rows do            -- autres médias : petites pilules
+    for i = 2, #rows do            -- other media: small pills
         local p, y = rows[i], 1 + H + GAP + (i - 2) * (ROW + GAP)
         panel(cr, X0 + 38, y, W - 76, ROW)
         local s = p.title .. (p.artist ~= '' and ' - ' .. p.artist or '')
@@ -187,7 +187,7 @@ function conky_np()
     cairo_destroy(cr); cairo_surface_destroy(cs)
 end
 
--- noms de bus MPRIS uniquement : rien d'autre n'atteint le shell
+-- MPRIS bus names only: nothing else reaches the shell
 local function safe(bus) return bus:match('^org%.mpris%.MediaPlayer2%.[%w%._%-]+$') end
 
 function conky_np_mouse(e)
