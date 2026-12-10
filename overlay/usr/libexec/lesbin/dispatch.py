@@ -1,4 +1,4 @@
-"""CLI surface fixe pour Polkit et l'interface Cinnamon."""
+"""Fixed CLI surface for Polkit and the Cinnamon interface."""
 import argparse
 import json
 import subprocess
@@ -29,7 +29,7 @@ def read(feature):
         return gaming.inventory()
     if feature == 'limine':
         return limine_control.inventory()
-    raise Error('Module inconnu.')
+    raise Error('Unknown module.')
 
 
 def parse_action(feature, argv):
@@ -53,7 +53,7 @@ def parse_action(feature, argv):
     elif feature == 'gaming':
         sub.add_parser('install').add_argument('package', choices=('gamemode', 'gamescope'))
     else:
-        raise Error('Module inconnu.')
+        raise Error('Unknown module.')
     return parser.parse_args(argv)
 
 
@@ -65,7 +65,7 @@ def write(feature, argv):
     try:
         with privileged():
             entered = True
-            audit(identifier, 'début')
+            audit(identifier, 'start')
             if feature == 'savepoints':
                 if action == 'create':
                     savepoints.create(args.label)
@@ -84,13 +84,13 @@ def write(feature, argv):
                 system.driver(action, args.vendor)
             elif feature == 'gaming':
                 if not system.available(args.package):
-                    raise Error('Paquet indisponible dans les dépôts actifs.')
-                system.transact(system.XBPS_INSTALL, [args.package], 'Avant installation ' + args.package)
-            audit(identifier, 'succès')
+                    raise Error('Package unavailable in the active repositories.')
+                system.transact(system.XBPS_INSTALL, [args.package], 'Before installing ' + args.package)
+            audit(identifier, 'success')
     except (Error, OSError, ValueError, subprocess.SubprocessError) as exc:
         if entered:
-            audit(identifier, 'échec')
-        event(f'Erreur : {exc}')
+            audit(identifier, 'failure')
+        event(f'Error: {exc}')
         return 1
     return 0
 
@@ -112,7 +112,7 @@ def user(argv):
             ):
                 packages.append(target+'-headers')
         else:
-            raise Error('Aperçu inconnu.')
+            raise Error('Unknown preview.')
         if packages:
             system.preview(command, *packages)
     elif len(argv) == 2 and argv[0] == 'diagnostic':
@@ -123,7 +123,7 @@ def user(argv):
         print(json.dumps(gaming.configure(argv[1], argv[2] == '1', argv[3] == '1',
                                            int(argv[4]), int(argv[5])), ensure_ascii=False))
     else:
-        raise Error('Action ou paramètre inconnu.')
+        raise Error('Unknown action or parameter.')
 
 
 if __name__ == '__main__':

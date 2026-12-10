@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Publie les informations d’amorçage destinées aux modules Cinnamon."""
+"""Publish the boot information used by the Cinnamon modules."""
 import os
 import sys
 from pathlib import Path

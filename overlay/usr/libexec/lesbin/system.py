@@ -1,4 +1,4 @@
-"""Inventaire et transactions XBPS pour les noyaux et les GPU."""
+"""XBPS inventory and transactions for kernels and GPUs."""
 import json
 import os
 import re
@@ -66,7 +66,7 @@ def kernel_inventory():
 def preview(command, *args):
     result = output(command, '-n', *args, check=False)
     if result.returncode:
-        raise Error((result.stderr or result.stdout).strip() or 'XBPS a refusé la transaction.')
+        raise Error((result.stderr or result.stdout).strip() or 'XBPS refused the transaction.')
     if result.stdout.strip():
         event(result.stdout.strip())
     return result.stdout
@@ -75,7 +75,7 @@ def preview(command, *args):
 def transact(command, packages, description):
     plan = preview(command, *packages)
     if not plan.strip():
-        event('Aucun changement prévu.')
+        event('No change planned.')
         return
     savepoints.create(description)
     perform(command, '-y', *packages)
@@ -84,42 +84,42 @@ def transact(command, packages, description):
 def kernel_guard(name, releases, active):
     running = family(active)
     if name == running:
-        raise Error('Le noyau actif est protégé.')
+        raise Error('The running kernel is protected.')
     if not set(family(item) for item in releases) - {name}:
-        raise Error('Dernier noyau amorçable protégé.')
+        raise Error('Last bootable kernel protected.')
 
 
 def kernel(action, name, headers=False):
     if not LINUX.fullmatch(name):
-        raise Error('Sélectionner un paquet de noyau versionné.')
+        raise Error('Select a versioned kernel package.')
     if action == 'install':
         if not available(name):
-            raise Error('Noyau indisponible dans les dépôts XBPS actifs.')
+            raise Error('Kernel unavailable in the active XBPS repositories.')
         packages = [name]
         if headers or any(installed(p) for p in ('nvidia580-dkms', 'dkms')):
             if not available(name+'-headers'):
-                raise Error('Headers introuvables dans les dépôts actifs.')
+                raise Error('Headers not found in the active repositories.')
             packages.append(name+'-headers')
-        transact(XBPS_INSTALL, packages, 'Avant installation ' + name)
+        transact(XBPS_INSTALL, packages, 'Before installing ' + name)
         verified = [x for x in bootable() if family(x) == name]
         if not verified:
-            raise Error('XBPS a terminé mais le couple noyau/initramfs doit être vérifié.')
+            raise Error('XBPS finished but the kernel/initramfs pair must be checked.')
         if installed('nvidia580-dkms'):
             status = output('/usr/bin/dkms', 'status', check=False)
             if not any(release in line and 'nvidia' in line and 'installed' in line
                        for release in verified for line in status.stdout.splitlines()):
-                raise Error('NVIDIA DKMS non vérifié pour ce noyau. Démarrer avec le noyau de secours.')
-        event('Noyau et initramfs présents : ' + ', '.join(verified))
+                raise Error('NVIDIA DKMS not verified for this kernel. Boot with the fallback kernel.')
+        event('Kernel and initramfs present: ' + ', '.join(verified))
     elif action == 'remove':
         kernel_guard(name, bootable(), os.uname().release)
         if not installed(name):
-            raise Error('Ce noyau est absent.')
+            raise Error('This kernel is not installed.')
         packages = [name]
         if installed(name+'-headers'):
             packages.append(name+'-headers')
-        transact(XBPS_REMOVE, packages, 'Avant suppression ' + name)
+        transact(XBPS_REMOVE, packages, 'Before removing ' + name)
     else:
-        raise Error('Opération noyau inconnue.')
+        raise Error('Unknown kernel operation.')
 
 
 def graphics():
@@ -151,33 +151,33 @@ def driver_inventory():
 
 def driver_plan(action, vendor):
     if vendor not in DRIVERS or not any(gpu['fabricant'] == vendor for gpu in graphics()):
-        raise Error('Le matériel PCI correspondant est absent.')
+        raise Error('The matching PCI hardware is absent.')
     packages = list(DRIVERS[vendor])
     if action == 'remove':
         if vendor != 'nvidia':
-            raise Error('Les bibliothèques Mesa partagées sont protégées.')
+            raise Error('Shared Mesa libraries are protected.')
         if any(gpu['pilote'] == 'nvidia' for gpu in graphics()):
-            raise Error('Le pilote NVIDIA actif est protégé. Démarrer d’abord en mode de secours.')
+            raise Error('The active NVIDIA driver is protected. Boot in rescue mode first.')
         return XBPS_REMOVE, [p for p in packages if installed(p)]
     if action != 'install':
-        raise Error('Opération pilote inconnue.')
+        raise Error('Unknown driver operation.')
     if vendor == 'nvidia':
         for branch in ('nvidia470', 'nvidia390', 'nvidia580-open', 'nvidia', 'nvidia-open'):
             if installed(branch):
-                raise Error(f'Pilote concurrent installé : {branch}.')
+                raise Error(f'Competing driver installed: {branch}.')
         if not any(gpu['pilote'] == 'nvidia' for gpu in graphics()):
-            raise Error('Compatibilité NVIDIA 580 à confirmer sur ce PCI avant remplacement.')
+            raise Error('NVIDIA 580 compatibility must be confirmed on this PCI device before replacing.')
         if len(bootable()) < 2:
-            raise Error('Conserver un deuxième noyau amorçable avant de mettre à jour le pilote.')
+            raise Error('Keep a second bootable kernel before updating the driver.')
         packages.extend(family(release)+'-headers' for release in bootable())
     packages = list(dict.fromkeys(packages))
     if any(not available(pkg) for pkg in packages):
-        raise Error('Certains paquets du pilote sont indisponibles dans les dépôts actifs.')
+        raise Error('Some driver packages are unavailable in the active repositories.')
     return XBPS_INSTALL, packages
 
 
 def driver(action, vendor):
     command, packages = driver_plan(action, vendor)
     if packages:
-        transact(command, packages, 'Avant modification du pilote ' + vendor)
+        transact(command, packages, 'Before changing the ' + vendor + ' driver')
     event(json.dumps(driver_inventory(), ensure_ascii=False))

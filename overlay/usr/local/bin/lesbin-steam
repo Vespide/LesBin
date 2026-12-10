@@ -1,5 +1,5 @@
 #!/bin/sh
-# Steam voit les outils LesBin via son espace de recherche additionnel.
+# Steam sees the LesBin tools through its extra search path.
 set -eu
 tools="${XDG_DATA_HOME:-$HOME/.local/share}/lesbin-control/proton"
 export STEAM_EXTRA_COMPAT_TOOLS_PATHS="$tools${STEAM_EXTRA_COMPAT_TOOLS_PATHS:+:$STEAM_EXTRA_COMPAT_TOOLS_PATHS}"

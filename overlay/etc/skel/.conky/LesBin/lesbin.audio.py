@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# lesbin.audio : FFT du son de sortie (moniteur, jamais le micro) -> niveaux par bande.
-# usage : lesbin.audio.py <pid conky> <fichier de sortie> <nb bandes>
+# lesbin.audio: FFT of the output sound (monitor, never the microphone) -> levels per band.
+# usage: lesbin.audio.py <conky pid> <output file> <band count>
 import array, cmath, math, os, shlex, signal, subprocess, sys, time
 
 PID, OUT, BARS = int(sys.argv[1]), sys.argv[2], int(sys.argv[3])
@@ -27,7 +27,7 @@ def fft(x):
     t = [a * b for a, b in zip(TW[n], o)]
     return [a + b for a, b in zip(e, t)] + [a - b for a, b in zip(e, t)]
 
-def spectrum(s):                       # FFT réelle via une FFT complexe deux fois plus courte
+def spectrum(s):                       # real FFT through a complex FFT half as long
     w = [a * b for a, b in zip(s, WIN)]
     z = fft([complex(a, b) for a, b in zip(w[::2], w[1::2])])
     out = [0.0] * HALF
@@ -43,12 +43,12 @@ def bands(sp):
     for i in range(BARS):
         a, b = EDGE[i], EDGE[i + 1]
         lo, hi = math.ceil(a), math.floor(b)
-        c = (a + b) / 2                # interpolation : indispensable dans les graves
+        c = (a + b) / 2                # interpolation: essential in the low end
         k = int(c)
         m = sp[k] + (sp[k + 1] - sp[k]) * (c - k)
         if hi >= lo:
             m = max(m, max(sp[lo:hi + 1]))
-        res.append(m * (1 + 2.5 * i / BARS))  # compense la pente naturelle de la musique
+        res.append(m * (1 + 2.5 * i / BARS))  # compensate the natural slope of music
     return res
 
 proc = None
@@ -70,7 +70,7 @@ def alive():
     except OSError:
         return False
 
-def tick(*_):                          # surveille conky même si l'audio ne livre rien
+def tick(*_):                          # watch conky even when audio delivers nothing
     if not alive():
         stop()
     signal.alarm(2)
@@ -90,10 +90,10 @@ while alive():
             buf = buf[HOP:] + list(new)
             seq += 1
             if max(new) < 12 and min(new) > -12:
-                lv = [0] * BARS        # silence : aucune FFT
+                lv = [0] * BARS        # silence: no FFT
             else:
                 b = bands(spectrum(buf))
-                ref = max(max(b), ref * 0.995, 60000.0)   # gain automatique
+                ref = max(max(b), ref * 0.995, 60000.0)   # automatic gain
                 lv = [max(0, min(100, int(100 + 20 * math.log10(x / ref + 1e-9) * 2.4))) for x in b]
             with open(OUT + '.t', 'w') as f:
                 f.write('%d %s\n' % (seq, ' '.join(map(str, lv))))
@@ -102,5 +102,5 @@ while alive():
         pass
     if proc:
         proc.kill(); proc.wait()
-    time.sleep(1)                      # serveur audio relancé : on se reconnecte
+    time.sleep(1)                      # audio server restarted: reconnect
 stop()

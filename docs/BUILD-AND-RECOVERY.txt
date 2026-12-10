@@ -1,0 +1,76 @@
+LesBin 0.15 — Build and recovery
+================================
+
+Provenance
+The working repository comes from the local LesBin sources. The 0.14 ISO
+lesbin-0.14-x86_64.iso is verified against its local SHA-256. The
+reconciliation commit contains the Calamares and Limine scripts read from the
+ISO.
+
+Full void-mklive build
+Use a dedicated Void x86-64 glibc build system, or a build VM. The upstream
+pipeline is pinned to 92e580a90a5e806649f95b772650f03a598c9f35. Check the
+commit, the XBPS keys and the working space, then run
+build-in-void.sh PATH_VOID_MKLIVE PATH_OUTPUT as root inside that dedicated
+system. Provide a kernel with loop, vfat and squashfs. The script first builds
+the local packages it needs. The output name of the new build is
+lesbin-0.15-x86_64.iso.
+
+Run verified on 9 December 2026 on the Void x86-64 glibc host, without a VM:
+git clone of void-mklive at the pinned commit, 30 GiB free and the xorriso,
+mtools, squashfs-tools and qemu-img packages. The local repository is
+/root/localrepo (root of the host); compilations go elsewhere with
+LESBIN_BUILD_TMP (default /root). The five local packages weigh about 130 MiB
+and installing the Calamares build dependencies takes 1.3 GiB on /.
+LESBIN_KEEP_BUILDDIR=1 keeps the build root after a failure (about 15 GiB).
+Allow 10 to 15 minutes for the packages, then 10 to 20 minutes for the xz
+squashfs.
+Two host failures were met and fixed: a qca-qt6 declared broken for lack of an
+up-to-date XBPS database, repaired with xbps-install -fy botan, and a
+papirus-folders exiting with 2 because sudo passes SUDO_USER, an account
+absent from the image (postsetup.sh removes it from the environment).
+
+Rebuilding the working candidate
+The local process uses an isolated ext4 image extracted from the void-mklive
+0.14 medium. It applies the 0.15 files, checks their checksums and the XBPS
+packages, checks ext4 with e2fsck, rebuilds the SquashFS then replays the BIOS
+and UEFI boot entries with xorriso. It keeps the LESBIN_LIVE label required by
+the existing initramfs.
+
+The helper scripts and the working paths are under
+/2tb/anasoft/Codex/LesBin-0.15 and /2tb/anasoft/LesBin/0.15. Prepare the
+verified 0.14 ISO, its LiveOS/squashfs.img and the GRUB and Isolinux
+configurations in build/base-iso. Extract LiveOS/rootfs.img from the SquashFS
+into build/ancien-rootfs, prepare xorriso through XBPS, then run
+construire-iso.py --compression zstd. Redirect stdout and stderr to
+preuves/build-iso.log. The livraison/iso.json file gives the exact commit of
+the candidate overlay.
+The helper tools are extracted from verified XBPS packages, without installing
+them into the host system. The manifests and the iso.json file are produced
+under livraison.
+
+Recovery
+Boot another LesBin rescue system. Mount the offline root of the installation
+on /mnt/lesbin. Under that root, mount /boot and the /efi and /boot-fat volumes
+at the mount points present in the installation fstab. The /boot volume must
+match the FAT mount or its lesbin bind view.
+
+List the identifiers in
+/mnt/lesbin/var/lib/lesbin-control/savepoints.json. Use the 0.15 tools of the
+rescue medium:
+  sudo /usr/libexec/lesbin/restore-offline /mnt/lesbin IDENTIFIER
+
+The tool compares the volume UUIDs and the checksums of the boot files and of
+the XBPS database. The restore replaces the files of the targeted system and
+keeps the personal data. Make an external backup of the installation before
+restoring a savepoint. If Limine offers several kernels, use the fallback
+kernel if the first one fails.
+
+Zstandard for the native conversion of Debian files
+The full build ships the XBPS zstd package. For a rebuild from the 0.14
+medium, use an isolated XBPS root containing a copy of the pkgdb database and
+of the keys of that image. Install only zstd from the signed Void repository
+into that root, with XBPS and its signature checks. Pass that root to
+construire-iso.py with --zstd-xbps. The script checks that the transaction only
+adds zstd, compares the checksums of its files, then checks the database and
+the manifest.

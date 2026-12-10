@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Restauration explicite en session de secours par un administrateur."""
+"""Explicit restore by an administrator from a rescue session."""
 import argparse
 import sys
 from pathlib import Path
@@ -9,14 +9,14 @@ import savepoints
 from common import privileged
 
 parser = argparse.ArgumentParser()
-parser.add_argument('racine_montée', type=Path)
+parser.add_argument('mounted_root', type=Path)
 parser.add_argument('point')
 args = parser.parse_args()
-target = args.racine_montée.resolve()
+target = args.mounted_root.resolve()
 if not savepoints.IDENTIFIER.fullmatch(args.point):
-    parser.error('Identifiant de restauration invalide.')
+    parser.error('Invalid savepoint identifier.')
 source = target/'var/lib/lesbin-control/private/points'/args.point
 if source.is_symlink() or not source.is_dir():
-    parser.error('Point inconnu sur la cible.')
+    parser.error('Savepoint unknown on the target.')
 with privileged(offline=True):
     savepoints.restore(target, source)

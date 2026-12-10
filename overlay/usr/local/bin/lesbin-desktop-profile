@@ -1,7 +1,7 @@
 #!/bin/sh
-# Le profil est local à l'utilisateur. Les processus déjà lancés se terminent à la déconnexion.
+# The profile is local to the user. Processes already running end at logout.
 set -eu
-[ "$(id -u)" -ne 0 ] || { echo "Profil réservé à une session utilisateur." >&2; exit 1; }
+[ "$(id -u)" -ne 0 ] || { echo "Profile reserved for a user session." >&2; exit 1; }
 conf=${XDG_CONFIG_HOME:-"$HOME/.config"}
 state="$conf/lesbin/desktop"
 start="$conf/autostart"
@@ -10,9 +10,9 @@ target="$start/conky.desktop"
 owned="$start/lesbin-light-conky.desktop"
 switch=${1-}
 case $switch in
-	leger)
+	light)
 		[ ! -e "$state/active" ] || exit 0
-		[ ! -e "$owned" ] || { echo "Un lanceur de profil existe déjà." >&2; exit 1; }
+		[ ! -e "$owned" ] || { echo "A profile launcher already exists." >&2; exit 1; }
 		umask 077
 		mkdir -p "$state" "$start"
 		gsettings get "$effect" desktop-effects > "$state/desktop-effects"
@@ -28,7 +28,7 @@ case $switch in
 		cp /usr/share/lesbin/control/light-conky.desktop "$owned"
 		gsettings set "$effect" desktop-effects false
 		trap - EXIT
-		printf '%s\n' 'Profil léger activé. Reconnecte-toi pour comparer le démarrage.'
+		printf '%s\n' 'Light profile enabled. Log out and back in to compare startup.'
 		;;
 	standard)
 		[ -f "$state/active" ] || exit 0
@@ -39,10 +39,10 @@ case $switch in
 			*) exit 1 ;;
 		esac
 		rm -f -- "$owned" "$state/active"
-		printf '%s\n' 'Profil standard restauré.'
+		printf '%s\n' 'Standard profile restored.'
 		;;
-	état|etat)
-		if [ -f "$state/active" ]; then printf '%s\n' léger; else printf '%s\n' standard; fi
+	status)
+		if [ -f "$state/active" ]; then printf '%s\n' light; else printf '%s\n' standard; fi
 		;;
-	*) printf '%s\n' 'Usage : lesbin-desktop-profile leger|standard|etat' >&2; exit 2 ;;
+	*) printf '%s\n' 'Usage: lesbin-desktop-profile light|standard|status' >&2; exit 2 ;;
 esac

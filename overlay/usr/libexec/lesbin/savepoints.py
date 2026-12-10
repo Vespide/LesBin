@@ -1,4 +1,4 @@
-"""Points de restauration du système et des fichiers d'amorçage LesBin."""
+"""System savepoints and LesBin boot files."""
 import hashlib
 import json
 import re
@@ -12,7 +12,7 @@ from common import CATALOG, PRIVATE, Error, atomic_json, event, json_file, mount
 POINTS = PRIVATE / 'points'
 IDENTIFIER = re.compile(r'[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}\Z')
 RSYNC = '/usr/bin/rsync'
-# Le dossier personnel, les caches et les montages d'exécution n'appartiennent pas au point système.
+# The home directory, caches and runtime mounts are not part of a system savepoint.
 EXCLUDED = ('/home/***', '/root/***', '/boot/***', '/efi/***', '/boot-fat/***', '/dev/***', '/proc/***',
             '/sys/***', '/run/***', '/tmp/***', '/mnt/***', '/media/***',
             '/var/lib/lesbin-control/***', '/var/cache/***')
@@ -25,17 +25,17 @@ def catalogue():
 
 def point(identifier):
     if not IDENTIFIER.fullmatch(identifier):
-        raise Error('Identifiant de restauration invalide.')
+        raise Error('Invalid savepoint identifier.')
     result = POINTS / identifier
     if not result.is_dir() or result.is_symlink() or not (result / 'point.json').is_file():
-        raise Error('Point de restauration introuvable.')
+        raise Error('Savepoint not found.')
     return result
 
 
 def fsid(settings):
     value = settings.get('uuid')
     if not value:
-        raise Error('Le volume doit avoir un UUID vérifiable.')
+        raise Error('The volume must have a verifiable UUID.')
     return value
 
 
@@ -49,10 +49,10 @@ def boot_layout(target):
     for location in ('boot', 'boot/efi', 'efi', 'boot-fat'):
         if (info := mount(target/location, exact=True)):
             if info.get('fstype') not in ('vfat', 'msdos'):
-                raise Error(f'Le volume de démarrage {location} a un format inattendu.')
+                raise Error(f'Boot volume {location} has an unexpected format.')
             volumes[location] = fsid(info)
     if 'boot' not in volumes:
-        raise Error('Le volume /boot LesBin doit être monté séparément.')
+        raise Error('The LesBin /boot volume must be mounted separately.')
     return volumes
 
 
@@ -77,44 +77,44 @@ def boot_fingerprint(target):
 def package_db(target):
     paths = sorted((target / 'var/db/xbps').glob('pkgdb-*.plist'))
     if len(paths) != 1:
-        raise Error('Base XBPS vérifiable introuvable.')
+        raise Error('No verifiable XBPS database found.')
     return paths[0]
 
 
 def check_space(path, minimum):
     if shutil.disk_usage(path).free < minimum:
-        raise Error('Espace libre insuffisant pour le point de restauration.')
+        raise Error('Not enough free space for the savepoint.')
 
 
 def guard_mounts(target):
     result = output('/usr/bin/findmnt', '-J', '-R', '-M', target, '-o', 'TARGET,UUID', check=False)
     if result.returncode:
-        raise Error('Impossible de vérifier les montages du système.')
+        raise Error('Cannot check the system mounts.')
     node = json.loads(result.stdout)['filesystems'][0]
     for child in node.get('children', []):
         rel = Path(child['target']).relative_to(target)
         if rel.parts[0] not in ('home', 'root', 'boot', 'efi', 'boot-fat', 'dev', 'proc', 'sys', 'run', 'tmp', 'mnt', 'media'):
-            raise Error(f'Montage système séparé hors périmètre : {rel}')
+            raise Error(f'Separate system mount outside scope: {rel}')
 
 
 def create(label, target=Path('/')):
     if not 1 <= len(label) <= 80 or not label.isprintable():
-        raise Error('Libellé invalide (1 à 80 caractères imprimables).')
+        raise Error('Invalid label (1 to 80 printable characters).')
     guard_mounts(target)
     root = mount(target, exact=True)
     root_uuid = fsid(root)
     fs = root.get('fstype')
     if fs not in ('ext4', 'btrfs'):
-        raise Error('Système de fichiers non pris en charge.')
+        raise Error('Unsupported file system.')
     volumes = boot_layout(target)
     before = boot_fingerprint(target)
     if not any(path.startswith('boot/vmlinuz-') for path in before):
-        raise Error('Aucun noyau dans /boot.')
+        raise Error('No kernel in /boot.')
     pkg_hash = file_hash(package_db(target))
     POINTS.mkdir(mode=0o700, exist_ok=True)
     check_space(POINTS, 512 * 1024**2)
     if fs == 'btrfs' and mount(POINTS).get('uuid') != root_uuid:
-        raise Error('Les snapshots doivent résider sur le même volume Btrfs que la racine.')
+        raise Error('Snapshots must live on the same Btrfs volume as the root.')
     now = datetime.now(timezone.utc)
     identifier = now.strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8]
     directory = POINTS / identifier
@@ -131,12 +131,12 @@ def create(label, target=Path('/')):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, dest)
             if file_hash(dest) != before.get(rel):
-                raise Error('Fichiers de démarrage modifiés pendant la sauvegarde.')
+                raise Error('Boot files changed during the backup.')
         if pkg_hash != file_hash(package_db(target)) or before != boot_fingerprint(target):
-            raise Error('Démarrage ou base XBPS modifiés pendant la sauvegarde.')
+            raise Error('Boot files or XBPS database changed during the backup.')
         copied_db = directory/'root'/package_db(target).relative_to(target)
         if file_hash(copied_db) != pkg_hash:
-            raise Error('Empreinte de la base XBPS incohérente dans la copie.')
+            raise Error('Inconsistent XBPS database checksum in the copy.')
         info = {'id': identifier, 'date': now.isoformat(), 'label': label, 'fs': fs,
                 'root_uuid': root_uuid, 'volumes': volumes, 'boot': before, 'pkgdb': pkg_hash}
         atomic_json(directory/'point.json', info, 0o600)
@@ -146,10 +146,10 @@ def create(label, target=Path('/')):
         if fs == 'btrfs' and (directory/'root').is_dir():
             result = output('/usr/bin/btrfs', 'subvolume', 'delete', directory/'root', check=False)
             if result.returncode:
-                raise Error(f'Sauvegarde incomplète à vérifier : {identifier}')
+                raise Error(f'Incomplete backup to check: {identifier}')
         shutil.rmtree(directory)
         raise
-    event(f'Point vérifié {identifier}')
+    event(f'Savepoint verified {identifier}')
     return identifier
 
 
@@ -164,35 +164,35 @@ def remove(identifier):
 
 def retain(number):
     if number not in range(1, 21):
-        raise Error('Rétention : entre 1 et 20 points.')
+        raise Error('Retention: between 1 and 20 savepoints.')
     for entry in catalogue()[number:]:
         remove(entry['id'])
 
 
 def restore(target, directory):
-    """Restauration hors ligne depuis un système de secours et des volumes montés."""
+    """Offline restore from a rescue system and mounted volumes."""
     if target == Path('/') or not mount(target, exact=True):
-        raise Error('Monter la racine de la cible hors ligne.')
+        raise Error('Mount the target root offline.')
     if 'VARIANT_ID=lesbin' not in (target/'etc/os-release').read_text():
-        raise Error('Cible LesBin non identifiée.')
+        raise Error('LesBin target not identified.')
     guard_mounts(target)
     info = json_file(directory/'point.json', {})
     target_mount = mount(target, exact=True)
     if fsid(target_mount) != info.get('root_uuid') or target_mount.get('fstype') != info.get('fs'):
-        raise Error('Le volume racine ne correspond pas au point.')
+        raise Error('The root volume does not match the savepoint.')
     if fsid(target_mount) == mount('/').get('uuid'):
-        raise Error('La cible est le même volume que le système démarré.')
+        raise Error('The target is the same volume as the running system.')
     if boot_layout(target) != info.get('volumes'):
-        raise Error('Les volumes de démarrage montés ne correspondent pas au point.')
+        raise Error('Mounted boot volumes do not match the savepoint.')
     snapshot = directory/'root'
     if file_hash(package_db(snapshot)) != info.get('pkgdb'):
-        raise Error('Base de paquets de la sauvegarde altérée.')
+        raise Error('Backup package database altered.')
     boot = info['boot']
     for rel, digest in boot.items():
         path = Path(rel)
         if path.is_absolute() or '..' in path.parts or file_hash(directory/'boot'/path) != digest:
-            raise Error('Sauvegarde de démarrage altérée.')
-    event('Restauration des fichiers système. Les fichiers personnels sont préservés.')
+            raise Error('Boot backup altered.')
+    event('Restoring system files. Personal files are preserved.')
     perform(RSYNC, '-aHAXx', '--delete', '--numeric-ids',
             *[f'--exclude={item}' for item in EXCLUDED], str(snapshot) + '/', str(target) + '/')
     for rel in boot:
@@ -204,7 +204,7 @@ def restore(target, directory):
         if rel not in boot and (rel.startswith('boot/vmlinuz-') or rel.startswith('boot/initramfs-')):
             path.unlink()
     if any(file_hash(target/rel) != digest for rel, digest in boot.items()):
-        raise Error('Échec de vérification des fichiers de démarrage restaurés.')
+        raise Error('Verification of the restored boot files failed.')
     if file_hash(package_db(target)) != info['pkgdb']:
-        raise Error('Échec de vérification de la base XBPS restaurée.')
-    event('Fichiers restaurés et vérifiés. Redémarrer la cible pour vérifier Limine.')
+        raise Error('Verification of the restored XBPS database failed.')
+    event('Files restored and verified. Reboot the target to check Limine.')

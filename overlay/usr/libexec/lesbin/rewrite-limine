@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Applique les réglages de présentation après la génération Limine."""
+"""Apply the presentation settings after Limine generation."""
 from pathlib import Path
 import sys
 

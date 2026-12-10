@@ -83,7 +83,7 @@ class BootTests(unittest.TestCase):
             self.assertEqual(status.stat().st_mode & 0o777, 0o644)
             with (
                 patch.object(limine, 'BOOT_STATUS', status),
-                patch.object(limine, 'config_path', side_effect=common.Error('Lecture privée.')),
+                patch.object(limine, 'config_path', side_effect=common.Error('Private read.')),
                 patch.object(limine, 'mount', return_value={'fstype': 'vfat'}),
                 patch.object(system, 'BOOT_STATUS', status),
                 patch.object(system, 'mount', return_value={'fstype': 'vfat'}),
@@ -122,13 +122,13 @@ class PermissionsTests(unittest.TestCase):
     def test_dry_run_and_savepoint_precede_xbps(self):
         events = []
         with patch.object(system, 'preview', side_effect=lambda *a: events.append('plan') or 'install'),              patch.object(savepoints, 'create', side_effect=lambda *a: events.append('savepoint')),              patch.object(system, 'perform', side_effect=lambda *a: events.append(a[0])):
-            system.transact(system.XBPS_INSTALL, ['linux6.18'], 'noyau')
+            system.transact(system.XBPS_INSTALL, ['linux6.18'], 'kernel')
         self.assertEqual(events, ['plan','savepoint',system.XBPS_INSTALL])
 
     def test_declined_savepoint_stops_xbps(self):
         with patch.object(system, 'preview', return_value='install'),              patch.object(savepoints, 'create', side_effect=common.Error('test')),              patch.object(system, 'perform') as runner:
             with self.assertRaises(common.Error):
-                system.transact(system.XBPS_INSTALL,['linux6.18'],'noyau')
+                system.transact(system.XBPS_INSTALL,['linux6.18'],'kernel')
             runner.assert_not_called()
 
 
@@ -148,18 +148,18 @@ class SavepointTests(unittest.TestCase):
     def test_ext4_copy_and_restore_with_real_rsync(self):
         with tempfile.TemporaryDirectory(dir='/2tb/anasoft/LesBin/0.15/build') as work:
             folder = Path(work)
-            target = folder/'système-test'
+            target = folder/'system-test'
             points = folder/'points'
             catalog = folder/'catalogue.json'
             fixtures = {
                 'etc/os-release': b'VARIANT_ID=lesbin\n',
-                'etc/test.conf': b'valeur-initiale',
-                'var/db/xbps/pkgdb-0.38.plist': b'paquets-initiales',
-                'boot/vmlinuz-X': b'noyau-initial',
-                'boot/initramfs-X.img': b'initramfs-initial',
+                'etc/test.conf': b'initial-value',
+                'var/db/xbps/pkgdb-0.38.plist': b'initial-packages',
+                'boot/vmlinuz-X': b'initial-kernel',
+                'boot/initramfs-X.img': b'initial-initramfs',
                 'efi/lesbin/limine.conf': b'initial',
-                'efi/EFI/Microsoft/bootmgfw.efi': b'autre-systeme',
-                'home/test/privé': 'données-utilisateur'.encode(),
+                'efi/EFI/Microsoft/bootmgfw.efi': b'other-system',
+                'home/test/private': 'user-data'.encode(),
             }
             for name, value in fixtures.items():
                 file = target/name
@@ -174,19 +174,19 @@ class SavepointTests(unittest.TestCase):
                 return {}
 
             with patch.object(savepoints, 'POINTS', points), patch.object(savepoints, 'CATALOG', catalog),                  patch.object(savepoints, 'mount', side_effect=mounts),                  patch.object(savepoints, 'guard_mounts'),                  patch.object(savepoints, 'boot_layout', return_value={'boot':'test-fat','efi':'test-esp'}):
-                identifier = savepoints.create('Vérification ext4', target)
+                identifier = savepoints.create('ext4 check', target)
                 self.assertEqual(savepoints.catalogue()[0]['id'], identifier)
-                (target/'etc/test.conf').write_bytes(b'changement')
-                (target/'boot/vmlinuz-X').write_bytes(b'nouveau-noyau')
-                (target/'boot/vmlinuz-Y').write_bytes('plus-récent'.encode())
-                (target/'home/test/privé').write_bytes('personnel-conservé'.encode())
-                (target/'efi/EFI/Microsoft/bootmgfw.efi').write_bytes('chargeur-conservé'.encode())
+                (target/'etc/test.conf').write_bytes(b'changed')
+                (target/'boot/vmlinuz-X').write_bytes(b'new-kernel')
+                (target/'boot/vmlinuz-Y').write_bytes('newer'.encode())
+                (target/'home/test/private').write_bytes('personal-kept'.encode())
+                (target/'efi/EFI/Microsoft/bootmgfw.efi').write_bytes('loader-kept'.encode())
                 savepoints.restore(target, savepoints.point(identifier))
                 self.assertEqual((target/'etc/test.conf').read_bytes(), fixtures['etc/test.conf'])
                 self.assertEqual((target/'boot/vmlinuz-X').read_bytes(), fixtures['boot/vmlinuz-X'])
                 self.assertFalse((target/'boot/vmlinuz-Y').exists())
-                self.assertEqual((target/'home/test/privé').read_bytes(), 'personnel-conservé'.encode())
-                self.assertEqual((target/'efi/EFI/Microsoft/bootmgfw.efi').read_bytes(), 'chargeur-conservé'.encode())
+                self.assertEqual((target/'home/test/private').read_bytes(), 'personal-kept'.encode())
+                self.assertEqual((target/'efi/EFI/Microsoft/bootmgfw.efi').read_bytes(), 'loader-kept'.encode())
                 savepoints.retain(1)
                 savepoints.remove(identifier)
                 self.assertEqual(savepoints.catalogue(), [])
@@ -200,12 +200,12 @@ class SavepointTests(unittest.TestCase):
 class GamingTests(unittest.TestCase):
     def test_profile_only_constructs_allowed_command(self):
         with patch.object(gaming.shutil, 'which', return_value='/usr/bin/tool'):
-            self.assertEqual(gaming.settings('fenêtré',True,True,1280,720)['steam'],
+            self.assertEqual(gaming.settings('windowed',True,True,1280,720)['steam'],
                              'gamemoderun gamescope -W 1280 -H 720 -- %command%')
             self.assertEqual(gaming.settings('standard',False,False,1280,720)['steam'], '%command%')
         for bad in ('12;sh', 2, True):
             with self.assertRaises(common.Error):
-                gaming.settings('jeu',False,False,bad,720)
+                gaming.settings('game',False,False,bad,720)
 
     def test_import_official_sha512_format(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_DATA_HOME': folder}):
@@ -226,7 +226,7 @@ class GamingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_DATA_HOME': folder}):
             src = Path(folder)/'archive.tar.gz'
             src.write_bytes(b'archive')
-            with self.assertRaisesRegex(common.Error,'Empreinte'):
+            with self.assertRaisesRegex(common.Error,'[Cc]hecksum'):
                 gaming.import_proton(src,'0'*64)
 
 

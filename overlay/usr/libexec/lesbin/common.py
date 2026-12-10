@@ -1,4 +1,4 @@
-"""Primitives partagées. Les opérations privilégiées n'acceptent aucun exécutable fourni."""
+"""Shared primitives. Privileged operations accept no caller-supplied executable."""
 import fcntl
 import json
 import os
@@ -90,16 +90,16 @@ def installed():
 @contextmanager
 def privileged(*, offline=False):
     if os.geteuid() != 0:
-        raise Error('Autorisation administrateur requise.')
+        raise Error('Administrator authorisation required.')
     if not offline and not installed():
-        raise Error('Cette opération exige une installation LesBin sur ext4 ou Btrfs.')
+        raise Error('This operation requires a LesBin installation on ext4 or Btrfs.')
     STATE.mkdir(mode=0o755, exist_ok=True)
     PRIVATE.mkdir(mode=0o700, exist_ok=True)
     with (PRIVATE / 'operation.lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
-            raise Error('Une autre opération LesBin est en cours.') from exc
+            raise Error('Another LesBin operation is running.') from exc
         yield
 
 

@@ -1,4 +1,4 @@
-"""Pages GTK intégrées à Cinnamon Settings 6.6."""
+"""GTK pages integrated into Cinnamon Settings 6.6."""
 import json
 import os
 import subprocess
@@ -53,7 +53,7 @@ class Page:
         scroller = Gtk.ScrolledWindow(min_content_height=220)
         scroller.add(self.console)
         self.page.pack_start(scroller, True, True, 0)
-        self.page.pack_start(self.button('Actualiser', self.refresh), False, False, 0)
+        self.page.pack_start(self.button('Refresh', self.refresh), False, False, 0)
         getattr(self, self.feature)()
         self.sidePage.add_widget(self.page)
         self.page.show_all()
@@ -112,7 +112,7 @@ class Page:
     def finish(self, code, lines, update):
         self.busy = False
         self.controls.set_sensitive(True)
-        self.status.set_text('Terminé' if code == 0 else f'Échec ou annulation (code {code})')
+        self.status.set_text('Done' if code == 0 else f'Failed or cancelled (code {code})')
         if update and code == 0:
             try:
                 value = json.loads(''.join(lines))
@@ -129,7 +129,7 @@ class Page:
         self.busy = True
         self.controls.set_sensitive(False)
         self.console.get_buffer().set_text('')
-        self.status.set_text('En cours…')
+        self.status.set_text('Running…')
 
         def work():
             lines = []
@@ -156,12 +156,12 @@ class Page:
 
     def privileged(self, *args):
         if any(value is None for value in args):
-            self.status.set_text('Sélectionner un élément.')
+            self.status.set_text('Select an item.')
             return
         dialog = Gtk.MessageDialog(transient_for=self.page.get_toplevel(), modal=True,
                                    message_type=Gtk.MessageType.QUESTION,
                                    buttons=Gtk.ButtonsType.OK_CANCEL,
-                                   text='Confirmer l’opération administrateur ?')
+                                   text='Confirm the administrator operation?')
         dialog.format_secondary_text(' '.join(args))
         answer = dialog.run()
         dialog.destroy()
@@ -170,30 +170,30 @@ class Page:
 
     def savepoints(self):
         self.selector = self.choice('Point')
-        label = self.field('Libellé', 'Avant modification du système')
-        self.row('', self.button('Créer', lambda: self.privileged('create', label.get_text())),
-                 self.button('Supprimer', lambda: self.privileged('remove', self.selector.get_active_id())))
-        retention = self.field('Nombre de points à conserver', '3')
-        self.row('', self.button('Appliquer la rétention', lambda: self.privileged('retain', retention.get_text())),
-                 self.button('Restauration', self.restore_instructions))
+        label = self.field('Label', 'Before system change')
+        self.row('', self.button('Create', lambda: self.privileged('create', label.get_text())),
+                 self.button('Remove', lambda: self.privileged('remove', self.selector.get_active_id())))
+        retention = self.field('Number of savepoints to keep', '3')
+        self.row('', self.button('Apply retention', lambda: self.privileged('retain', retention.get_text())),
+                 self.button('Restore', self.restore_instructions))
 
     def restore_instructions(self):
-        identifier = self.selector.get_active_id() or 'IDENTIFIANT'
-        self.append('Restauration hors ligne depuis un média LesBin. Monter la racine, /boot et l’EFI de la cible.\n'
+        identifier = self.selector.get_active_id() or 'IDENTIFIER'
+        self.append('Offline restore from a LesBin medium. Mount the root, /boot and the target EFI.\n'
                     f'sudo /usr/libexec/lesbin/restore-offline /mnt/lesbin {identifier}\n'
-                    'Vérifier la procédure de récupération de la version avant exécution.')
+                    'Check the recovery procedure of this version before running it.')
 
     def kernel(self):
-        self.selector = self.choice('Noyau')
-        headers = Gtk.CheckButton(label='Inclure les headers')
+        self.selector = self.choice('Kernel')
+        headers = Gtk.CheckButton(label='Include headers')
         headers.set_active(True)
         self.row('', headers)
-        self.row('', self.button('Installer',
+        self.row('', self.button('Install',
                                  lambda: self.privileged('install', self.selector.get_active_id(),
                                                          *(['--headers'] if headers.get_active() else []))),
-                 self.button('Supprimer', lambda: self.privileged('remove', self.selector.get_active_id())))
-        self.row('', self.button('Aperçu de l’installation', lambda: self.preview('install')),
-                 self.button('Aperçu de la suppression', lambda: self.preview('remove')))
+                 self.button('Remove', lambda: self.privileged('remove', self.selector.get_active_id())))
+        self.row('', self.button('Preview install', lambda: self.preview('install')),
+                 self.button('Preview remove', lambda: self.preview('remove')))
 
     def preview(self, action):
         item = self.selector.get_active_id()
@@ -201,19 +201,19 @@ class Page:
             self.run([*USER, 'preview', self.feature, action, item])
 
     def driver(self):
-        self.selector = self.choice('Fabricant PCI')
-        self.row('', self.button('Installer / mettre à jour', lambda: self.privileged('install', self.selector.get_active_id())),
-                 self.button('Retirer NVIDIA inactif', lambda: self.privileged('remove', self.selector.get_active_id())))
-        self.row('', self.button('Aperçu de l’installation', lambda: self.preview('install')),
-                 self.button('Aperçu de la suppression', lambda: self.preview('remove')))
+        self.selector = self.choice('PCI vendor')
+        self.row('', self.button('Install / update', lambda: self.privileged('install', self.selector.get_active_id())),
+                 self.button('Remove inactive NVIDIA', lambda: self.privileged('remove', self.selector.get_active_id())))
+        self.row('', self.button('Preview install', lambda: self.preview('install')),
+                 self.button('Preview remove', lambda: self.preview('remove')))
 
     def limine(self):
-        self.selector = self.choice('Entrée par défaut')
-        timeout = self.field('Délai', 'secondes')
-        resolution = self.field('Résolution', '1920x1080')
-        foreground = self.field('Couleur du texte', 'RRGGBB')
-        background = self.field('Couleur du terminal', 'AARRGGBB')
-        style = self.choice('Fond LesBin', ('centered', 'stretched', 'tiled', 'sans fond'))
+        self.selector = self.choice('Default entry')
+        timeout = self.field('Timeout', 'seconds')
+        resolution = self.field('Resolution', '1920x1080')
+        foreground = self.field('Text colour', 'RRGGBB')
+        background = self.field('Terminal colour', 'AARRGGBB')
+        style = self.choice('LesBin wallpaper', ('centered', 'stretched', 'tiled', 'none'))
 
         def save():
             options = {key: value for key, value in {
@@ -222,49 +222,49 @@ class Page:
                 'interface_resolution': resolution.get_text(),
                 'term_foreground': foreground.get_text(),
                 'term_background': background.get_text(),
-                'wallpaper_style': style.get_active_id() if style.get_active_id() != 'sans fond' else '',
+                'wallpaper_style': style.get_active_id() if style.get_active_id() != 'none' else '',
             }.items() if value}
-            if style.get_active_id() == 'sans fond':
+            if style.get_active_id() == 'none':
                 options['wallpaper_disabled'] = True
             if 'timeout' in options:
                 try:
                     options['timeout'] = int(options['timeout'])
                 except ValueError:
-                    self.status.set_text('Le délai doit être un nombre entier.')
+                    self.status.set_text('The timeout must be a whole number.')
                     return
             self.privileged('save', json.dumps(options, ensure_ascii=False))
 
-        self.row('', self.button('Sauvegarder et appliquer', save),
-                 self.button('Restaurer la présentation', lambda: self.privileged('restore')))
+        self.row('', self.button('Save and apply', save),
+                 self.button('Restore presentation', lambda: self.privileged('restore')))
 
     def gaming(self):
-        profile = self.choice('Profil', ('standard', 'jeu', 'fenêtré'))
+        profile = self.choice('Profile', ('standard', 'game', 'windowed'))
         gamemode = Gtk.CheckButton(label='GameMode')
         gamescope = Gtk.CheckButton(label='Gamescope')
         self.row('', gamemode, gamescope)
-        width = self.field('Largeur / hauteur Gamescope', '1280')
+        width = self.field('Gamescope width / height', '1280')
         height = self.field('', '720')
 
         def apply_preset(_):
             selected = profile.get_active_id()
             gamemode.set_active(selected != 'standard')
-            gamescope.set_active(selected == 'fenêtré')
+            gamescope.set_active(selected == 'windowed')
 
         profile.connect('changed', apply_preset)
-        self.row('', self.button('Enregistrer le profil', lambda: self.run(
+        self.row('', self.button('Save profile', lambda: self.run(
             [*USER, 'profil', profile.get_active_id(), str(int(gamemode.get_active())),
              str(int(gamescope.get_active())), width.get_text() or '1280', height.get_text() or '720'])),
-                 self.button('Configurer miniHud', self.minihud))
-        self.row('', self.button('Installer GameMode', lambda: self.privileged('install', 'gamemode')),
-                 self.button('Installer Gamescope', lambda: self.privileged('install', 'gamescope')))
-        self.row('', self.button('Tester OpenGL', lambda: self.run([*USER, 'diagnostic', 'opengl'])),
-                 self.button('Tester Vulkan', lambda: self.run([*USER, 'diagnostic', 'vulkan'])))
-        archive = Gtk.FileChooserButton.new('Archive Proton-GE', Gtk.FileChooserAction.OPEN)
+                 self.button('Configure miniHud', self.minihud))
+        self.row('', self.button('Install GameMode', lambda: self.privileged('install', 'gamemode')),
+                 self.button('Install Gamescope', lambda: self.privileged('install', 'gamescope')))
+        self.row('', self.button('Test OpenGL', lambda: self.run([*USER, 'diagnostic', 'opengl'])),
+                 self.button('Test Vulkan', lambda: self.run([*USER, 'diagnostic', 'vulkan'])))
+        archive = Gtk.FileChooserButton.new('Proton-GE archive', Gtk.FileChooserAction.OPEN)
         self.row('Proton-GE', archive)
-        checksum = self.field('Empreinte SHA‑512 ou SHA‑256 publiée')
-        self.row('', self.button('Importer la version', lambda: self.run(
+        checksum = self.field('Published SHA‑512 or SHA‑256 checksum')
+        self.row('', self.button('Import version', lambda: self.run(
             [*USER, 'proton', archive.get_filename(), checksum.get_text()]) if archive.get_filename() else
-            self.append('Choisir l’archive de la distribution.')))
+            self.append('Choose the distribution archive.')))
 
     def minihud(self):
         binary = GLib.find_program_in_path('minihud-settings')
@@ -278,7 +278,7 @@ class Page:
             command = [str(MINIHUD_APPIMAGE), '--settings']
             environment = {**os.environ, 'APPIMAGE_EXTRACT_AND_RUN': '1'}
         else:
-            self.append('miniHud est absent du système. Installer sa distribution pour ouvrir ses réglages.')
+            self.append('miniHud is not installed. Install its distribution to open its settings.')
             return
         try:
             subprocess.Popen(command, env=environment)

@@ -61,7 +61,7 @@ fi
 if [ -x /usr/libexec/lesbin/rewrite-limine ]; then /usr/libexec/lesbin/rewrite-limine "$out"; fi
 cp "$out" "$CONF.new"; sync "$CONF.new"; mv "$CONF.new" "$CONF"; sync
 
-# Publication de la seule vue nécessaire à Cinnamon avec un /boot réservé à root.
+# Publish the only view Cinnamon needs when /boot is restricted to root.
 if [ "$(id -u)" -eq 0 ] && [ -x /usr/libexec/lesbin/publish-boot-info ]; then
     /usr/libexec/lesbin/publish-boot-info "$CONF" "$BOOT"
 fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# VM et conteneurs en cours pour lesbin.vm.conf. Lecture seule (/proc et cgroups), sans root ni réseau.
+# Running VMs and containers for lesbin.vm.conf. Read-only (/proc and cgroups), no root, no network.
 import glob, json, os, re, subprocess, time, unicodedata
 from shutil import which
 ROWS, NAME = 5, 24
@@ -11,7 +11,7 @@ CT = re.compile(r'/(?:(docker|libpod|cri-containerd|crio)-|(docker)/)([0-9a-f]{6
 
 def clean(s, n):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode()
-    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # caractères actifs de conky
+    s = ' '.join(s.split()).translate(str.maketrans('', '', '$#{}\\'))  # conky-active characters
     return s if len(s) <= n else s[:n - 1] + '~'
 
 def read(p):
@@ -25,7 +25,7 @@ def vm_name(pid, a):
     for v in opt(a, '-name', '--name', '--comment', '-comment', '--startvm', '--id'):
         m = re.search(r'guest=([^,]+)', v)
         return m[1] if m else v.split(',')[0]
-    for x in a:                                    # VMware : chemin du .vmx
+    for x in a:                                    # VMware: path of the .vmx
         if x.endswith('.vmx'): return os.path.basename(x)[:-4]
     img = ''
     for v in opt(a, '-drive', '-hda', '-cdrom', '-blockdev'):
@@ -33,7 +33,7 @@ def vm_name(pid, a):
         img = os.path.basename(m[1] if m else v if '=' not in v else ''); break
     stem = os.path.splitext(img)[0]
     if stem and stem not in ('vm', 'disk', 'hda', 'root', 'image'): return stem
-    try: return os.path.basename(os.readlink('/proc/%s/cwd' % pid)) or stem   # nom banal : dossier de la VM
+    try: return os.path.basename(os.readlink('/proc/%s/cwd' % pid)) or stem   # generic name: the VM directory
     except OSError: return stem or 'vm-' + pid
 
 def headless(a):
@@ -67,7 +67,7 @@ def collect():
             cg = read(p + '/cgroup').splitlines()[-1].split(':', 2)[2]
             m = CT.search(cg)
             if not m: continue
-            # LXC : /lxc.payload.<nom>/... ou ancien /lxc.payload/<nom>
+            # LXC: /lxc.payload.<name>/... or legacy /lxc.payload/<name>
             name = m[3] or (m[5] if m[4] == 'lxc.payload' else (m[4] or '')[12:]) or m[6] or m[7]
             c = cts.setdefault(name, dict(key='c' + name, id=m[3], name=name, kind='C', t0=t0, bg=True, cpu=0, ram=0,
                                           path='/sys/fs/cgroup' + cg[:m.end()]))
@@ -79,7 +79,7 @@ def collect():
     for c in cts.values():
         if c['id']: c['name'] = names.get(c['id'], c['id'][:12])
         for d in (c['path'] + '.scope', c['path']):
-            try:                                   # valeurs exactes du cgroup v2 si disponibles
+            try:                                   # exact cgroup v2 values when available
                 c['cpu'] = int(read(d + '/cpu.stat').split()[1]) / 1e6
                 c['ram'] = int(read(d + '/memory.current')); break
             except (OSError, ValueError, IndexError): pass
@@ -107,7 +107,7 @@ def main():
     dt = now - old.get('t', 0)
     for i in items:
         prev = old.get('cpu', {}).get(i['key'])
-        # % de toute la machine, comme le TOP de lesbin.system ; première lecture : moyenne depuis le lancement
+        # % of the whole machine, like the TOP of lesbin.system; first read: average since launch
         d, s = (i['cpu'] - prev, dt) if prev is not None and 0.5 < dt < 60 else (i['cpu'], now - i['t0'])
         i['pct'] = min(100, max(0, 100 * d / max(s, 1) / NCPU))
     save('lesbin.vm.prev', json.dumps({'t': now, 'cpu': {i['key']: i['cpu'] for i in items}}))
