@@ -62,11 +62,32 @@ Image produite
 - Copie sur la clé Ventoy Transcend 128 Go, empreinte relue identique après
   copie et sync.
 
+Démarrage du live en VM BIOS
+
+Le live de cette image a été démarré en VM SeaBIOS (KVM, 8 Gio, port SSH
+22041) après construction, et vérifié dans la session réelle :
+
+- identité `LesBin 0.15` ;
+- `sv status bluetoothd` : run, processus 981 `bluetoothd -n`, bluetoothctl
+  5.88 ;
+- applet présent dans /usr/share/cinnamon/applets et visible dans le panneau
+  vertical gauche, sous les icônes du groupe de fenêtres (capture
+  session-live.png) ;
+- `gsettings get org.cinnamon.enabled-applets` puis `dconf read` dans la
+  session de l'utilisateur anon rendent
+  'panel1:left:2:spicy-clipboard-applet@Twilight0:16' et true pour
+  unredirect-fullscreen-windows, donc les valeurs par défaut passent bien de
+  la compilation des schémas à la session ;
+- yad, xclip et xdotool exécutables dans le live.
+
+Preuves : preuves/vm-live-bluetooth/verification-live.txt et
+session-live.png.
+
 Limites
 
-- L'image n'a pas été démarrée : ni live, ni installation, ni session
-  Cinnamon avec l'applet visible. La présence et l'activation par défaut sont
-  prouvées dans les fichiers de l'image, pas à l'écran.
-- Aucune radio Bluetooth n'a été testée : pas d'adaptateur attribué. Le
-  démarrage de bluetoothd et les codecs sont vérifiés dans l'image seulement.
+- Aucune radio Bluetooth n'a été testée : QEMU n'expose pas d'adaptateur,
+  `bluetoothctl list` est vide. Le service démarre et les codecs sont là ;
+  aucun appairage n'a été fait.
+- L'installation Calamares de cette image n'a pas été rejouée, ni en BIOS ni
+  en UEFI : seule l'image vive a été démarrée.
 - L'effet du compositing sur les performances en jeu n'est pas mesuré.
