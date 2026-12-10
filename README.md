@@ -1,5 +1,11 @@
 # LesBin (unofficial Void Linux derivative)
 
+**Version 0.15** - `lesbin-0.15-x86_64.iso`, 4 308 885 504 bytes, SHA-256
+`f7832aef5846f69fad793795641e4f565df79b536456d4dde361ac2c466db6af`.
+Build it with `./build-in-void.sh` (see *Rebuild* below); the checksum file
+is attached to the `v0.15` release, the 4.3 GiB image is not, because GitHub
+caps a release asset at 2 GiB.
+
 Void Linux x86_64 glibc + Cinnamon, able to install Debian/Ubuntu `.deb` packages.
 Steam, 32-bit libraries, Vulkan and the NVIDIA 580 driver (DKMS) are included; nouveau is disabled.
 Unofficial derivative, not affiliated with the Void Linux project or Canonical.
