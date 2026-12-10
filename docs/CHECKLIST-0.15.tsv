@@ -57,3 +57,7 @@
 7	Rendu Cinnamon 2D dans la VM installée	PASS	Bureau visible après relance au rendu 2D, preuves/vm-reprise-uefi/console-cinnamon2d-deverrouillee.png.
 7	Sortie PipeWire installée et modules	PASS	preuves/vm-reprise-uefi/session-retest.tsv et redémarrage-résultat.txt.
 7	Rapport, changelog, utilisation, reproduction	PASS	docs/, CHANGELOG-0.15.txt, dossier preuves
+6	Applet Spicy Clipboard livré et activé par défaut	PASS	spicy-clipboard-applet@Twilight0 dans /usr/share/cinnamon/applets, activé sur le panneau gauche (position 2, id 16) par 90_void-deb.gschema.override, next-applet-id=17. gsettings sur les schémas de la racine extraite rend la ligne. yad, xclip et xdotool installés. preuves/build-iso-bluetooth/build.log
+6	BlueZ installé et démarré au boot	PASS	bluez 5.88_1, bluez-obex 5.88_1, libspa-bluetooth 1.6.12_2; lien bluetoothd vers /etc/sv/bluetoothd dans runsvdir/default; libspa-bluez5.so et dix codecs vérifiés dans la racine extraite. Aucun adaptateur radio testé.
+6	Compositing désactivé pour les fenêtres plein écran par défaut	PASS	org.cinnamon.muffin unredirect-fullscreen-windows=true dans etc/dconf/db/local.d/02-lesbin-compositing, clé présente dans le dconf local compilé de l'image. Effet en jeu non mesuré.
+7	Image reconstruite avec les trois ajouts, copiée sur la clé	PASS	candidate-mklive-bluetooth/lesbin-0.15-x86_64.iso, 4 308 885 504 octets, SHA-256 f7832aef5846f69fad793795641e4f565df79b536456d4dde361ac2c466db6af, empreinte identique sur la clé Ventoy. Image non démarrée, ni live ni installation.

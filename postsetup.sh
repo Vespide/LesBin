@@ -113,6 +113,13 @@ for c in docker dockerd containerd runc kdeconnect-cli; do chroot "$r" sh -c "co
 chroot "$r" docker compose version
 chroot "$r" docker buildx version
 chroot "$r" test -f /etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop
+# Bluetooth: BlueZ started at boot, plus the tools the clipboard applet and pairing need
+chroot "$r" test -f /etc/sv/bluetoothd/run
+ln -sfn /etc/sv/bluetoothd "$r/etc/runit/runsvdir/default/bluetoothd"
+for c in bluetoothctl yad xclip xdotool; do chroot "$r" sh -c "command -v $c" >/dev/null || { echo "$c missing" >&2; exit 1; }; done
+[ -n "$(find "$r/usr/lib" -name 'libspa-bluez5.so' -print -quit)" ] || { echo "libspa-bluetooth: plugin bluez5 absent" >&2; exit 1; }
+# clipboard applet shipped system-wide, enabled by the panel default in the gschema override
+[ -f "$r/usr/share/cinnamon/applets/spicy-clipboard-applet@Twilight0/metadata.json" ] || { echo "applet spicy clipboard absent" >&2; exit 1; }
 # colord 1.4.7 aborts (free(): invalid pointer) when it creates storage.db itself: ship it empty, same schema
 chroot "$r" python3 -I - <<'P'
 import os, shutil, sqlite3

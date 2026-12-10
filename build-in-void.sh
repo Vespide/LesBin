@@ -26,6 +26,7 @@ SPLASH_IMAGE="$here/splash.png" ./mkiso.sh -a x86_64 -b cinnamon -d deb-steam --
 	-k us -l en_US.UTF-8 -T "LesBin" -s xz -i gzip \
 	-p "void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree
 	podman crun shadow fuse-overlayfs passt binutils curl wget xz zstd tar file gettext bubblewrap rsync btrfs-progs
+	bluez bluez-obex libspa-bluetooth yad xclip xdotool
 	steam libgcc-32bit libstdc++-32bit libdrm-32bit libglvnd-32bit mesa-dri-32bit
 	mesa-dri mesa-vulkan-radeon mesa-vulkan-intel mesa-vulkan-radeon-32bit mesa-vulkan-intel-32bit
 	vulkan-loader vulkan-loader-32bit Vulkan-Tools mesa-demos

@@ -200,3 +200,26 @@ assert "copy='<Primary>c'" in d and "paste='<Primary>v'" in d
 assert "docker" not in re.search(r"defaultGroups:.*", (o / "etc/calamares/modules/users.conf").read_text())[0]
 P
 echo "shortcuts, kdeconnect, docker: OK"
+# spicy clipboard: the applet ships system-wide, sits once on the left panel, and its tools are installed
+python3 - "$here" <<'P'
+import json, pathlib, re, sys
+h = pathlib.Path(sys.argv[1]); u = "spicy-clipboard-applet@Twilight0"
+assert json.load(open(h / "overlay/usr/share/cinnamon/applets" / u / "metadata.json"))["uuid"] == u
+assert (h / "overlay/usr/share/cinnamon/applets" / u / "applet.js").is_file()
+s = (h / "overlay/usr/share/glib-2.0/schemas/90_void-deb.gschema.override").read_text()
+a = re.findall(r"'panel1:(\w+):(\d+):([^:']+):(\d+)'", re.search(r"^enabled-applets=.*$", s, re.M)[0])
+assert [x for x in a if x[2] == u] == [("left", "2", u, "16")]
+assert max(int(x[3]) for x in a) < int(re.search(r"^next-applet-id=(\d+)", s, re.M)[1])
+b = (h / "build-in-void.sh").read_text()
+for p in "bluez", "bluez-obex", "libspa-bluetooth", "yad", "xclip", "xdotool":
+    assert re.search(r"(^|\s)" + p + r"(\s|$)", b, re.M), p
+P
+echo "spicy clipboard: OK"
+# compositing: full-screen windows bypass the compositor, BlueZ starts at boot
+d="$here/overlay/etc/dconf/db/local.d/02-lesbin-compositing"
+grep -qx 'unredirect-fullscreen-windows=true' "$d"
+grep -qx '\[org/cinnamon/muffin\]' "$d"
+[ "$(sed -n '/^\[org\/cinnamon\/muffin\]/,/^\[/p' "$d" | grep -c '^unredirect-fullscreen-windows=true$')" = 1 ]
+grep -q 'runsvdir/default/bluetoothd' "$here/postsetup.sh"
+grep -q 'test -f /etc/sv/bluetoothd/run' "$here/postsetup.sh"
+echo "compositing, bluetooth: OK"

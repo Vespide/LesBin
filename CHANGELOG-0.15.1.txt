@@ -1,0 +1,72 @@
+LesBin 0.15 — Média reconstruit, 10 décembre 2026
+Sortie de la candidate 0.15 d'origine, seconde image
+
+Cette image reprend la candidate 0.15 validée et y ajoute trois éléments
+demandés. L'identité du système reste la 0.15 : /etc/os-release annonce
+toujours VERSION_ID="0.15", aucune migrations de version n'est faite.
+
+- Ajout de l'applet Spicy Clipboard Manager (spicy-clipboard-applet@Twilight0,
+  Twilight0, dernière publication du 7 juillet 2026) dans
+  /usr/share/cinnamon/applets/, donc disponible pour tous les comptes. Il est
+  activé par défaut sur le panneau gauche, en position 2, identifiant 16, via
+  enabled-applets de 90_void-deb.gschema.override ; next-applet-id passe de 16
+  à 17 pour que Cinnamon ne réattribue pas cet identifiant.
+  Dépendances installées : yad 15.0_1, xclip 0.13_2, xdotool 4.20260303.1_1.
+  La session LesBin tourne sous Xorg ; le chemin Wayland de l'applet (dotool)
+  n'est pas installé et n'est pas utilisé.
+
+- Ajout de BlueZ : bluez 5.88_1, bluez-obex 5.88_1 et libspa-bluetooth
+  1.6.12_2, avec libspa-bluez5.so et ses codecs (SBC, AAC, aptX, FastStream,
+  LDAC, LC3, Opus, mSBC, CVSD, HFP). Le service bluetoothd est lié dans
+  /etc/runit/runsvdir/default/, donc démarré par runit au démarrage, en live
+  comme sur le système installé. bluetoothctl est présent pour l'appairage.
+
+- Activation par défaut de l'option Cinnamon « Désactiver le compositing pour
+  les fenêtres plein écran » : org.cinnamon.muffin
+  unredirect-fullscreen-windows=true dans un nouveau fichier dconf
+  (02-lesbin-compositing). La valeur par défaut du schéma est false ; les
+  fenêtres plein écran contournent désormais le compositeur de Muffin, les
+  applications fenêtrées ne changent pas.
+
+Contrôles exécutés
+
+- test.sh, 18 contrôles, dont deux nouveaux blocs : l'applet est livré avec un
+  metadata.json cohérent, présent exactement une fois sur le panneau avec
+  l'identifiant 16 et next-applet-id à 17, et les paquets bluez, bluez-obex,
+  libspa-bluetooth, yad, xclip et xdotool sont bien dans la liste de build ;
+  le fichier dconf porte la clé unredirect-fullscreen-windows=true et
+  postsetup.sh installe le lien bluetoothd.
+- tests/test_control.py, 15 tests.
+- postsetup.sh refuse désormais une image sans service bluetoothd, sans
+  bluetoothctl, yad, xclip ou xdotool, sans plugin libspa-bluez5, ou sans
+  l'applet spicy clipboard : un oubli fait échouer le build au lieu de
+  produire une image silencieusement incomplète.
+- Vérification dans l'image finale, racine ext4 montée depuis le squashfs :
+  les cinq fichiers de l'applet, le lien bluetoothd vers /etc/sv/bluetoothd,
+  les quatre exécutables, les dix codecs SPA BlueZ, aucun __pycache__ ni .pyc
+  dans /usr/libexec/lesbin, la chaîne de l'applet présente dans
+  gschemas.compiled, la clé de compositing présente dans le dconf local
+  compilé, et gsettings sur les schémas de l'image qui rend bien
+  'panel1:left:2:spicy-clipboard-applet@Twilight0:16'.
+
+Image produite
+
+- candidate-mklive-bluetooth/lesbin-0.15-x86_64.iso
+- 4 308 885 504 octets, soit 47 472 640 octets de plus que l'image propre
+  (4 261 412 864), ce qui correspond aux nouveaux paquets et à l'icône de
+  l'applet.
+- SHA-256 f7832aef5846f69fad793795641e4f565df79b536456d4dde361ac2c466db6af
+- Build intégral void-mklive, 1 013 paquets dépaquetés d'après le journal,
+  compresseur xz, amorçage isolinux et GRUB EFI produits.
+- Journal : preuves/build-iso-bluetooth/build.log
+- Copie sur la clé Ventoy Transcend 128 Go, empreinte relue identique après
+  copie et sync.
+
+Limites
+
+- L'image n'a pas été démarrée : ni live, ni installation, ni session
+  Cinnamon avec l'applet visible. La présence et l'activation par défaut sont
+  prouvées dans les fichiers de l'image, pas à l'écran.
+- Aucune radio Bluetooth n'a été testée : pas d'adaptateur attribué. Le
+  démarrage de bluetoothd et les codecs sont vérifiés dans l'image seulement.
+- L'effet du compositing sur les performances en jeu n'est pas mesuré.
