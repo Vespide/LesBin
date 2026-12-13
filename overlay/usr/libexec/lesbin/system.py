@@ -158,15 +158,15 @@ def driver_plan(action, vendor):
             raise Error('Shared Mesa libraries are protected.')
         if any(gpu['pilote'] == 'nvidia' for gpu in graphics()):
             raise Error('The active NVIDIA driver is protected. Boot in rescue mode first.')
-        return XBPS_REMOVE, [p for p in packages if installed(p)]
+        return XBPS_REMOVE, [p for p in (*packages, 'nvidia580-dkms', 'nvidia580-libs', 'nvidia580-gtklibs') if installed(p)]
     if action != 'install':
         raise Error('Unknown driver operation.')
     if vendor == 'nvidia':
         for branch in ('nvidia470', 'nvidia390', 'nvidia580-open', 'nvidia', 'nvidia-open'):
             if installed(branch):
                 raise Error(f'Competing driver installed: {branch}.')
-        if not any(gpu['pilote'] == 'nvidia' for gpu in graphics()):
-            raise Error('NVIDIA 580 compatibility must be confirmed on this PCI device before replacing.')
+        if not any(gpu['fabricant'] == 'nvidia' and gpu['pilote'] in ('nvidia', 'nouveau', None) for gpu in graphics()):
+            raise Error('NVIDIA 580 compatibility must be confirmed on this PCI device before installing.')
         if len(bootable()) < 2:
             raise Error('Keep a second bootable kernel before updating the driver.')
         packages.extend(family(release)+'-headers' for release in bootable())

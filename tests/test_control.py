@@ -119,6 +119,35 @@ class PermissionsTests(unittest.TestCase):
             with self.assertRaises(common.Error):
                 system.driver_plan('remove','nvidia')
 
+    def test_nvidia_install_from_nouveau_and_full_removal(self):
+        gpu = [{'fabricant': 'nvidia', 'pilote': 'nouveau'}]
+        with patch.object(system, 'graphics', return_value=gpu), patch.object(system, 'installed', return_value=''), \
+                patch.object(system, 'available', return_value='x'), patch.object(system, 'bootable', return_value=['6.18.1_1', '6.12.1_1']):
+            command, packages = system.driver_plan('install', 'nvidia')
+        self.assertEqual(command, system.XBPS_INSTALL)
+        self.assertIn('nvidia580', packages)
+        gpu = [{'fabricant': 'nvidia', 'pilote': None}]
+        with patch.object(system, 'graphics', return_value=gpu), patch.object(system, 'installed', side_effect=lambda p: p):
+            command, packages = system.driver_plan('remove', 'nvidia')
+        self.assertIn('nvidia580-dkms', packages)
+
+    def test_savepoint_space_scales_with_system(self):
+        with tempfile.TemporaryDirectory() as work:
+            (Path(work)/'big').write_bytes(b'x' * 4096)
+            self.assertGreaterEqual(savepoints.system_size(Path(work)), 4096)
+        with patch.object(savepoints.shutil, 'disk_usage', return_value=type('U', (), {'free': 10})()), \
+                self.assertRaises(common.Error):
+            savepoints.check_space(Path('/'), 11)
+
+    def test_limine_restore_without_entries_is_an_error(self):
+        with tempfile.TemporaryDirectory() as work:
+            conf, backup = Path(work)/'limine.conf', Path(work)/'backup'
+            conf.write_text('timeout: 5\n')
+            backup.write_text('timeout: 9\n')
+            with patch.object(limine, 'config_path', return_value=conf), \
+                    patch.object(limine, 'BACKUP', backup), self.assertRaises(common.Error):
+                limine.restore()
+
     def test_dry_run_and_savepoint_precede_xbps(self):
         events = []
         with patch.object(system, 'preview', side_effect=lambda *a: events.append('plan') or 'install'),              patch.object(savepoints, 'create', side_effect=lambda *a: events.append('savepoint')),              patch.object(system, 'perform', side_effect=lambda *a: events.append(a[0])):

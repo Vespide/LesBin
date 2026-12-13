@@ -46,9 +46,16 @@ printf '#!/bin/sh\necho /dev/z1 c12a7328-f81f-11d2-ba4b-00a0c93ec93b abcd\n' > "
 printf '#!/bin/sh\necho "%s/efi"\n' "$b" > "$t/bin/findmnt"; chmod +x "$t/bin/"*
 printf 'FIRMWARE=uefi\nCMDLINE="root=UUID=1 ro"\nCONF=%s/c\nKPATH="guid(k)"\nBOOT=%s\n' "$b" "$b" > "$t/def"
 lu="$here/overlay/usr/local/sbin/limine-update"
+export DKMS_DIR="$t/dk" MODULES_DIR="$t/mod"
 LIMINE_DEFAULT="$t/def" "$lu"
 [ "$(grep '^/' "$b/c" | tr '\n' ,)" = "/LesBin 0.15 6.18.66_1,/LesBin 0.15 6.9.1_1,/Windows," ]
 grep -q 'path: guid(abcd):/EFI/Microsoft/Boot/bootmgfw.efi$' "$b/c"
+# NVIDIA DKMS: only the kernel with a built module is listed; none built -> every kernel stays
+mkdir -p "$t/dk/nvidia" "$t/mod/6.9.1_1"; : > "$t/mod/6.9.1_1/nvidia.ko"
+LIMINE_DEFAULT="$t/def" "$lu" 2>/dev/null
+[ "$(grep '^/LesBin' "$b/c" | tr '\n' ,)" = "/LesBin 0.15 6.9.1_1," ]
+rm "$t/mod/6.9.1_1/nvidia.ko"; LIMINE_DEFAULT="$t/def" "$lu" 2>/dev/null
+[ "$(grep -c '^/LesBin' "$b/c")" = 2 ]; rm -r "$t/dk"; LIMINE_DEFAULT="$t/def" "$lu"
 cp "$b/c" "$t/old"; rm "$b"/initramfs-*
 ! LIMINE_DEFAULT="$t/def" "$lu" 2>/dev/null; cmp "$b/c" "$t/old"
 echo "limine-update: OK"

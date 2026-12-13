@@ -102,6 +102,8 @@ class Page:
         }.get(self.feature, [])
         prior = self.selector.get_active_id()
         self.selector.remove_all()
+        if self.feature == 'limine':  # saving other settings must not silently reset the default entry
+            self.selector.append('', 'unchanged')
         for value in values:
             self.selector.append(value, value)
         if prior not in values:
