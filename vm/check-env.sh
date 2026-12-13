@@ -10,7 +10,7 @@ if id -nG | tr ' ' '\n' | grep -qx kvm || [[ -w /dev/kvm ]]; then echo "ok      
 if ((ok)); then cat <<'M'
 
 Fix, in a terminal (each line asks for the administrator password):
-  sudo xbps-install -S qemu-system-amd64 qemu-tools edk2-ovmf
+  sudo xbps-install -S qemu-system-amd64 qemu-img edk2-ovmf
   sudo usermod -aG kvm "$USER"      # then log out and in; bios-install.sh also works through `sg kvm`
 M
 fi
