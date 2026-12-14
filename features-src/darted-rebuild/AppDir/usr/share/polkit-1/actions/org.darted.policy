@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Darted (based on GParted)</vendor>
+  <vendor_url>https://gparted.org</vendor_url>
+  <icon_name>darted</icon_name>
+  <!-- Launching only shows disks, so a local active session needs no password.
+         Every change is gated by org.darted.apply below. -->
+  <action id="org.darted">
+    <description>Run Darted</description>
+    <message>Authentication is required to run the Darted Partition Editor</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/darted</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+  <action id="org.darted.apply">
+    <description>Change disks, partitions and mounts with Darted</description>
+    <message>Authentication is required to apply changes with the Darted Partition Editor</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

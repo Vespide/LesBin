@@ -28,6 +28,7 @@ SPLASH_IMAGE="$here/splash.png" ./mkiso.sh -a x86_64 -b cinnamon -d deb-steam --
 	podman crun shadow fuse-overlayfs passt binutils curl wget xz zstd tar file gettext bubblewrap rsync btrfs-progs
 	bluez bluez-obex libspa-bluetooth yad xclip xdotool
 	steam libgcc-32bit libstdc++-32bit libdrm-32bit libglvnd-32bit mesa-dri-32bit
+	xkill gamemode libgamemode libgamemode-32bit
 	mesa-dri mesa-vulkan-radeon mesa-vulkan-intel mesa-vulkan-radeon-32bit mesa-vulkan-intel-32bit
 	vulkan-loader vulkan-loader-32bit Vulkan-Tools mesa-demos
 	nvidia580 nvidia580-libs-32bit linux-headers

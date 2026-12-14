@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.0.0",
+  "layer": {
+    "name": "VK_LAYER_MINIHUD",
+    "type": "GLOBAL",
+    "library_path": "./libminihud.so",
+    "api_version": "1.3.0",
+    "implementation_version": "5",
+    "description": "minihud 0.5: HUD, FPS limit"
+  }
+}

@@ -1,0 +1,1384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+<!ENTITY appversion "1.6.0">
+<!ENTITY manrevision "1.13">
+<!ENTITY date "September 2023">
+<!ENTITY app "darted">
+<!ENTITY appname "Darted">
+<!-- Information about the entities:
+       Use the appversion entity to specify the version of the application.
+       Use the manrevision entity to specify the revision number of this manual.
+       Use the date entity to specify the release date of this manual.
+       Use the app entity to specify the command name of the application.
+       Use the appname entity to specify the formal name of the application.
+  -->]>
+<!-- Remember to update the revision history -->
+<!--
+      To generate a single html file of this document, use the command:
+        xmlto html-nochunks index.docbook
+
+      To test this document in a viewer, use the command:
+        yelp file:/full-path-to-index.docbook
+ -->
+<!-- ============= Document Header =================================== -->
+<?db.chunk.max_depth 4?>
+<article id="index" lang="nn">
+<!-- Please do not change the id. -->
+<!-- For translations, change lang to appropriate code -->
+  <articleinfo>
+    <title>GParted-handbok</title>
+    <publisher>
+      <publishername>GParted-prosjektet</publishername>
+    </publisher>
+
+    <abstract role="description">
+      <para>Darted er partisjonsprogrammet i GNOME for å lage, omorganisere og slette diskpartisjonar. Med Darted kan du endre inndelinga i partisjonar og samstundes ta vare på innhaldet i dei.</para>
+    </abstract>
+
+    <copyright><year>2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017</year> <holder>Curtis Gedak</holder></copyright>
+    <copyright><year>2014, 2015, 2017, 2018, 2023</year> <holder>Mike Fleetwood</holder></copyright>
+
+<!-- translators: uncomment this:
+    <copyright>
+      <year>2009</year>
+      <holder>ME-THE-TRANSLATOR (Latin translation)</holder>
+    </copyright>
+-->
+
+    <legalnotice>
+      <para>Det er gjeve løyve til å kopiere, distribuere og/eller endre dette dokumentet på vilkåra i GNU Free Documentation License, versjon 1.2 eller ein seinare versjon publisert av Free Software Foundation, utan invariante seksjonar, utan framsidetekstar og utan baksidetekstar. Du finn ein kopi av GFDL på denne <ulink type="help" url="help:fdl">lenkja</ulink>, på <ulink type="http" url="https://www.fsf.org/licensing/licenses/fdl.html"/> eller i fila COPYING-DOCS som følgjer med denne handboka.</para>
+    </legalnotice>
+
+    <authorgroup>
+      <author role="maintainer"><firstname>Curtis</firstname> <surname>Gedak</surname> <affiliation> <orgname>GParted-prosjektet</orgname> <address> <email>gedakc@users.sf.net</email> </address> </affiliation></author>
+      <author role="developer"><firstname>Mike</firstname> <surname>Fleetwood</surname> <affiliation> <orgname>GParted-prosjektet</orgname> <address> <email>mike.fleetwood@googlemail.com</email> </address> </affiliation></author>
+
+<!-- This is appropriate place for other contributors: translators,
+     maintainers,  etc. Commented out by default.
+      <othercredit role="translator">
+        <firstname>Latin</firstname>
+        <surname>Translator 1</surname>
+        <affiliation>
+          <orgname>Latin Translation Team</orgname>
+          <address> <email>translator@gnome.org</email> </address>
+        </affiliation>
+        <contrib>Latin translation</contrib>
+      </othercredit>
+-->
+    </authorgroup>
+
+<!-- According to GNU FDL, revision history is mandatory if you are -->
+<!-- modifying/reusing someone else's document.  If not, you can omit it. -->
+    <revhistory>
+      <revision><revnumber>GParted-handbok V1.13</revnumber> <date>September 2023</date> <revdescription>
+          <para role="author">Mike Fleetwood</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 1.6.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.12</revnumber> <date>Mai 2018</date> <revdescription>
+          <para role="author">Mike Fleetwood</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.31.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.11</revnumber> <date>September 2017</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.29.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.10</revnumber> <date>januar 2017</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.28.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-manual V1.9</revnumber> <date>mars 2015</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.22.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.8</revnumber> <date>September 2014</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.20.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.7</revnumber> <date>Februar 2014</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.18.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.6</revnumber> <date>desember 2013</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.17.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.5</revnumber> <date>September 2013</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.16.2 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.4</revnumber> <date>Februar 2012</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.12.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.3</revnumber> <date>januar 2011</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.8.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-manual V1.2</revnumber> <date>Juni 2010</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.6.0 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-manual V1.1</revnumber> <date>Juli 2009</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.4.6 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V1.0</revnumber> <date>januar 2009</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.4.2 av Darted</para>
+        </revdescription></revision>
+      <revision><revnumber>GParted-handbok V0.3.9</revnumber> <date>September 2008</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">GParted-prosjektet</para>
+          <para role="annotations">Skildrar versjon 0.3.9 av Darted</para>
+        </revdescription></revision>
+    </revhistory>
+
+    <releaseinfo>Denne handboka skildrar versjon 1.6.0 av Darted</releaseinfo>
+
+    <legalnotice>
+      <title>Tilbakemelding</title>
+      <para>For å melde frå om feil eller kome med forslag til programmet <application>darted</application> eller denne handboka, følg rettleiinga på <ulink type="http" url="https://gparted.org/bugs.php"/>.</para>
+<!-- Translators may also add here feedback address for translations -->
+    </legalnotice>
+
+  
+    <othercredit class="translator">
+      <personname>
+        <firstname>Roy-Magne Mo</firstname>
+      </personname>
+      <email>rmo@sunnmore.net</email>
+    </othercredit>
+    <copyright>
+      
+        <year>2026</year>
+      
+      <holder>Roy-Magne Mo</holder>
+    </copyright>
+  </articleinfo>
+
+<!-- ============= Document Body ===================================== -->
+<!-- ============= Introduction ====================================== -->
+  <sect1 id="gparted-introduction">
+    <title>Innleiing</title>
+    <para>Programmet <application>darted</application> er partisjonsprogrammet i GNOME for å lage, omorganisere og slette diskpartisjonar.</para>
+    <para>Ei diskeining kan delast inn i éin eller fleire partisjonar. Med programmet <application>darted</application> kan du endre inndelinga i partisjonar på ei diskeining og samstundes ta vare på innhaldet i partisjonane.</para>
+    <para>Med <application>darted</application> kan du gjere desse oppgåvene: <itemizedlist>
+        <listitem>
+          <para>Lag ein partisjonstabell på ei diskeining.</para>
+        </listitem>
+        <listitem>
+          <para>Slå partisjonsflagg som boot og hidden på og av.</para>
+        </listitem>
+        <listitem>
+          <para>Gjer handlingar med partisjonar, som å lage, slette, endre storleik, flytte, kontrollere, merkje, kopiere og lime inn.</para>
+        </listitem>
+      </itemizedlist></para>
+    <caution>
+      <para>Endringar i partisjonar kan føre til TAP av DATA.</para>
+      <para>Programmet <application>darted</application> er laga for at du skal kunne endre partisjonar med minst mogleg fare for å miste data. Programmet er grundig testa og vert brukt av dei som lagar Darted. Likevel kan data gå tapt på grunn av programfeil, maskinvareproblem eller straumbrot.</para>
+      <para>Du kan minske faren for å miste data ved å ikkje montere eller avmontere partisjonar utanfor programmet <application>darted</application> medan <application>darted</application> køyrer.</para>
+      <para>Du vert råda til å ta SIKKERHEITSKOPI av DATA før du brukar programmet <application>darted</application>. Det gjeld særleg krypterte data, der alle dataa kan verte utilgjengelege for godt etter ein feil. Sjå <ulink type="http" url="https://gitlab.com/cryptsetup/cryptsetup/wikis/FrequentlyAskedQuestions">The Cryptsetup FAQ</ulink> for råd om sikkerheitskopiering og gjenoppretting av krypterte data.</para>
+    </caution>
+  </sect1>
+  
+<!-- ============= Getting Started =================================== -->
+  <sect1 id="gparted-getting-started">
+    <title>Kom i gang</title>
+    <para>
+    </para>
+
+<!-- ============= To Start darted ================================== -->
+    <sect2 id="gparted-to-start">
+      <title>Start darted</title>
+      <para>Du kan starte <application>darted</application> på følgjande måtar:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Menyen <guimenu>Applications</guimenu></term>
+          <listitem>
+            <para>Vel <menuchoice><guisubmenu>System Tools</guisubmenu><guimenuitem>Darted partisjonshandsaming</guimenuitem></menuchoice>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Kommandolinje</term>
+          <listitem>
+            <para>Køyr denne kommandoen: <command>darted</command></para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Ved oppstart leitar <application>darted</application> etter diskeiningar på datamaskina.</para>
+    </sect2>
+
+<!-- ============= When You Start darted ============================ -->
+    <sect2 id="gparted-when-you-start">
+
+      <title>Vindauget i darted</title>
+      <para>Når du startar <application>darted</application>, vert dette vindauget vist:</para>
+
+      <!-- ==== Figure ==== -->
+      <!-- Maximum image width is about 634 pixels before yelp starts
+           shrinking the image and text in order to fit it on the
+           printed page on A4 paper (width 210 mm).  A4 being slightly
+           narrower than US letter (width 8.5 inches, ~216 mm).
+      -->
+      <figure id="gparted-window">
+        <title>Vindauget i darted</title>
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/gparted_window.png" format="PNG"/> </imageobject> <textobject> <phrase>Viser hovudvindauget til gparted.</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+
+      <para>Vindauget i <application>darted</application> har desse elementa:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Menylinje</term>
+          <listitem>
+            <para>Menyane i menylinja har alle kommandoane du treng for å arbeide med diskeiningar og partisjonar i <application>darted</application>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Verktøylinje</term>
+          <listitem>
+            <para>Verktøylinja har eit utval av kommandoane du finn i menylinja.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Grafisk visingsområde</term>
+          <listitem>
+            <para>Det grafiske visingsområdet viser partisjonane på den valde diskeininga som figurar.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Tekstvisingsområde</term>
+          <listitem>
+            <para>Tekstvisingsområdet viser partisjonane på den valde diskeininga som ei liste.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Statuslinje</term>
+          <listitem>
+            <para>Statuslinja viser informasjon om det <application>darted</application> held på med, eller kor mange handlingar som ventar.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Panelet Einingsopplysningar</term>
+          <listitem>
+            <para>Panelet med einingsopplysningar viser detaljar om den valde diskeininga.</para>
+            <para>Panelet med einingsopplysningar er ikkje vist som standard. For å vise det vel du <menuchoice><guimenu>Syn</guimenu><guimenuitem>Einingsopplysningar</guimenuitem></menuchoice>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Panelet Handlingar i kø</term>
+          <listitem>
+            <para>Panelet med handlingar i kø viser lista over partisjonshandlingar som står i køen no.</para>
+            <para>Panelet med handlingar i kø er ikkje vist som standard når ingen handlingar står i kø. For å vise det vel du <menuchoice><guimenu>Syn</guimenu><guimenuitem>Handlingar i kø</guimenuitem></menuchoice>.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Når du venstreklikkar i eitt av visingsområda, vel du ein partisjon som partisjonshandlingane skal gjelde.</para>
+      <para>Når du høgreklikkar i eitt av visingsområda, viser programmet ein sprettoppmeny. Sprettoppmenyen har dei vanlegaste handlingane for partisjonsendring.</para>
+
+      <para>Som i andre GNOME-program kan du gjere handlingar i <application>darted</application> på fleire måtar: med menyen, med verktøylinja eller med snøggtastar.</para>
+    </sect2>
+
+<!-- ============= To Specify Devices on the Command Line ============ -->
+    <sect2 id="gparted-run-from-cmd-line">
+      <title>Køyr darted frå kommandolinja</title>
+      <para>Du kan køyre <application>darted</application> frå kommandolinja og oppgje éi eller fleire diskeiningar.</para>
+      <para>For å arbeide med fleire diskeiningar frå kommandolinja skriv du denne kommandoen og trykkjer <keycap>Enter</keycap>:</para>
+      <para>
+      <screen><prompt>$ </prompt><command>darted <replaceable>/stien-til-eining1 /stien-til-eining2</replaceable></command></screen>
+      </para>
+    </sect2>
+  </sect1>
+
+<!-- ============= Usage ============================================= -->
+<!-- ============= Viewing File System Support ======================= -->
+  <sect1 id="gparted-usage">
+    <title>Vis filsystemstøtta</title>
+      <para>For å sjå kva handlingar som er støtta for filsystema, vel du <menuchoice><guimenu>Syn</guimenu><guimenuitem>Filsystemstøtte</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Filsystemstøtte</guilabel>.</para>
+      <para>Har du installert programvare medan <application>darted</application> køyrer, klikkar du på <guibutton>Søk på nytt etter handlingar du kan gjera</guibutton> for å oppdatere tabellen. Programmet oppdaterer tabellen.</para>
+      <para>For å lukke vindauget <guilabel>Filsystemstøtte</guilabel> klikkar du på <guibutton>Lukk</guibutton>.</para>
+  </sect1>
+
+<!-- ============= Working With Devices ============================== -->
+  <sect1 id="gparted-devices">
+    <title>Arbeid med einingar</title>
+
+<!-- ============= To Select a Device ================================ -->
+    <sect2 id="gparted-select-device">
+      <title>Vel ei eining</title>
+      <para>For å velje ei diskeining vel du <menuchoice><guimenu>Darted</guimenu><guimenuitem>Einingar</guimenuitem></menuchoice> og vel ei eining i lista. Programmet viser partisjonsinndelinga på eininga i vindauget i <application>darted</application>.</para>
+    </sect2>
+
+<!-- ============= To View Device Information ======================== -->
+    <sect2 id="gparted-view-device-information">
+      <title>Vis einingsopplysningar</title>
+      <para>For å sjå informasjon om ei diskeining: <orderedlist>
+          <listitem>
+            <para>Vel ei diskeining. Sjå <xref linkend="gparted-select-device"/>.</para>
+          </listitem>
+          <listitem>
+            <para>Vel <menuchoice><guimenu>Syn</guimenu><guimenuitem>Einingsopplysningar</guimenuitem></menuchoice>. Programmet opnar eit sidepanel i vindauget i <application>darted</application> og viser informasjon om eininga.</para>
+         </listitem>
+       </orderedlist></para>
+      <para>For å lukke sidepanelet <guilabel>Einingsopplysningar</guilabel> fjernar du avkryssinga for <menuchoice><guimenu>Syn</guimenu><guimenuitem>Einingsopplysningar</guimenuitem></menuchoice>.</para>
+    </sect2>
+
+<!-- ============= To Refresh a Device =============================== -->
+    <sect2 id="gparted-refresh-device">
+      <title>Oppdater alle einingane</title>
+      <para>For å oppdatere alle diskeiningane vel du <menuchoice><guimenu>Darted</guimenu><guimenuitem>Oppdater einingane</guimenuitem></menuchoice>. Programmet leitar gjennom alle diskeiningane på nytt og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+    </sect2>
+
+<!-- ============= To Create a New Partition Table =================== -->
+    <sect2 id="gparted-create-partition-table">
+      <title>Lag ein ny partisjonstabell</title>
+      <para>For å lage ein ny partisjonstabell på ei diskeining: <orderedlist>
+          <listitem>
+            <para>Vel ei diskeining. Sjå <xref linkend="gparted-select-device"/>.</para>
+          </listitem>
+          <listitem>
+            <para>Vel <menuchoice><guimenu>Eining</guimenu><guimenuitem>Lag partisjonstabell</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Lag partisjonstabell på <replaceable>/stien-til-eininga</replaceable></guilabel>.</para>
+          </listitem>
+          <listitem>
+            <para>Vel eventuelt ein annan partisjonstabelltype i lista.</para>
+            <note>
+              <para>Standard partisjonstabelltype er <guimenuitem>msdos</guimenuitem> for diskar mindre enn 2 tebibyte (med sektorstorleik på 512 byte) og <guimenuitem>gpt</guimenuitem> for diskar på 2 tebibyte og meir.</para>
+              <para>Sjå <xref linkend="gparted-specify-partition-type"/> om avgrensingane i partisjonstabellen <guimenuitem>msdos</guimenuitem>.</para>
+            </note>
+            <note>
+              <para>For å bruke ein disk utan partisjonstabell vel du <guimenuitem>loop</guimenuitem>, som lagar ein virtuell partisjon over heile disken. Formater han så med filsystemet du vil ha.</para>
+              <para>Sjå <xref linkend="gparted-format-partition"/> for å formatere ein virtuell partisjon med eit filsystem.</para>
+            </note>
+            <caution>
+              <para>Mange operativsystem kjenner att partisjonstabellane <guimenuitem>gpt</guimenuitem> og <guimenuitem>msdos</guimenuitem>, men ikkje alle typar filsystem. Difor er det meir risikabelt å bruke ein disk utan partisjonstabell. Nokre operativsystem kan til dømes spørje om å formatere ein disk utan partisjonar dersom dei ikkje kjenner att filsystemet.</para>
+            </caution>
+          </listitem>
+          <listitem>
+            <para>Klikk på <guibutton>Bruk</guibutton> for å lage den nye partisjonstabellen. Programmet skriv den nye partisjonstabellen til diskeininga og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+          </listitem>
+        </orderedlist></para>
+      <caution>
+        <para>ÅTVARING: Dette SLETTAR ALLE DATA på HEILE DISKEININGA.</para>
+        <para>Har du skrive over partisjonstabellen ved eit uhell, sjå <xref linkend="gparted-recover-partition-table"/>.</para>
+      </caution>
+    </sect2>
+
+  </sect1>
+
+<!-- ============= Working with Partitions =========================== -->
+  <sect1 id="gparted-partitions">
+    <title>Arbeid med partisjonar</title>
+
+<!-- ============= Basic Partition Actions =========================== -->
+    <sect2 id="gparted-basic-partition-actions">
+      <title>Grunnleggjande partisjonshandlingar</title>
+      <para>Desse handlingane endrar ikkje partisjonane på diskeininga.</para>
+
+<!-- ============= To Select a Partition ============================= -->
+      <sect3 id="gparted-select-partition">
+        <title>Vel ein partisjon</title>
+        <para>For å velje ein partisjon gjer du eit av desse: <itemizedlist>
+            <listitem>
+              <para>Klikk på ein partisjon i det grafiske visningsområdet.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på ein partisjon i tekstvisingsområdet.</para>
+            </listitem>
+          </itemizedlist></para>
+        <para>Programmet markerer partisjonen både i det grafiske visingsområdet og i tekstvisingsområdet i vindauget i <application>darted</application>.</para>
+        <note>
+          <para>Partisjonshandlingar som å slette, flytte, kopiere, formatere, kontrollere, merkje og ofte endre storleik krev at partisjonen er avmontert. Sjå <xref linkend="gparted-unmount-partition"/>.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Select Unallocated Space ======================= -->
+      <sect3 id="gparted-select-unallocated">
+        <title>Vel plass som ikkje er tildelt</title>
+        <para>For å velje plass som ikkje er tildelt, gjer du eit av desse: <itemizedlist>
+            <listitem>
+              <para>Klikk på <guilabel>ikkje tildelt</guilabel> i det grafiske visingsområdet.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guilabel>ikkje tildelt</guilabel> i tekstvisingsområdet.</para>
+            </listitem>
+          </itemizedlist></para>
+        <para>Programmet markerer plassen som ikkje er tildelt, både i det grafiske visingsområdet og i tekstvisingsområdet i vindauget i <application>darted</application>.</para>
+        <tip>
+          <para>Har du ingen diskeiningar med plass som ikkje er tildelt, kan du prøve dette:</para>
+          <itemizedlist>
+            <listitem>
+              <para>Legg ei ny diskeining til datamaskina.</para>
+            </listitem>
+            <listitem>
+              <para>Krymp ein partisjon som har ubrukt plass. Sjå <xref linkend="gparted-resize-partition"/>.</para>
+            </listitem>
+          </itemizedlist>
+        </tip>
+      </sect3>
+
+<!-- ============= To View Partition Information ===================== -->
+    <sect3 id="gparted-view-partition-information">
+        <title>Vis partisjonsopplysningar</title>
+        <para>For å sjå informasjon om ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Informasjon</guimenuitem></menuchoice>. Programmet opnar vindauget <guilabel>Opplysningar om <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+        <para>For å lukke vindauget <guilabel>Opplysningar om <replaceable>/stien-til-partisjonen</replaceable></guilabel> klikkar du på <guibutton>Lukk</guibutton>.</para>
+      </sect3>
+
+<!-- ============= To Mount a Partition ============================== -->
+      <sect3 id="gparted-mount-partition">
+        <title>Monter ein partisjon</title>
+        <para>For å montere ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Monter</guimenuitem></menuchoice> og vel eit monteringspunkt i lista. Programmet monterer partisjonen på monteringspunktet og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para>
+        <note>
+          <para>Er <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Monter</guimenuitem></menuchoice> ikkje synleg, veit <application>darted</application> ikkje kvar partisjonen skal monterast.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Unmount a Partition ============================ -->
+      <sect3 id="gparted-unmount-partition">
+        <title>Avmonter ein partisjon</title>
+        <para>For å avmontere ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein montert partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Avmonter</guimenuitem></menuchoice>. Programmet avmonterer partisjonen frå monteringspunktet og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>Lukkast ikkje <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Avmonter</guimenuitem></menuchoice>, er partisjonen truleg i bruk.</para>
+          <para>For å få alle partisjonane avmonterte og klare for endring startar du frå ein Live-CD og brukar <application>darted</application> der. Sjå <xref linkend="gparted-acquire-livecd"/></para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Open an Encrypted Partition ==================== -->
+      <sect3 id="gparted-open-encrypted-partition">
+        <title>Opne ein kryptert partisjon</title>
+        <para>For å opne ein LUKS-kryptert partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein lukka LUKS-kryptert partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Opne kryptering</guimenuitem></menuchoice>.</para>
+              <para>Kjenner <application>darted</application> ikkje LUKS-passfrasen enno, opnar han vindauget <guilabel>LUKS Passfrase <replaceable>/stien-til-partisjonen</replaceable></guilabel>. Skriv LUKS-passfrasen i tekstfeltet <guilabel>Passfrase</guilabel> og klikk på <guibutton>Lås opp</guibutton>.</para>
+              <para>Programmet opnar den krypterte partisjonen og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para>
+        <note>
+          <para><application>darted</application> hugsar kvar LUKS-passfrase i minnet til datamaskina så lenge han køyrer, så han slepp å spørje når den same krypterte partisjonen vert opna på nytt. Når <application>darted</application> vert lukka, vert alle LUKS-passfrasane sletta frå minnet og gløymde.</para>
+        </note>
+      </sect3>
+
+
+<!-- ============= To Close an Encrypted Partition =================== -->
+      <sect3 id="gparted-close-encrypted-partition">
+        <title>Lukk ein kryptert partisjon</title>
+        <para>For å lukke ein LUKS-kryptert partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein avmontert, LUKS-kryptert partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Lukk kryptering</guimenuitem></menuchoice>. Programmet lukkar LUKS-krypteringa og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+    </sect2>
+<!-- ============= End of Basic Partition Actions ==================== -->
+
+<!-- ============= Intermediate Partition Actions ==================== -->
+    <sect2 id="gparted-intermediate-partition-actions">
+      <title>Partisjonshandlingar på mellomnivå</title>
+      <para>Desse handlingane endrar partisjonane på diskeininga. Dei endrar ikkje start- eller sluttgrensene til partisjonane som finst.</para>
+
+<!-- ============= Creating a New Partition ========================== -->
+      <sect3 id="gparted-create-new-partition">
+        <title>Lag ein ny partisjon</title>
+        <para>For å lage ein ny partisjon: <orderedlist>
+            <listitem>
+              <para>Vel eit område som ikkje er tildelt på diskeininga. Sjå <xref linkend="gparted-select-unallocated"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Ny</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Lag ny partisjon</guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje storleiken og plasseringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-size-and-location"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje justeringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-alignment"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje partisjonstypen. Sjå <xref linkend="gparted-specify-partition-type"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje namnet på partisjonen når feltet er tilgjengeleg. Sjå <xref linkend="gparted-specify-partition-name"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje filsystemtypen for partisjonen. Sjå <xref linkend="gparted-specify-partition-file-system"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje merkelappen til filsystemet på partisjonen. Sjå <xref linkend="gparted-specify-partition-file-system-label"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Legg til</guibutton> for å leggje handlinga som lagar partisjonen, i køen. Programmet viser handlinga i panelet <guilabel>Handlingar i kø</guilabel> i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para> 
+      </sect3>
+
+<!-- ============= To Delete a Partition ============================= -->
+      <sect3 id="gparted-delete-partition">
+        <title>Slett ein partisjon</title>
+        <para>For å slette ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Slett</guimenuitem></menuchoice>. Programmet viser slettehandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+        <caution>
+          <para>Slettar du ein logisk partisjon, får alle logiske partisjonar etter han nye einingsnamn.</para>
+          <para>Tenk deg til dømes at ein utvida partisjon inneheld dei fire logiske partisjonane A, B, C og D. Operativsystemet når dei logiske partisjonane slik:</para>
+          <itemizedlist>
+            <listitem>
+              <para>Partisjon A som /dev/sda5.</para>
+            </listitem>
+            <listitem>
+              <para>Partisjon B som /dev/sda6.</para>
+            </listitem>
+            <listitem>
+              <para>Partisjon C som /dev/sda7.</para>
+            </listitem>
+            <listitem>
+              <para>Partisjon D som /dev/sda8.</para>
+            </listitem>
+          </itemizedlist>
+          <para>Vert partisjon B sletta, når operativsystemet dei attverande logiske partisjonane slik:</para>
+          <itemizedlist>
+            <listitem>
+              <para>Partisjon A som /dev/sda5.</para>
+            </listitem>
+            <listitem>
+              <para>Partisjon C som /dev/sda6. Merk at einingsnamnet er endra.</para>
+            </listitem>
+            <listitem>
+              <para>Partisjon D som /dev/sda7. Merk at einingsnamnet er endra.</para>
+            </listitem>
+          </itemizedlist>
+          <para>Endra einingsnamn kan gje problem om ein partisjon vert montert med einingsnamnet. Du kan unngå problemet ved å bruke merkelappen til filsystemet eller UUID-en (Universally Unique Identifier) til partisjonen når du monterer han.</para>
+          <para>Endra einingsnamn kan gje problem i desse filene: <itemizedlist>
+              <listitem>
+                <para>/etc/fstab - Inneheld ei liste over filsystem som skal monterast.</para>
+              </listitem>
+              <listitem>
+                <para>/boot/grub/menu.lst - Inneheld instruksjonar for oppstart av operativsystem for oppstartslastaren <application>grub</application>.</para>
+              </listitem>
+            </itemizedlist></para>
+        </caution>
+        <note>
+          <para>Diskar med partisjonstabelltypen <guimenuitem>loop</guimenuitem> eller <guimenuitem>none</guimenuitem> har verken partisjonstabell eller partisjonar. Eit filsystem på ein disk utan partisjonstabell vert vist i Darted som ein virtuell partisjon.</para>
+          <para>For å slette filsystemet og den virtuelle partisjonen formaterer du til <guimenuitem>tømt</guimenuitem>.</para>
+          <para>Sjå <xref linkend="gparted-format-partition"/>.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Name a Partition =============================== -->
+      <sect3 id="gparted-name-partition">
+        <title>Gje ein partisjon namn</title>
+        <note>
+          <para>Partisjonsnamn er berre tilgjengeleg med GUID-partisjonstabellar (GPT).</para>
+          <para>Sjå òg <xref linkend="gparted-create-partition-table"/>.</para>
+        </note>
+        <para>For å gje ein partisjon namn:</para>
+          <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu> <guimenuitem>Namn på partisjon</guimenuitem></menuchoice>. Programmet opnar vindauget <guilabel>Set partisjonsnamn på <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Skriv inn eit partisjonsnamn i tekstfeltet <guilabel>Namn</guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>OK</guibutton>. Programmet viser namnehandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist>
+      </sect3>
+
+<!-- ============= To Format a Partition ============================= -->
+      <sect3 id="gparted-format-partition">
+        <title>Formater ein partisjon</title>
+        <para>For å formatere ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Formater som</guimenuitem></menuchoice> og vel ein filsystemtype i lista. Programmet viser formateringshandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+              <para>Sjå <xref linkend="gparted-specify-partition-file-system"/> for kva filsystemtypen <guimenuitem>tømt</guimenuitem> tyder.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Set a Partition File System Label ============== -->
+      <sect3 id="gparted-setting-partition-file-system-label">
+        <title>Set merkelapp på filsystemet i ein partisjon</title>
+        <para>For å setje ein merkelapp eller eit volumnamn på filsystemet i ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu> <guimenuitem>Merk filsystem</guimenuitem></menuchoice>. Programmet opnar vindauget <guilabel>Set filsystem-merke på <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Skriv inn ein merkelapp i tekstfeltet <guilabel>Merkelapp</guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>OK</guibutton>. Programmet viser merkehandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Change a Partition's UUID ========================== -->
+      <sect3 id="gparted-changing-partition-uuid">
+        <title>Endre UUID-en til ein partisjon</title>
+        <para>For å endre UUID-en (Universally Unique Identifier) til ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu> <guimenuitem>Ny UUID</guimenuitem></menuchoice>. Programmet viser handlinga som set ein ny, tilfeldig UUID, i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+              <warning>
+                <para>Å endre UUID-en kan gjere Windows-produktaktiveringsnøkkelen (WPA) ugyldig.</para>
+                <para>På FAT- og NTFS-filsystem vert volumserienummeret brukt som UUID. Endrar du volumserienummeret på systempartisjonen til Windows, vanlegvis C:, kan WPA-nøkkelen verte ugyldig. Ein ugyldig WPA-nøkkel hindrar innlogging til du har aktivert Windows på nytt.</para>
+                <para>For å prøve å unngå at WPA-nøkkelen vert ugyldig, vert berre halvparten av UUID-en sett til ein ny tilfeldig verdi på NTFS-filsystem. På FAT-filsystem er eit slikt tiltak ikkje mogleg.</para>
+                <para>WPA-nøkkelen skal ikkje verte påverka når UUID-en til datapartisjonar eller partisjonar på flyttbare medium vert endra. I sjeldne tilfelle kan ein partisjon som finst ved oppstart, vere eit unntak frå denne regelen.</para>
+              </warning>
+              <warning>
+                <para>Endrar du UUID-en utan at det trengst, kan det hende eit GNU/Linux-system ikkje startar, eller ikkje får montert eit filsystem.</para>
+                <para>Det trengst berre å endre UUID-en etter at ein partisjon er kopiert, for å hindre like UUID-ar når både kjelda og kopien av partisjonen vert brukte på same datamaskin.</para>
+                <para>Får du problem med oppstart eller montering, må du kanskje redigere oppsettfiler som /etc/fstab og lage grub-menyen på nytt, så rett UUID er oppgjeven.</para>
+              </warning>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= Specifying Partition Details ====================== -->
+      <sect3 id="gparted-specify-partition-details">
+        <title>Oppgje partisjonsdetaljar</title>
+        <para>Det er nyttig å oppgje partisjonsdetaljar når du gjer handlingar som å lage, endre storleik på og flytte partisjonar.</para>
+
+<!-- ============= To Specify a Partition Size and Location ========== -->
+        <sect4 id="gparted-specify-partition-size-and-location">
+          <title>Oppgje storleik og plassering for partisjonen</title>
+          <para>For å oppgje storleiken og plasseringa til partisjonen brukar du eitt eller fleire av desse: <itemizedlist>
+              <listitem>
+                <para>Klikk og hald på pila i ein av endane av det grafiske området. Dra pila til venstre eller høgre innanfor visingsområdet.</para>
+              </listitem>
+              <listitem>
+                <para>Klikk og hald midt på partisjonen i det grafiske området. Dra partisjonen til venstre eller høgre innanfor visingsområdet.</para>
+              </listitem>
+              <listitem>
+                <para>Klikk på pilene i talfeltet, eller skriv inn tal for å justere desse felta: <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Ledig plass føre</guilabel></para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Ny storleik</guilabel></para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Ledig plass etter</guilabel></para>
+                    </listitem>
+                  </itemizedlist></para>
+              </listitem>
+            </itemizedlist></para>
+          <para>Programmet oppdaterer både det grafiske området og tala ved dei tre feltnamna.</para>
+        </sect4>
+
+<!-- ============= To Specify a Partition Alignment ================== -->
+        <sect4 id="gparted-specify-partition-alignment">
+          <title>Oppgje justering for partisjonen</title>
+          <para>For å oppgje justeringa til partisjonen klikkar du på pilknappen <guilabel>Juster til</guilabel> og vel i lista.</para>
+          <itemizedlist>
+            <listitem>
+              <para>Bruk justeringa <guilabel>MiB</guilabel> for moderne operativsystem. Då byrjar og sluttar partisjonane nøyaktig på mebibyte-grenser (1 048 576 byte). MiB-justering gjev betre yting med RAID-system og med SSD-ar, til dømes USB-minnepinnar.</para>
+            </listitem>
+            <listitem>
+              <para>Bruk justeringa <guilabel>Sylinder</guilabel> for å halde deg kompatibel med operativsystem frå før år 2000, som DOS. Då byrjar og sluttar partisjonane på sylindergrenser på disken.</para>
+              <tip>
+                <para>Verdiane for sylinder/hovud/sektor som moderne diskeiningar oppgjev, har ikkje lenger nokon direkte fysisk samanheng med dataa på diskeininga. Difor gjev det ikkje lenger betre yting å bruke denne justeringa.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para>Bruk <guilabel>Ingen</guilabel> berre om du kjenner godt til diskstruktur, partisjonstabellar og oppstartspostar. Då vert partisjonsgrensene plasserte ut frå slutten på partisjonen rett føre på diskeininga. Innstillinga garanterer ikkje at plassen oppstartspostar treng, vert sett av eller respektert.</para>
+            </listitem>
+          </itemizedlist>
+        </sect4>
+
+<!-- ============= To Specify a Partition Type ======================= -->
+        <sect4 id="gparted-specify-partition-type">
+          <title>Oppgje partisjonstype</title>
+          <para>For å oppgje partisjonstypen klikkar du på pilknappen <guilabel>Lag som</guilabel> og vel i lista.</para>
+          <note>
+            <para>Partisjonstabellen msdos avgrensar partisjonane slik: <itemizedlist>
+                <listitem>
+                  <para>Maksimalt 4 primærpartisjonar.</para>
+                </listitem>
+                <listitem>
+                  <para>Maksimum 3 primærpartisjonar, og 1 utvida partisjon.</para>
+                  <para>Den utvida partisjonen kan innehalde fleire logiske partisjonar. Nokre GNU/Linux-distribusjonar kan berre nå 15 partisjonar på ei diskeining.</para>
+                </listitem>
+                <listitem>
+                  <para>Største storleik på ein partisjon er 2 tebibyte med sektorstorleik på 512 byte. Partisjonen må òg byrje innanfor dei første 2 tebibyte av diskeininga.</para>
+                </listitem>
+              </itemizedlist></para>
+          </note>
+          <tip>
+            <para>Primærpartisjonar gjer det lettare å få att data, fordi partisjonsgrensene er lagra på kjende stader på diskeininga.</para>
+          </tip>
+        </sect4>
+
+<!-- ============= To Specify a Partition Name ======================= -->
+        <sect4 id="gparted-specify-partition-name">
+          <title>Oppgje partisjonsnamn</title>
+          <note>
+            <para>Partisjonsnamn er berre tilgjengeleg med GUID-partisjonstabellar (GPT). Difor er feltet berre tilgjengeleg på diskeiningar som er partisjonerte med GPT.</para>
+            <para>Sjå òg <xref linkend="gparted-create-partition-table"/>.</para>
+          </note>
+          <para>For å oppgje partisjonsnamnet skriv du namnet i tekstfeltet <guilabel>Partisjonsnamn</guilabel>.</para>
+        </sect4>
+
+<!-- ============= To Specify a Partition File System ================ -->
+        <sect4 id="gparted-specify-partition-file-system">
+          <title>Oppgje filsystem for partisjonen</title>
+          <para>For å oppgje filsystemtypen for partisjonen klikkar du på pilknappen <guilabel>Filsystem</guilabel> og vel i lista.</para>
+          <note>
+            <para>Døme på bruk av nokre filsystem: <itemizedlist>
+                <listitem>
+                  <para>Filsystema <guimenuitem>ext2</guimenuitem>, <guimenuitem>ext3</guimenuitem> og <guimenuitem>ext4</guimenuitem> kan brukast til å installere GNU/Linux og til data.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>linux-swap</guimenuitem> kan brukast med GNU/Linux for å auke det virtuelle minnet på datamaskina di.</para>
+                </listitem>
+                <listitem>
+                  <para>Filsystema <guimenuitem>fat16</guimenuitem> og <guimenuitem>fat32</guimenuitem> kan brukast til å dele data mellom frie og kommersielle operativsystem.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>tømt</guimenuitem> kan brukast til å fjerne alle filsystemsignaturar, så partisjonen vert kjend att som tom.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>ikkje formatert</guimenuitem> kan brukast til å berre lage ein partisjon utan å skrive noko filsystem.</para>
+                </listitem>
+              </itemizedlist></para>
+          </note>
+        </sect4>
+
+<!-- ============= To Specify a Partition Label ====================== -->
+        <sect4 id="gparted-specify-partition-file-system-label">
+          <title>Oppgje merkelapp for filsystemet i partisjonen</title>
+          <para>For å oppgje merkelappen til filsystemet i partisjonen, òg kalla volumnamn, skriv du ein merkelapp i tekstfeltet <guilabel>Merkelapp</guilabel>.</para>
+          <tip>
+            <para>Merkelappar på filsystem kan hjelpe deg å hugse kva som er lagra i partisjonen.</para>
+            <para>Unike merkelappar kan brukast til å montere filsystem i operativsystemet GNU/Linux.</para>
+          </tip>
+        </sect4>
+
+      </sect3>
+<!-- ============= End of Specifying Partition Details =============== -->
+
+    </sect2>
+<!-- ============= End of Intermediate Partition Actions ============= -->
+
+<!-- ============= Advanced Partition Actions ======================== -->
+    <sect2 id="gparted-advanced-partition-actions">
+      <title>Avanserte partisjonshandlingar</title>
+      <para>Desse handlingane endrar partisjonane på diskeininga. Dei kan endre start- eller sluttgrensene til partisjonane som finst, og dei kan føre til at operativsystem ikkje startar.</para>
+
+<!-- ============= To Resize a Partition ============================= -->
+      <sect3 id="gparted-resize-partition">
+        <title>Endre storleiken på ein partisjon</title>
+        <para>Du kan endre storleiken på og flytte ein partisjon med éi handling i <application>darted</application>.</para>
+        <para>For å endre storleiken på ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+              <tip>
+                <para>Partisjonar som er avmonterte eller ikkje aktive, gjev flest val for storleiksendring.</para>
+                <para>Nokre monterte eller elles aktive partisjonar kan få endra storleik medan dei er i bruk. Men det gjeld ofte berre utviding.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Endra storleiken / flytt</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Endra storleiken / flytt <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Juster storleiken på partisjonen. Sjå <xref linkend="gparted-specify-partition-size-and-location"/>.</para>
+              <tip>
+                <para>Vil du ikkje at starten på ein eksisterande partisjon skal flyttast, må du ikkje endre verdien <guilabel>ledig plass føre</guilabel>. Er partisjonen montert eller elles aktiv, kan du ikkje endre verdien <guilabel>ledig plass føre</guilabel>.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para>Oppgje justeringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-alignment"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Endra storleiken / flytt</guibutton>. Programmet viser handlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Sjå på handlinga som vart lagd til i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+              <para>Inneber handlinga eit flyttesteg, bør du tenkje over dette: <itemizedlist>
+                  <listitem>
+                    <para>Eit flyttesteg kan ta lang tid.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Er partisjonen ein oppstartspartisjon for eit operativsystem, kan eit flyttesteg føre til at operativsystemet ikkje startar.</para>
+                  </listitem>
+                </itemizedlist></para>
+              <para>Er du ikkje budd på å vente eller å rette eventuelle oppstartsproblem i operativsystemet, bør du kanskje angre handlinga. Sjå <xref linkend="gparted-undo-last-operation"/>.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>For å utvide eller flytte ein partisjon må det vere plass som ikkje er tildelt, rett ved partisjonen.</para>
+          <para>Utvidar du ein logisk partisjon, må plassen som ikkje er tildelt, liggje inne i den utvida partisjonen.</para>
+          <para>Utvidar du ein primærpartisjon, må plassen som ikkje er tildelt, liggje utanfor den utvida partisjonen.</para>
+          <para>Du kan flytte plass som ikkje er tildelt, inn i eller ut av den utvida partisjonen ved å endre grensene til den utvida partisjonen.</para>
+        </tip>
+        <tip>
+          <para>Storleiken på ein LUKS-kryptert partisjon og filsystemet i han kan berre endrast når krypteringskoplinga er open.</para>
+        </tip>
+        <tip>
+          <para>For at det skal gå lettare å krympe NTFS-partisjonar, kan du vurdere eitt eller fleire av desse: <itemizedlist>
+              <listitem>
+                <para>Defragmenter filsystemet.</para>
+                <para>Start det kommersielle operativsystemet som brukar NTFS, i sikker modus (Safe Mode), så går det lettare å defragmentere filsystemet. For å kome inn i sikker modus trykkjer du <keycap>F8</keycap> medan datamaskina startar operativsystemet.</para>
+              </listitem>
+              <listitem>
+                <para>Sjå etter feil i partisjonen med denne kommandoen: <screen><prompt>C:&gt; </prompt><command>chkdsk</command> /f /r</screen> Hugs å starte på nytt i det kommersielle operativsystemet som brukar NTFS, så kommandoen <command>chkdsk</command> får køyre.</para>
+              </listitem>
+              <listitem>
+                <para>Slå av sidevekslingsfila mellombels. Sidevekslingsfila ligg på ein fast stad i partisjonen, og defragmenteringa kan ikkje flytte ho.</para>
+              </listitem>
+              <listitem>
+                <para>Flytt store filer mellombels til ein annan partisjon eller ei anna diskeining. Store filer er her filer på meir enn nokre hundre megabyte (MB).</para>
+              </listitem>
+              <listitem>
+                <para>Sjå til at det kommersielle operativsystemet som brukar NTFS, er slått av på rett måte før du endrar storleiken på NTFS-partisjonen</para>
+              </listitem>
+              <listitem>
+                <para>La minst 10 prosent av NTFS-partisjonen vere ubrukt. Krympar du partisjonen for mykje, kan det kommersielle operativsystemet få problem med å verke som det skal.</para>
+              </listitem>
+              <listitem>
+                <para>Start det kommersielle operativsystemet som brukar NTFS, to gonger etter at du har krympa NTFS-partisjonen.</para>
+              </listitem>
+            </itemizedlist></para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Move a Partition =============================== -->
+      <sect3 id="gparted-move-partition">
+        <title>Flytt ein partisjon</title>
+        <para>Du kan flytte og endre storleiken på ein partisjon med éi handling i <application>darted</application>.</para>
+        <para>For å flytte ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Endra storleiken / flytt</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Endra storleiken / flytt <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Juster plasseringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-size-and-location"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Oppgje justeringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-alignment"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Endra storleiken / flytt</guibutton>. Programmet viser handlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>Er partisjonen ein oppstartspartisjon for eit operativsystem, kan det hende operativsystemet ikkje startar etter flyttinga.</para>
+          <para>Startar ikkje operativsystemet, sjå <xref linkend="gparted-fix-operating-system-boot-problems"/>.</para>
+        </tip>
+        <tip>
+          <para>Ein LUKS-kryptert partisjon kan berre flyttast når krypteringskoplinga er lukka.</para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Copy and Paste a Partition ===================== -->
+      <sect3 id="gparted-copy-and-paste-partition">
+        <title>Kopier og lim inn ein partisjon</title>
+        <para>For å kopiere ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Kopier</guimenuitem></menuchoice>. Programmet merkjer partisjonen som kjeldepartisjon.</para>
+            </listitem>
+          </orderedlist></para>
+        <para>For å lime inn ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel eit område som ikkje er tildelt, på ei diskeining. Sjå <xref linkend="gparted-select-unallocated"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Lim inn</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Lim inn <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+            </listitem>
+            <listitem>
+              <para>Om du vil, kan du justere storleiken og plasseringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-size-and-location"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Om du vil, kan du oppgje justeringa til partisjonen. Sjå <xref linkend="gparted-specify-partition-alignment"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Lim inn</guibutton>. Programmet viser kopieringshandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+        <caution>
+          <para>Kopien av partisjonen har same merkelapp på filsystemet og same UUID (Universally Unique Identifier) som kjeldepartisjonen. Det kan gje problem ved oppstart, eller når montering brukar merkelappen eller UUID-en for å identifisere partisjonen.</para>
+          <para>Problemet er at operativsystemet vel tilfeldig om det monterer kjelda eller kopien av partisjonen. Første gong kan til dømes kjeldepartisjonen verte montert, og neste gong kopien. Over tid kan denne tilfeldige monteringa gjere at filer ser ut til å dukke opp eller forsvinne, alt etter kva partisjon som er montert. Tilfeldig montering av kjelda eller kopien kan òg føre til alvorleg øydelagde eller tapte data.</para>
+          <para>For å unngå problemet vert du råda til å gjere eit av desse: <itemizedlist>
+              <listitem>
+                <para>Når du har lagt kopieringshandlinga i kø eller utført ho: <orderedlist>
+                    <listitem>
+                      <para>Endre UUID-en til anten kjelda eller kopien av partisjonen. Sjå <xref linkend="gparted-changing-partition-uuid"/>.</para>
+                    </listitem>
+                    <listitem>
+                      <para>Er merkelappen på filsystemet ikkje tom, endrar du merkelappen på anten kjelda eller kopien av partisjonen. Sjå <xref linkend="gparted-setting-partition-file-system-label"/>.</para>
+                    </listitem>
+                  </orderedlist></para>
+              </listitem>
+              <listitem>
+                <para>Når du har utført kopieringa, slettar eller formaterer du kjeldepartisjonen på nytt.</para>
+              </listitem>
+              <listitem>
+                <para>Sjå på annan måte til at kjeldepartisjonen og kopien ikkje vert brukte på same datamaskin samstundes. Ligg kopien til dømes på ein eigen disk, tek du disken ut av datamaskina.</para>
+              </listitem>
+            </itemizedlist></para>
+        </caution>
+        <tip>
+          <para>Filsystemet i ein LUKS-kryptert partisjon kan berre kopierast når krypteringskoplinga er open.</para>
+        </tip>
+        <note>
+          <para>For å hindre at data vert dekrypterte utilsikta, er det ikkje tillate å lime inn i plass som ikkje er tildelt, så det vert laga ein ny partisjon. Men ein LUKS-kryptert partisjon kan limast inn i ein open LUKS-kryptert partisjon som finst, så han held seg kryptert, eller i ein vanleg partisjon, så det vert laga ein ukryptert kopi av filsystemet.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Manage Partition Flags ========================= -->
+      <sect3 id="gparted-manage-partition-flags">
+        <title>Handsam partisjonsflagg</title>
+        <para>For å handsame partisjonsflagg: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Attributthandsaming</guimenuitem></menuchoice>. Programmet opnar vindauget <guilabel>Attributthandsaming på <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+              <para>
+                <itemizedlist>
+                  <listitem>
+                    <para>For å slå på eit flagg kryssar du av i boksen ved flagget. Programmet skriv det påslåtte flagget til partisjonen og oppdaterer vindauget <guilabel>Attributthandsaming på <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+                  </listitem>
+                  <listitem>
+                    <para>For å slå av eit flagg fjernar du krysset i boksen ved flagget. Programmet skriv det avslåtte flagget til partisjonen og oppdaterer vindauget <guilabel>Attributthandsaming på <replaceable>/stien-til-partisjonen</replaceable></guilabel>.</para>
+                  </listitem>
+                </itemizedlist>
+              </para>
+              <note>
+                <para><guimenuitem>Attributthandsaming</guimenuitem> er berre tilgjengeleg for diskar med partisjonstabell. Diskar med partisjonstabelltypen <guimenuitem>loop</guimenuitem> eller <guimenuitem>none</guimenuitem> har verken partisjonstabell eller partisjonsflagg.</para>
+                <para>Sjå <xref linkend="gparted-view-device-information"/> for å sjå kva type partisjonstabell det er.</para>
+              </note>
+            </listitem>
+          </orderedlist></para>
+        <para>For å lukke vindauget <guilabel>Attributthandsaming på <replaceable>/stien-til-partisjonen</replaceable></guilabel> klikkar du på <guibutton>Lukk</guibutton>.</para>
+        <note>
+          <para>Her er ei skildring av flagga i ein msdos-partisjonstabell: <itemizedlist>
+              <listitem>
+                <para>Boot vert brukt av oppstartslastarane i nokre kommersielle operativsystem. Flagget boot viser at partisjonen er aktiv eller kan startast frå. Berre éin partisjon på ei diskeining kan vere aktiv.</para>
+              </listitem>
+              <listitem>
+                <para>Diag viser at partisjonen vert brukt til diagnostikk / gjenoppretting.</para>
+              </listitem>
+              <listitem>
+                <para>ESP viser ein EFI-systempartisjon som vert brukt til å starte datamaskiner med Unified Extensible Firmware Interface (UEFI) klasse 2, som har kompatibilitetsstøtte for BIOS-funksjonar, mellom anna MBR-partisjonsstrukturen.</para>
+              </listitem>
+              <listitem>
+                <para>Hidden vert brukt av nokre kommersielle operativsystem. Flagget hidden gjer partisjonen usynleg for operativsystemet.</para>
+              </listitem>
+              <listitem>
+                <para>Irst identifiserer ein Intel Rapid Start Technology-partisjon.</para>
+              </listitem>
+              <listitem>
+                <para>LBA vert brukt av oppstartslastarane i nokre kommersielle operativsystem. Flagget LBA viser at partisjonen skal nåast med Logical Block Addressing (LBA) i staden for Cylinder-Head-Sector-adressering (CHS).</para>
+              </listitem>
+              <listitem>
+                <para>LVM vert brukt for å vise at partisjonen vert brukt av ein Logical Volume Manager (LVM).</para>
+              </listitem>
+              <listitem>
+                <para>Palo vert brukt av oppstartslastaren palo for Precision Architecture - Reduced Instruction Set Computing (PA-RISC).</para>
+              </listitem>
+              <listitem>
+                <para>Prep viser oppstartspartisjonen på maskinvare med Power Performance Computing (PowerPC).</para>
+              </listitem>
+              <listitem>
+                <para>RAID viser at partisjonen vert brukt i ein Redundant Array of Inexpensive Disks (RAID).</para>
+              </listitem>
+            </itemizedlist></para>
+        </note>
+        <note>
+          <para>Her er ei skildring av flagga i ein gpt-partisjonstabell: <itemizedlist>
+              <listitem>
+                <para>Atvrecv viser ein gjenopprettingspartisjon for Apple TV.</para>
+              </listitem>
+              <listitem>
+                <para>BIOS_GRUB viser ein BIOS-oppstartspartisjon som ofte vert brukt av oppstartslastaren GRUB 2.</para>
+              </listitem>
+              <listitem>
+                <para>Boot vert brukt av oppstartslastarane i nokre kommersielle operativsystem. Flagget boot viser at partisjonen er aktiv eller kan startast frå. Berre éin partisjon på ei diskeining kan vere aktiv.</para>
+              </listitem>
+              <listitem>
+                <para>Diag viser at partisjonen vert brukt til diagnostikk eller gjenoppretting.</para>
+              </listitem>
+              <listitem>
+                <para>ESP viser ein EFI-systempartisjon som vert brukt til å starte datamaskiner med Extensible Firmware Interface (EFI) klasse 1, Unified Extensible Firmware Interface (UEFI) klasse 2 eller UEFI klasse 3.</para>
+              </listitem>
+              <listitem>
+                <para>Hidden vert brukt av nokre kommersielle operativsystem. Flagget hidden gjer partisjonen usynleg for operativsystemet.</para>
+              </listitem>
+              <listitem>
+                <para>HP-service viser ein servicepartisjon frå Hewlett Packard.</para>
+              </listitem>
+              <listitem>
+                <para>Irst identifiserer ein Intel Rapid Start Technology-partisjon.</para>
+              </listitem>
+              <listitem>
+                <para>Legacy_boot vert brukt av noko spesialprogramvare for å vise at det kan hende partisjonen kan startast frå.</para>
+              </listitem>
+              <listitem>
+                <para>LVM viser at partisjonen vert brukt av ein Logical Volume Manager (LVM).</para>
+              </listitem>
+              <listitem>
+                <para>Msftdata identifiserer partisjonar som inneheld Microsoft-filsystem som NTFS eller FAT.</para>
+              </listitem>
+              <listitem>
+                <para>Msftres viser ein Microsoft Reserved-partisjon.</para>
+              </listitem>
+              <listitem>
+                <para>Prep viser oppstartspartisjonen på maskinvare med Power Performance Computing (PowerPC).</para>
+              </listitem>
+              <listitem>
+                <para>RAID viser at partisjonen vert brukt i RAID (Redundant Array of Inexpensive Disks).</para>
+              </listitem>
+            </itemizedlist></para>
+        </note>
+      </sect3>
+
+<!-- ============= To Check a Partition ============================== -->
+      <sect3 id="gparted-Check-partition">
+        <title>Kontroller ein partisjon</title>
+        <para>Kontroll av ein partisjon prøver å finne og rette feil i filsystemet. Kontrollen prøver òg å utvide filsystemet så det fyller heile partisjonen.</para>
+        <para>For å kontrollere ein partisjon: <orderedlist>
+            <listitem>
+              <para>Vel ein partisjon som ikkje er montert. Sjå <xref linkend="gparted-select-partition"/>.</para>
+            </listitem>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Partisjon</guimenu><guimenuitem>Sjå etter</guimenuitem></menuchoice>. Programmet viser kontrollhandlinga i panelet <guilabel>Handlingar i kø</guilabel>.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= End of Advanced Partition Actions ================= -->
+    </sect2>
+
+<!-- ============= Working with the Operation Queue ================== -->
+    <sect2 id="gparted-operation-queue">
+      <title>Arbeid med handlingskøen</title>
+
+<!-- ============= To Undo Last Operation ============================ -->
+      <sect3 id="gparted-undo-last-operation">
+        <title>Angre den siste handlinga</title>
+        <para>For å angre den siste handlinga i køen vel du <menuchoice><guimenu>Endra</guimenu><guimenuitem>Angra den siste handlinga</guimenuitem></menuchoice>. Programmet fjernar den siste handlinga frå køen i panelet <guilabel>Handlingar i kø</guilabel>. Står det ingen handlingar att i køen, lukkar programmet panelet <guilabel>Handlingar i kø</guilabel>.</para>
+      </sect3>
+
+<!-- ============= To Clear All Operations =========================== -->
+      <sect3 id="gparted-clear-all-operations">
+        <title>Fjern alle handlingane</title>
+        <para>For å fjerne alle handlingane i køen vel du <menuchoice><guimenu>Endra</guimenu><guimenuitem>Fjern alle handlingane</guimenuitem></menuchoice>. Programmet fjernar alle handlingane frå køen og lukkar panelet <guilabel>Handlingar i kø</guilabel>.</para>
+      </sect3>
+
+<!-- ============= To Apply All Operations =========================== -->
+      <sect3 id="gparted-apply-all-operations">
+        <title>Utfør alle handlingane</title>
+        <para>For å utføre alle handlingane: <orderedlist>
+            <listitem>
+              <para>Vel <menuchoice><guimenu>Endra</guimenu><guimenuitem>Gjer alle handlingane</guimenuitem></menuchoice>. Programmet viser vindauget <guilabel>Gjer handlingane på eininga</guilabel>.</para>
+              <caution>
+                <para>Endringar i partisjonar kan føre til TAP av DATA. Du vert råda til å ta sikkerheitskopi av dataa dine før du utfører partisjonshandlingane.</para>
+              </caution>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Bruk</guibutton>. Programmet viser vindauget <guilabel>Utfører handlingane i køen</guilabel> og utfører handlingane i den rekkjefølgja du laga dei. Programmet viser ei statusoppdatering når kvar handling er fullført. <itemizedlist>
+                  <listitem>
+                    <para>For å sjå meir informasjon klikkar du på <guibutton>Detaljar</guibutton>. Programmet viser fleire detaljar om handlingane.</para>
+                    <para>For å sjå meir informasjon om stega i kvar handling klikkar du på pilknappen ved kvart steg.</para>
+                  </listitem>
+                  <listitem>
+                    <para>For å stoppe handlingane medan dei køyrer, klikkar du på <guibutton>Avbryt</guibutton>. Programmet viser knappen <guibutton>Tving avbryt (5)</guibutton> utan at han kan brukast, og tel ned i 5 sekund.</para>
+                    <note>
+                      <para><guibutton>Avbryt</guibutton> ber programmet stoppe eller rulle tilbake handlingar etter behov for å ta vare på dataa.</para>
+                    </note>
+                    <para>Har handlingane ikkje stoppa etter 5 sekund, kan du bruke knappen <guibutton>Tving avbryt</guibutton>.</para>
+                    <para>For å tvinge handlingane til å stoppe klikkar du på <guibutton>Tving avbryt</guibutton>. Programmet viser eit åtvaringsvindauge.</para>
+                    <para>Klikk på <guibutton>Hald fram med handlinga</guibutton> for å la tilbakerullinga fullførast, eller klikk på <guibutton>Avbryt handlinga</guibutton> for å avbryte tilbakerullinga.</para>
+                    <warning>
+                      <para><guibutton>Avbryt handlinga</guibutton> stoppar den trygge tilbakerullinga og kan føre til ALVORLEG skade på filsystemet og tap av data. Du vert råda til å klikke på <guibutton>Hald fram med handlinga</guibutton> så tilbakerullinga vert fullført.</para>
+                    </warning>
+                    <para>Når programmet er ferdig med handlingane, viser det knappane <guibutton>Lagra detaljane</guibutton> og <guibutton>Lukk</guibutton>.</para>
+                  </listitem>
+                </itemizedlist></para>
+            </listitem>
+            <listitem>
+              <para>Vil du lagre detaljane frå utføringa av alle handlingane, klikkar du på <guibutton>Lagra detaljane</guibutton>. Programmet viser vindauget <guilabel>Lagra detaljane</guilabel>. <orderedlist numeration="loweralpha">
+                  <listitem>
+                    <para>Vil du endre standard filnamn, skriv du eit filnamn i tekstfeltet <guilabel>Namn</guilabel>.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Vil du lagre fila i ei anna mappe enn /root, klikkar du på <guibutton>Bla etter andre mapper</guibutton>. Programmet viser ein filvelar.</para>
+                    <para>Bruk filvelaren til å velje ei mappe.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Klikk på <guibutton>Lagre</guibutton> for å lagre fila. Programmet lagrar fila med detaljane.</para>
+                  </listitem>
+                </orderedlist></para>
+              <caution>
+                <para>Brukar du <application>darted</application> frå ein Live-CD, ligg rotfilsystemet i RAM-minnet. Alle filer som vert lagra i rotfilsystemet på Live-CD-en, går tapt når du slår av datamaskina.</para>
+                <para>Har du lagra detaljane frå darted i rotfilsystemet på Live-CD-en, må du kopiere fila til eit meir varig lagringsmedium, til dømes ein harddisk eller ein USB-minnepinne.</para>
+              </caution>
+            </listitem>
+            <listitem>
+              <para>Klikk på <guibutton>Lukk</guibutton>. Programmet lukkar vindauget <guilabel>Utfører handlingane i køen</guilabel>, leitar gjennom alle diskeiningane på nytt og oppdaterer partisjonsinndelinga i vindauget i <application>darted</application>.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= End of Working with the Operation Queue =========== -->
+    </sect2>
+
+  </sect1>
+
+<!-- ============= Acquiring Darted on Live CD ====================== -->
+  <sect1 id="gparted-acquire-livecd">
+    <title>Skaff Darted på Live-CD</title>
+    <para>Ein Live-CD er ein CD med eit operativsystem som kan startast. Med ein Live-CD kan du starte datamaskina frå CD-en.</para>
+    <para>Å bruke <application>darted</application> frå ein Live-CD har desse fordelane: <itemizedlist>
+        <listitem>
+          <para>Du kan endre alle partisjonane dine, fordi dei ikkje er monterte.</para>
+        </listitem>
+        <listitem>
+          <para>Du kan endre partisjonar på datamaskiner som ikkje har noko operativsystem som kan startast.</para>
+        </listitem>
+      </itemizedlist></para>
+    <para>Programmet <application>darted</application> finst på mange Live-CD-distribusjonar.</para>
+    <para>Du kan laste ned eit Live-CD-bilete med <application>darted</application> frå desse nettstadene: <itemizedlist>
+        <listitem>
+          <para>Darted Live CD <ulink type="http" url="https://gparted.org/livecd.php"/></para>
+        </listitem>
+        <listitem>
+          <para>SystemRescue (òg kjend som SystemRescueCD) <ulink type="http" url="https://www.system-rescue.org"/></para>
+        </listitem>
+      </itemizedlist></para>
+    <tip>
+      <para>Biletet av Darted Live-CD kan skrivast til ein USB-minnepinne.</para>
+      <para>Kan datamaskina di starte frå Universal Serial Bus (USB), vil du kanskje heller starte og bruke <application>darted</application> frå ein USB-minnepinne.</para>
+    </tip>
+    <tip>
+      <para>For å unngå å kaste bort ein tom CD når du brenn ei biletfil, kan du følgje desse tipsa:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Sjå til at kontrollsummen for den nedlasta fila er den same som kontrollsummen på nedlastingssida.</para>
+        </listitem>
+        <listitem>
+          <para>Sjå til at du brenn .iso-fila som eit bilete på den tomme CD-en. Brenn du .iso-fila som data, vil ikkje datamaskina kunne starte frå CD-en.</para>
+        </listitem>
+      </itemizedlist>
+    </tip>
+  </sect1>
+
+<!-- ============= Fixing Operating System Boot Problems ============= -->
+  <sect1 id="gparted-fix-operating-system-boot-problems">
+    <title>Rett oppstartsproblem i operativsystemet</title>
+    <para>Det kan hende datamaskina ikkje får starta eit operativsystem når du gjer ei av desse handlingane: <itemizedlist>
+        <listitem>
+          <para>Slett ein partisjon.</para>
+        </listitem>
+        <listitem>
+          <para>Flytt ein partisjon.</para>
+        </listitem>
+        <listitem>
+          <para>Installer eit anna operativsystem og skriv over Master Boot Record (MBR).</para>
+        </listitem>
+      </itemizedlist></para>
+    <para>Heldigvis kan problem med oppstarten ofte rettast.</para>
+    <para>Brukar datamaskina di oppstartslastaren GRUB, sjå <xref linkend="gparted-fix-grub-boot-problem"/> for å få oppstarten til å verke att.</para>
+    <para lang="en">
+    If your computer does not use GRUB then you are advised to consult
+    documentation for your boot loader to learn how to fix the
+    problem.
+    You might consult the
+    <ulink type="http" url="https://gparted.org/faq.php">Darted FAQ</ulink>,
+    or the
+    <ulink type="http" url="https://gparted.org/forum.php">Darted forum</ulink>.
+    You might also search the Internet to learn how other people have
+    solved similar problems.
+    </para>
+
+<!-- ============= Fixing GRUB Boot Problem ========================== -->
+    <sect2 id="gparted-fix-grub-boot-problem">
+      <title>Rett oppstartsproblem med GRUB</title>
+      <para>Grand Unified Boot loader (GRUB) vert brukt av mange GNU/Linux-distribusjonar. For å rette oppstartsproblem med GRUB byrjar du med å finne ut kva hovudversjon av GRUB som vart brukt.</para>
+      <para>Det finst to hovudversjonar av GRUB: <itemizedlist>
+          <listitem>
+            <para>GRUB, òg kjend som GRUB 2, omfattar versjon 1.98 og nyare. GRUB 2 verkar med både GUID-partisjonstabellar (GPT) og msdos-partisjonstabellar.</para>
+          </listitem>
+          <listitem>
+            <para>GRUB Legacy, tradisjonelt kalla GRUB, omfattar versjon 0.9x og eldre. GRUB Legacy verkar berre med msdos-partisjonstabellar.</para>
+          </listitem>
+        </itemizedlist></para>
+      <para>GRUB 2 er standard oppstartslastar i desse GNU/Linux-distribusjonane: <itemizedlist>
+          <listitem>
+            <para>CentOS 7 og nyare</para>
+          </listitem>
+          <listitem>
+            <para>Debian 6 (Squeeze) og nyare</para>
+          </listitem>
+          <listitem>
+            <para>Fedora 16 (Verne) og nyare</para>
+          </listitem>
+          <listitem>
+            <para>openSUSE 12.2 og nyare</para>
+          </listitem>
+          <listitem>
+            <para>Ubuntu 9.10 (Karmic Koala) og nyare</para>
+          </listitem>
+        </itemizedlist></para>
+      <para>Viss du er usikker på om datamaskina di brukar GRUB 2 eller GRUB Legacy, kan du prøve å søkje etter svaret på Internett.</para>
+
+<!-- ============= To Restore GRUB 2 ================================= -->
+      <sect3 id="gparted-restore-grub-2">
+        <title>Gjenopprett oppstartslastaren GRUB 2</title>
+        <para>Følg desse stega for å gjenopprette oppstartslastaren GRUB 2: <orderedlist>
+            <listitem>
+              <para>Start frå eit Live-medium, til dømes Darted Live eller eit bilete av GNU/Linux-distribusjonen din. Opne eit terminalvindauge.</para>
+            </listitem>
+            <listitem>
+              <para>Finn ut kva partisjon som har /-filsystemet til GNU/Linux-distribusjonen din.</para>
+              <para>Bruk Darted til å liste opp partisjonane på diskeininga. Sjå etter ein partisjon som har /-filsystemet til GNU/Linux. Denne Linux-partisjonen brukar truleg eit filsystem som ext2, ext3, ext4 eller btrfs.</para>
+              <note>
+                <para>Ligg /-partisjonen på LVM, må Logical Volume Manager vere aktiv. LVM kan startast med kommandoen: <screen><prompt># </prompt><command>vgchange</command> -a y</screen></para>
+                <para>Med LVM svarar eit logisk volum til ein diskpartisjon. Logiske volum kan listast opp med kommandoen: <screen><prompt># </prompt><command>lvscan</command></screen></para>
+              </note>
+              <note>
+                <para>Ligg /-partisjonen på RAID, må RAID-en vere aktiv. Programvare-RAID i Linux kan startast med kommandoen: <screen><prompt># </prompt><command>mdadm</command> --assemble --scan</screen></para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Lag ei mappe til monteringspunkt ved å skrive (som root): <screen><prompt># </prompt><command>mkdir</command> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>Monter /-partisjonen på monteringspunktet. Seg at /-filsystemet ligg i partisjonen /dev/sda5. Skriv (som root): <screen><prompt># </prompt><command>mount</command> <replaceable>/dev/sda5</replaceable> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>Har du ein eigen /boot-partisjon, til dømes på /dev/sda3, trengst eit ekstra steg. Monter /boot-partisjonen på /tmp/mydir/boot ved å skrive (som root): <screen><prompt># </prompt><command>mount</command> <replaceable>/dev/sda3</replaceable> /tmp/mydir/boot</screen></para>
+              <note>
+                <para>Veit du ikkje om du har ein eigen /boot-partisjon, har du truleg ikkje det og kan hoppe over dette steget.</para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Førebu byte av rotmiljø ved å skrive (som root): <screen><prompt># </prompt><command>mount</command> --bind /dev /tmp/mydir/dev</screen> <screen><prompt># </prompt><command>mount</command> --bind /proc /tmp/mydir/proc</screen> <screen><prompt># </prompt><command>mount</command> --bind /sys /tmp/mydir/sys</screen></para>
+            </listitem>
+            <listitem>
+              <para>Byt rotmiljø ved å skrive (som root): <screen><prompt># </prompt><command>chroot</command> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>Installer GRUB 2 på nytt på oppstartseininga. Merk at det er namnet på eininga og ikkje på partisjonen som vert brukt. Er /-partisjonen til dømes /dev/sda5, er eininga /dev/sda.</para>
+              <para>For Debian, Ubuntu og GNU/Linux-distribusjonar som byggjer på dei, skriv du kommandoen (som root): <screen><prompt># </prompt><command>grub-install</command> <replaceable>/dev/sda</replaceable></screen></para>
+              <para>For CentOS, Fedora, openSUSE og GNU/Linux-distribusjonar som byggjer på dei, skriv du kommandoen (som root): <screen><prompt># </prompt><command>grub2-install</command> <replaceable>/dev/sda</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para>Gå ut av chroot-miljøet ved å skrive (som root): <screen><prompt># </prompt><command>exit</command></screen></para>
+            </listitem>
+            <listitem>
+              <para>Start datamaskina på nytt.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Restore GRUB Legacy ============================ -->
+      <sect3 id="gparted-restore-grub-legacy">
+        <title>Gjenopprett oppstartslastaren GRUB Legacy</title>
+        <para>Følg desse stega for å gjenopprette oppstartslastaren GRUB Legacy: <orderedlist>
+            <listitem>
+              <para>Start frå eit Live-medium, til dømes eit bilete av GNU/Linux-distribusjonen din. Opne eit terminalvindauge.</para>
+              <note>
+                <para>Live-mediet må innehalde oppstartslastaren GRUB Legacy. Brukar GNU/Linux-distribusjonen din GRUB Legacy, har Live-mediet til distribusjonen òg GRUB Legacy.</para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Start programmet <application>grub</application> frå kommandolinja (som root). <screen><prompt># </prompt><command>grub</command></screen></para>
+            </listitem>
+            <listitem>
+              <para>Finn ut kvar stage1 for <application>grub</application> ligg, med ein av desse kommandoane:</para>
+              <para>Ligg /boot-mappa i /-partisjonen, brukar du kommandoen: <screen><prompt>grub&gt; </prompt><command>find</command> /boot/grub/stage1</screen> Ligg /boot-mappa i ein annan partisjon enn /-partisjonen, brukar du kommandoen: <screen><prompt>grub&gt; </prompt><command>find</command> /grub/stage1</screen></para>
+              <para>Utdataa frå kommandoen <command>find</command> kan sjå slik ut: <screen><computeroutput> <replaceable>(hd0,0)</replaceable></computeroutput></screen> Står det meir enn éi linje i utdataa, må du avgjere kva eining du skal bruke for <application>grub</application>.</para>
+            </listitem>
+            <listitem>
+              <para>Set rot-eininga for <application>grub</application> ved å oppgje eininga som kommandoen <command>find</command> gav. Det skal vere partisjonen med boot-mappa. <screen><prompt>grub&gt; </prompt>root <replaceable>(hd0,0)</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para>Installer oppstartslastaren <application>grub</application> på nytt i Master Boot Record (MBR) med: <screen><prompt>grub&gt; </prompt>setup <replaceable>(hd0)</replaceable></screen></para>
+              <para>Vil du installere oppstartslastaren <application>grub</application> i oppstartssektoren til ein partisjon, oppgjev du i staden ein partisjon med: <screen><prompt>grub&gt; </prompt>setup <replaceable>(hd0,0)</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para>Avslutt <application>grub</application>. <screen><prompt>grub&gt; </prompt>quit</screen></para>
+            </listitem>
+            <listitem>
+              <para>Start datamaskina på nytt.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+    </sect2>
+
+<!-- ============= End of Fixing Operating System Boot Problems ====== -->
+  </sect1>
+
+<!-- ============= Recovering Partition Tables ======================= -->
+  <sect1 id="gparted-recover-partition-table">
+    <title>Gjenopprett partisjonstabellar</title>
+    <para>Har du skrive over partisjonstabellen ved eit uhell, kan det hende du får han att.</para>
+    <para>Programmet <application>testdisk</application> er laga for å hjelpe deg å få att tapte partisjonar. For meir informasjon om <application>testdisk</application>, sjå <ulink type="http" url="https://www.cgsecurity.org/wiki/TestDisk"/>.</para>
+    <para>Finst det ingen partisjonar, har du andre måtar å prøve å redde dataa dine på. Programmet <application>photorec</application> er laga for å hjelpe deg å få att mange ulike typar tapte filer. For meir informasjon om <application>photorec</application>, sjå <ulink type="http" url="https://www.cgsecurity.org/wiki/PhotoRec"/>.</para>
+    <para>Både <application>testdisk</application> og <application>photorec</application> er med på alle Live-CD-ane som er lista opp i <xref linkend="gparted-acquire-livecd"/>.</para>
+  </sect1>
+
+</article>

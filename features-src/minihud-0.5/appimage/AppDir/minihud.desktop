@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=minihud
+Comment=FPS, GPU and CPU inside Vulkan games
+Exec=minihud
+Icon=minihud
+Categories=Utility;
+Terminal=false

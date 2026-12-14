@@ -147,3 +147,9 @@ if grep -q 'root=live:' /proc/cmdline && [ "$(cat /sys/class/dmi/id/product_seri
 S
 sh -n "$r/etc/rc.local"
 [ ! -e "$r/etc/runit/runsvdir/default/sshd" ] && [ ! -L "$r/etc/runit/runsvdir/default/sshd" ]
+# Roadmap: fonts listed in fonts-removed.txt (one fc-scan family string per line) are not shipped; stale caches go with them.
+find "$r/usr/share/fonts" -type f -print0 | xargs -0 fc-scan --format '%{file}\t%{family}\n' | while IFS="$(printf '\t')" read -r f fam; do
+	grep -qxF -- "$fam" "$r/usr/share/lesbin/fonts-removed.txt" && rm -f -- "$f"
+done
+rm -f "$r"/var/cache/fontconfig/*
+! find "$r/usr/share/fonts" -type f -print0 | xargs -0 fc-scan --format '%{family}\n' | grep -qxFf "$r/usr/share/lesbin/fonts-removed.txt"
