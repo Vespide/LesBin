@@ -148,8 +148,10 @@ S
 sh -n "$r/etc/rc.local"
 [ ! -e "$r/etc/runit/runsvdir/default/sshd" ] && [ ! -L "$r/etc/runit/runsvdir/default/sshd" ]
 # Roadmap: fonts listed in fonts-removed.txt (one fc-scan family string per line) are not shipped; stale caches go with them.
+# The packages stay installed: /etc/xbps.d/90-lesbin-fonts.conf (noextract) keeps xbps-pkgdb clean and stops updates from restoring the files.
 find "$r/usr/share/fonts" -type f -print0 | xargs -0 fc-scan --format '%{file}\t%{family}\n' | while IFS="$(printf '\t')" read -r f fam; do
 	grep -qxF -- "$fam" "$r/usr/share/lesbin/fonts-removed.txt" && rm -f -- "$f"
 done
 rm -f "$r"/var/cache/fontconfig/*
 ! find "$r/usr/share/fonts" -type f -print0 | xargs -0 fc-scan --format '%{family}\n' | grep -qxFf "$r/usr/share/lesbin/fonts-removed.txt"
+xbps-pkgdb -r "$r" -C "$r/etc/xbps.d" cantarell-fonts dejavu-fonts-ttf gsfonts liberation-fonts-ttf
