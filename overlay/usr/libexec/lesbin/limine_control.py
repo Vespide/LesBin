@@ -131,9 +131,12 @@ def restore():
     baseline = BACKUP.read_text()
     # Restore the global settings and keep the entries generated since the backup.
     old_head = baseline.splitlines(keepends=True)
-    head = old_head[:next(i for i, line in enumerate(old_head) if line.startswith('/'))]
     current = path.read_text().splitlines(keepends=True)
-    tail = current[next(i for i, line in enumerate(current) if line.startswith('/')):]
+    first = lambda lines: next((i for i, line in enumerate(lines) if line.startswith('/')), None)
+    if first(old_head) is None or first(current) is None:
+        raise Error('Limine backup or configuration has no boot entry.')
+    head = old_head[:first(old_head)]
+    tail = current[first(current):]
     result = ''.join(head + tail)
     render(result, {})
     atomic(path, result.encode())

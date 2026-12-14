@@ -1,0 +1,9 @@
+# Build artefacts that must not be published.
+
+# claude-code.tar.xz repackages a proprietary Claude Code binary. It is built
+# locally with claude-src/pack.sh and kept out of git and out of the LFS store,
+# so a fresh clone has to build it or copy it from a host that already has it.
+claude-src/claude-code.tar.xz
+
+__pycache__/
+*.pyc

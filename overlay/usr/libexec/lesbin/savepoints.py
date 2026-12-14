@@ -86,6 +86,12 @@ def check_space(path, minimum):
         raise Error('Not enough free space for the savepoint.')
 
 
+def system_size(target):
+    result = output('/usr/bin/du', '-sxB1', *[f'--exclude={e[:-4]}' for e in EXCLUDED], target,
+                    check=False, timeout=900)
+    return int(result.stdout.split()[0])
+
+
 def guard_mounts(target):
     result = output('/usr/bin/findmnt', '-J', '-R', '-M', target, '-o', 'TARGET,UUID', check=False)
     if result.returncode:
@@ -112,7 +118,7 @@ def create(label, target=Path('/')):
         raise Error('No kernel in /boot.')
     pkg_hash = file_hash(package_db(target))
     POINTS.mkdir(mode=0o700, exist_ok=True)
-    check_space(POINTS, 512 * 1024**2)
+    check_space(POINTS, int(system_size(target) * 1.2) + 512 * 1024**2 if fs == 'ext4' else 512 * 1024**2)
     if fs == 'btrfs' and mount(POINTS).get('uuid') != root_uuid:
         raise Error('Snapshots must live on the same Btrfs volume as the root.')
     now = datetime.now(timezone.utc)

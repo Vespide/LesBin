@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -20,9 +21,9 @@ class Error(Exception):
     pass
 
 
-def output(program, *args, check=True):
+def output(program, *args, check=True, timeout=90):
     return subprocess.run([program, *map(str, args)], env=ENV, text=True, capture_output=True,
-                          check=check, timeout=90)
+                          check=check, timeout=timeout)
 
 
 def event(message):
@@ -33,10 +34,16 @@ def perform(program, *args):
     event(' '.join([program, *map(str, args)]))
     process = subprocess.Popen([program, *map(str, args)], env=ENV, text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    with process.stdout:
-        for line in process.stdout:
-            event(line.rstrip())
-    if (code := process.wait()) != 0:
+    watchdog = threading.Timer(3600, process.kill)  # a stuck xbps/rsync must not hold the lock forever
+    watchdog.start()
+    try:
+        with process.stdout:
+            for line in process.stdout:
+                event(line.rstrip())
+        code = process.wait()
+    finally:
+        watchdog.cancel()
+    if code != 0:
         raise Error(f'{Path(program).name} : code {code}')
 
 

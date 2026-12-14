@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Update Manager
+Name[fr]=Gestionnaire de mises à jour
+Comment=Update LesBin, Waterfox, Conky Manager and .deb applications
+Comment[fr]=Mettre à jour LesBin, Waterfox, Conky Manager et les applications .deb
+Exec=cinnamon-settings lesbin_updates
+Icon=software-update-available
+Terminal=false
+Categories=System;
+Keywords=update;upgrade;xbps;mise à jour;

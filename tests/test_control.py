@@ -14,11 +14,14 @@ REPO = Path(__file__).resolve().parents[1]
 HELPERS = REPO/'overlay/usr/libexec/lesbin'
 sys.path.insert(0, str(HELPERS))
 import common
+import debs
 import dispatch
+import extras
 import gaming
 import limine_control as limine
 import savepoints
 import system
+import updates
 
 CONFIG = '''timeout: 5
 interface_branding: LesBin 0.15
@@ -118,6 +121,35 @@ class PermissionsTests(unittest.TestCase):
         with patch.object(system, 'graphics', return_value=[{'fabricant':'nvidia','pilote':'nvidia'}]):
             with self.assertRaises(common.Error):
                 system.driver_plan('remove','nvidia')
+
+    def test_nvidia_install_from_nouveau_and_full_removal(self):
+        gpu = [{'fabricant': 'nvidia', 'pilote': 'nouveau'}]
+        with patch.object(system, 'graphics', return_value=gpu), patch.object(system, 'installed', return_value=''), \
+                patch.object(system, 'available', return_value='x'), patch.object(system, 'bootable', return_value=['6.18.1_1', '6.12.1_1']):
+            command, packages = system.driver_plan('install', 'nvidia')
+        self.assertEqual(command, system.XBPS_INSTALL)
+        self.assertIn('nvidia580', packages)
+        gpu = [{'fabricant': 'nvidia', 'pilote': None}]
+        with patch.object(system, 'graphics', return_value=gpu), patch.object(system, 'installed', side_effect=lambda p: p):
+            command, packages = system.driver_plan('remove', 'nvidia')
+        self.assertIn('nvidia580-dkms', packages)
+
+    def test_savepoint_space_scales_with_system(self):
+        with tempfile.TemporaryDirectory() as work:
+            (Path(work)/'big').write_bytes(b'x' * 4096)
+            self.assertGreaterEqual(savepoints.system_size(Path(work)), 4096)
+        with patch.object(savepoints.shutil, 'disk_usage', return_value=type('U', (), {'free': 10})()), \
+                self.assertRaises(common.Error):
+            savepoints.check_space(Path('/'), 11)
+
+    def test_limine_restore_without_entries_is_an_error(self):
+        with tempfile.TemporaryDirectory() as work:
+            conf, backup = Path(work)/'limine.conf', Path(work)/'backup'
+            conf.write_text('timeout: 5\n')
+            backup.write_text('timeout: 9\n')
+            with patch.object(limine, 'config_path', return_value=conf), \
+                    patch.object(limine, 'BACKUP', backup), self.assertRaises(common.Error):
+                limine.restore()
 
     def test_dry_run_and_savepoint_precede_xbps(self):
         events = []
@@ -232,3 +264,115 @@ class GamingTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class UpdatesTests(unittest.TestCase):
+    ROWS = [{'nom': 'linux6.18', 'catégorie': 'kernel'}, {'nom': 'xbps', 'catégorie': 'xbps'}]
+
+    def test_classification_and_parsing(self):
+        for name, expected in (('xbps', 'xbps'), ('linux6.18', 'kernel'), ('linux6.18-headers', 'kernel'),
+                               ('linux-firmware', 'system'), ('nvidia580-dkms', 'driver'), ('mesa-dri', 'driver')):
+            self.assertEqual(updates.category(name), expected)
+        plan = 'sqlite-3.55.0_1 update x86_64 https://r/current 3834739 1317775\n' \
+               'newdep-1.0_1 install x86_64 https://r/current 10 5\nnoise line\n'
+        installed = ' '.join(['ii', 'sqlite-3.54.0_1', 'desc'])
+        results = [type('R', (), {'returncode': 0, 'stdout': plan, 'stderr': ''})(),
+                   type('R', (), {'returncode': 0, 'stdout': installed, 'stderr': ''})()]
+        with patch.object(updates, 'output', side_effect=results):
+            rows = updates.pending()
+        self.assertEqual([(r['nom'], r['ancienne'], r['version']) for r in rows],
+                         [('sqlite', '3.54.0_1', '3.55.0_1'), ('newdep', '', '1.0_1')])
+
+    def test_xbps_updates_first_with_one_savepoint(self):
+        events = []
+        with patch.object(updates, 'pending', return_value=self.ROWS), \
+                patch.object(system, 'preview', side_effect=lambda *a: events.append(('plan', a)) or 'x'), \
+                patch.object(savepoints, 'create', side_effect=lambda *a: events.append('savepoint')), \
+                patch.object(system, 'perform', side_effect=lambda *a: events.append(a)), \
+                patch.object(system, 'bootable', return_value=['6.18.1_1']), \
+                patch.object(system, 'installed', return_value=''), \
+                patch.object(updates, 'reboot_needed', return_value=False), \
+                patch.object(updates, 'Path') as path:
+            path.return_value.read_text.return_value = 'VARIANT_ID=lesbin'
+            updates.apply()
+        self.assertEqual(events.count('savepoint'), 1)
+        self.assertEqual([e for e in events if isinstance(e, tuple) and e[0] != 'plan'],
+                         [(system.XBPS_INSTALL, '-y', '-u', 'xbps'), (system.XBPS_INSTALL, '-y', '-u')])
+
+    def test_lost_identity_or_kernel_is_an_error(self):
+        for text, boots in (('VARIANT_ID=other', ['6.18.1_1']), ('VARIANT_ID=lesbin', [])):
+            with patch.object(updates, 'pending', return_value=self.ROWS[:1]), \
+                    patch.object(system, 'transact'), patch.object(system, 'bootable', return_value=boots), \
+                    patch.object(updates, 'Path') as path:
+                path.return_value.read_text.return_value = text
+                with self.assertRaises(common.Error):
+                    updates.apply()
+
+
+class LocalAndDebTests(unittest.TestCase):
+    def test_extras_offer_only_newer_versions(self):
+        with tempfile.TemporaryDirectory() as work:
+            state = Path(work)/'extras.json'
+            with patch.object(extras, 'STATE_FILE', state), patch.object(extras, 'installed_version', return_value='6.7.9_1'), \
+                    patch.object(extras, 'fetch_json', side_effect=[{'tag_name': '6.7.10'}, [{'sha': 'e718518' + '0' * 33, 'commit': {'committer': {'date': '2025-07-16T21:24:41Z'}}}]]):
+                self.assertEqual(extras.check(), [{'nom': 'waterfox', 'version': '6.7.10', 'action': 'update'}])
+                self.assertEqual(extras.load()[0]['ancienne'], '6.7.9_1')
+            with patch.object(extras, 'STATE_FILE', state), patch.object(extras, 'installed_version', return_value='6.7.10_1'):
+                self.assertEqual(extras.load(), [])
+
+    def test_extras_refuse_a_bad_version_before_any_download(self):
+        with patch.object(extras.urllib.request, 'urlopen') as opener:
+            with self.assertRaises(common.Error):
+                extras.waterfox('6.7/../x', True)
+            opener.assert_not_called()
+
+    def test_deb_upgradable_parsing(self):
+        out = 'Listing...\ncurl/noble-updates 8.5.0-2ubuntu10.7 amd64 [upgradable from: 8.5.0-2ubuntu10.6]\n'
+        with patch.object(debs, 'run', return_value=type('R', (), {'returncode': 0, 'stdout': out})()):
+            rows = debs.check()['mises_à_jour']
+        self.assertEqual([(r['nom'], r['ancienne'], r['version']) for r in rows],
+                         [('curl', '8.5.0-2ubuntu10.6', '8.5.0-2ubuntu10.7')])
+
+    def test_only_one_savepoint_when_local_follows_xbps(self):
+        local = [{'nom': 'waterfox', 'version': '6.7.10', 'action': 'update', 'catégorie': 'local'}]
+        calls = []
+        with patch.object(updates, 'pending', return_value=[{'nom': 'sqlite', 'catégorie': 'system'}]), \
+                patch.object(updates.extras, 'load', return_value=local), \
+                patch.object(updates.extras, 'update', side_effect=lambda row, saved: calls.append(saved)), \
+                patch.object(system, 'transact'), patch.object(system, 'bootable', return_value=['6.18.1_1']), \
+                patch.object(system, 'installed', return_value=''), patch.object(updates, 'reboot_needed', return_value=False), \
+                patch.object(updates, 'Path') as path:
+            path.return_value.read_text.return_value = 'VARIANT_ID=lesbin'
+            updates.apply()
+        self.assertEqual(calls, [True])
+
+
+class ConkyUpdateTests(unittest.TestCase):
+    HEAD = [{'sha': 'abcdef1' + '0' * 33, 'commit': {'committer': {'date': '2026-01-02T10:00:00Z'}}}]
+
+    def test_new_commit_is_offered_with_a_dated_version_then_cleared(self):
+        with tempfile.TemporaryDirectory() as work:
+            state, built = Path(work)/'extras.json', Path(work)/'installed.json'
+            with patch.object(extras, 'STATE_FILE', state), patch.object(extras, 'INSTALLED', built), \
+                    patch.object(extras, 'installed_version', side_effect=lambda n: '2.7_1' if n == 'conky-manager2' else ''), \
+                    patch.object(extras, 'fetch_json', return_value=self.HEAD):
+                row = extras.check()[0]
+                self.assertEqual((row['nom'], row['version'], row['action']), ('conky-manager2', '2.7.20260102', 'update'))
+                self.assertEqual(len(extras.load()), 1)
+                built.write_text('{"conky-manager2": "abcdef1"}')
+                self.assertEqual(extras.load(), [])
+
+    def test_bad_commit_refused_before_any_download(self):
+        with patch.object(extras.urllib.request, 'urlopen') as opener, patch.object(extras, 'output'):
+            with self.assertRaises(common.Error):
+                extras.conky({'commit': '../x', 'version': '2.7.20260102'}, True)
+            opener.assert_not_called()
+
+    def test_build_tools_are_installed_once_with_a_savepoint(self):
+        events = []
+        with patch.object(system, 'installed', side_effect=lambda p: '' if p == 'vala' else p), \
+                patch.object(system, 'available', return_value='x'), \
+                patch.object(system, 'preview'), patch.object(savepoints, 'create', side_effect=lambda *a: events.append('sp')), \
+                patch.object(system, 'perform', side_effect=lambda *a: events.append(a)):
+            self.assertTrue(extras.install_missing(extras.BUILD_DEPS, False))
+        self.assertEqual(events, ['sp', (system.XBPS_INSTALL, '-y', 'vala')])
