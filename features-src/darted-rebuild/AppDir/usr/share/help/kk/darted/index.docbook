@@ -1,0 +1,1371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+<!ENTITY appversion "1.6.0">
+<!ENTITY manrevision "1.13">
+<!ENTITY date "September 2023">
+<!ENTITY app "darted">
+<!ENTITY appname "Darted">
+<!-- Information about the entities:
+       Use the appversion entity to specify the version of the application.
+       Use the manrevision entity to specify the revision number of this manual.
+       Use the date entity to specify the release date of this manual.
+       Use the app entity to specify the command name of the application.
+       Use the appname entity to specify the formal name of the application.
+  -->]>
+<!-- Remember to update the revision history -->
+<!--
+      To generate a single html file of this document, use the command:
+        xmlto html-nochunks index.docbook
+
+      To test this document in a viewer, use the command:
+        yelp file:/full-path-to-index.docbook
+ -->
+<!-- ============= Document Header =================================== -->
+<?db.chunk.max_depth 4?>
+<article id="index" lang="kk">
+<!-- Please do not change the id. -->
+<!-- For translations, change lang to appropriate code -->
+  <articleinfo>
+    <title>Darted пайдаланушы нұсқаулығы</title>
+    <publisher>
+      <publishername>Darted жобасы</publishername>
+    </publisher>
+
+    <abstract role="description">
+      <para>Darted — бұл диск бөлімдерін жасауға, қайта ұйымдастыруға және өшіруге арналған GNOME бөлімдер редакторы. Darted бөлімдердің мазмұнын сақтай отырып, бөлім құрылымын өзгертуге мүмкіндік береді.</para>
+    </abstract>
+
+    <copyright><year>2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017</year> <holder>Curtis Gedak</holder></copyright>
+    <copyright><year>2014, 2015, 2017, 2018, 2023</year> <holder>Mike Fleetwood</holder></copyright>
+
+<!-- translators: uncomment this:
+    <copyright>
+      <year>2009</year>
+      <holder>ME-THE-TRANSLATOR (Latin translation)</holder>
+    </copyright>
+-->
+
+    <legalnotice>
+      <para>Бұл құжатты Еркін бағдарламалық қамтама қоры (Free Software Foundation) жариялаған GNU еркін құжаттама лицензиясының (Version 1.2 немесе одан кейінгі кез келген нұсқасы) шарттарына сәйкес көшіруге, таратуға және/немесе өзгертуге рұқсат беріледі. Тұрақты бөлімдерсіз, мұқабаның алдыңғы мәтінсіз және мұқабаның артқы мәтінсіз. GFDL лицензиясының көшірмесін осы <ulink type="help" url="help:fdl">сілтемеден</ulink> немесе <ulink type="http" url="https://www.fsf.org/licensing/licenses/fdl.html"/> адресінен немесе осы нұсқаулықпен бірге таратылатын COPYING-DOCS файлынан таба аласыз.</para>
+    </legalnotice>
+
+    <authorgroup>
+      <author role="maintainer"><firstname>Curtis</firstname> <surname>Gedak</surname> <affiliation> <orgname>Darted жобасы</orgname> <address> <email>gedakc@users.sf.net</email> </address> </affiliation></author>
+      <author role="developer"><firstname>Mike</firstname> <surname>Fleetwood</surname> <affiliation> <orgname>Darted жобасы</orgname> <address> <email>mike.fleetwood@googlemail.com</email> </address> </affiliation></author>
+
+<!-- This is appropriate place for other contributors: translators,
+     maintainers,  etc. Commented out by default.
+      <othercredit role="translator">
+        <firstname>Latin</firstname>
+        <surname>Translator 1</surname>
+        <affiliation>
+          <orgname>Latin Translation Team</orgname>
+          <address> <email>translator@gnome.org</email> </address>
+        </affiliation>
+        <contrib>Latin translation</contrib>
+      </othercredit>
+-->
+    </authorgroup>
+
+<!-- According to GNU FDL, revision history is mandatory if you are -->
+<!-- modifying/reusing someone else's document.  If not, you can omit it. -->
+    <revhistory>
+      <revision><revnumber>Darted нұсқаулығы V1.13</revnumber> <date>Қыркүйек 2023</date> <revdescription>
+          <para role="author">Mike Fleetwood</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 1.6.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.12</revnumber> <date>Мамыр 2018</date> <revdescription>
+          <para role="author">Mike Fleetwood</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.31.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.11</revnumber> <date>Қыркүйек 2017</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.29.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.10</revnumber> <date>Қаңтар 2017</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.28.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.9</revnumber> <date>Наурыз 2015</date> <revdescription>
+          <para role="author">Curtis Gedak &amp; Mike Fleetwood</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.22.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.8</revnumber> <date>Қыркүйек 2014</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.20.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.7</revnumber> <date>Ақпан 2014</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.18.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.6</revnumber> <date>Желтоқсан 2013</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.17.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.5</revnumber> <date>Қыркүйек 2013</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.16.2 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.4</revnumber> <date>Ақпан 2012</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.12.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.3</revnumber> <date>Қаңтар 2011</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.8.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.2</revnumber> <date>Маусым 2010</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.6.0 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.1</revnumber> <date>Шілде 2009</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.4.6 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V1.0</revnumber> <date>Қаңтар 2009</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.4.2 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+      <revision><revnumber>Darted нұсқаулығы V0.3.9</revnumber> <date>Қыркүйек 2008</date> <revdescription>
+          <para role="author">Curtis Gedak</para>
+          <para role="publisher">Darted жобасы</para>
+          <para role="annotations">Darted қолданбасының 0.3.9 нұсқасын сипаттайды</para>
+        </revdescription></revision>
+    </revhistory>
+
+    <releaseinfo>Бұл нұсқаулық Darted бағдарламасының 1.6.0 нұсқасын сипаттайды</releaseinfo>
+
+    <legalnotice>
+      <title>Кері байланыс</title>
+      <para><application>darted</application> қолданбасына немесе осы нұсқаулыққа қатысты қате туралы хабарлау немесе ұсыныс жасау үшін <ulink type="http" url="https://gparted.org/bugs.php"/> адресіндегі нұсқауларды орындаңыз.</para>
+<!-- Translators may also add here feedback address for translations -->
+    </legalnotice>
+
+  </articleinfo>
+
+<!-- ============= Document Body ===================================== -->
+<!-- ============= Introduction ====================================== -->
+  <sect1 id="gparted-introduction">
+    <title>Кіріспе</title>
+    <para><application>darted</application> қолданбасы — бұл диск бөлімдерін жасауға, қайта ұйымдастыруға және өшіруге арналған GNOME бөлімдер редакторы.</para>
+    <para>Диск құрылғысын бір немесе бірнеше бөлімге бөлуге болады. <application>darted</application> қолданбасы бөлім мазмұнын сақтай отырып, диск құрылғысындағы бөлімдер құрылымын өзгертуге мүмкіндік береді.</para>
+    <para><application>darted</application> көмегімен келесі тапсырмаларды орындауға болады: <itemizedlist>
+        <listitem>
+          <para>Диск құрылғысында бөлімдер кестесін жасау.</para>
+        </listitem>
+        <listitem>
+          <para>Жүктелетін (boot) және жасырын (hidden) сияқты бөлім жалаушаларын іске қосу және сөндіру.</para>
+        </listitem>
+        <listitem>
+          <para>Бөлімдермен жасау, өшіру, өлшемін өзгерту, жылжыту, тексеру, белгісін өзгерту, көшіру және кірістіру сияқты әрекеттерді орындау.</para>
+        </listitem>
+      </itemizedlist></para>
+    <caution>
+      <para>Бөлімдерді түзету ДЕРЕКТЕРДІҢ ЖОҒАЛУЫНА әкеп соғуы мүмкін.</para>
+      <para><application>darted</application> қолданбасы деректерді жоғалту қаупін азайта отырып, бөлімдерді түзетуге мүмкіндік беру үшін жасалған. Қолданба мұқият тексерілген және оны Darted жобасының командасы қолданады. Дегенмен, бағдарламалық қателер, аппараттық мәселелер немесе электр қуатының үзілуі салдарынан деректер жоғалуы мүмкін.</para>
+      <para><application>darted</application> жұмыс істеп тұрған кезде бөлімдерді <application>darted</application> қолданбасынан тыс тіркемеу немесе ажыратпау арқылы деректерді жоғалту қаупін азайтуға көмектесе аласыз.</para>
+      <para><application>darted</application> қолданбасын пайдаланбас бұрын ДЕРЕКТЕРДІҢ сақтық көшірмесін жасауға кеңес беріледі. Бұл әсіресе шифрленген деректерге қатысты, себебі кез келген сәтсіздіктен кейін барлық деректерге мүлдем қол жеткізу мүмкін болмай қалуы мүмкін. Шифрленген деректердің сақтық көшірмесін жасау және қалпына келтіру бойынша кеңестерді <ulink type="http" url="https://gitlab.com/cryptsetup/cryptsetup/wikis/FrequentlyAskedQuestions">The Cryptsetup FAQ</ulink> құжатынан қараңыз.</para>
+    </caution>
+  </sect1>
+  
+<!-- ============= Getting Started =================================== -->
+  <sect1 id="gparted-getting-started">
+    <title>Жұмысты бастау</title>
+    <para>
+    </para>
+
+<!-- ============= To Start darted ================================== -->
+    <sect2 id="gparted-to-start">
+      <title>darted қолданбасын іске қосу</title>
+      <para><application>darted</application> бағдарламасын келесі жолдармен іске қосуға болады:</para>
+      <variablelist>
+        <varlistentry>
+          <term><guimenu>Қолданбалар</guimenu> мәзірі</term>
+          <listitem>
+            <para><menuchoice><guisubmenu>Жүйелік құралдар</guisubmenu><guimenuitem>Darted бөлімдер редакторы</guimenuitem></menuchoice> таңдаңыз.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Командалық жол</term>
+          <listitem>
+            <para>Келесі команданы орындаңыз: <command>darted</command></para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Іске қосылған кезде <application>darted</application> компьютеріңізден диск құрылғыларын іздейді.</para>
+    </sect2>
+
+<!-- ============= When You Start darted ============================ -->
+    <sect2 id="gparted-when-you-start">
+
+      <title>darted терезесі</title>
+      <para><application>darted</application> іске қосылғанда келесі терезе көрсетіледі:</para>
+
+      <!-- ==== Figure ==== -->
+      <!-- Maximum image width is about 634 pixels before yelp starts
+           shrinking the image and text in order to fit it on the
+           printed page on A4 paper (width 210 mm).  A4 being slightly
+           narrower than US letter (width 8.5 inches, ~216 mm).
+      -->
+      <figure id="gparted-window">
+        <title>darted терезесі</title>
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/gparted_window.png" format="PNG"/> </imageobject> <textobject> <phrase>darted негізгі терезесін көрсетеді.</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+
+      <para><application>darted</application> терезесі келесі элементтерден тұрады:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Мәзір жолағы</term>
+          <listitem>
+            <para>Мәзір жолағындағы мәзірлерде <application>darted</application> ішінде диск құрылғыларымен және бөлімдермен жұмыс істеуге қажетті барлық командалар бар.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Саймандар панелі</term>
+          <listitem>
+            <para>Саймандар панелі мәзір жолағынан қол жеткізуге болатын командалардың бір бөлігін қамтиды.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Графикалық көрсету аймағы</term>
+          <listitem>
+            <para>Графикалық көрсету аймағы таңдалған диск құрылғысындағы бөлімдердің визуалды көрінісін қамтиды.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Мәтіндік көрсету аймағы</term>
+          <listitem>
+            <para>Мәтіндік көрсету аймағы таңдалған диск құрылғысындағы бөлімдердің мәтіндік тізімін қамтиды.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Қалып-күй жолағы</term>
+          <listitem>
+            <para>Қалып-күй жолағы <application>darted</application> қолданбасының ағымдағы әрекеті немесе кезекте тұрған операциялар саны туралы ақпаратты көрсетеді.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Құрылғы ақпараты панелі</term>
+          <listitem>
+            <para>Құрылғы ақпараты панелі таңдалған диск құрылғысы туралы мәліметтерді көрсетеді.</para>
+            <para>Бастапқыда құрылғы ақпараты панелі көрсетілмейді. Құрылғы ақпараты панелін көрсету үшін <menuchoice><guimenu>Көрініс</guimenu><guimenuitem>Құрылғы ақпараты</guimenuitem></menuchoice> таңдаңыз.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Кезектегі операциялар панелі</term>
+          <listitem>
+            <para>Кезектегі операциялар панелі кезекте тұрған бөлім операцияларының ағымдағы тізімін көрсетеді.</para>
+            <para>Әдетте, кезекте тұрған операциялар болмаса, бұл панель көрсетілмейді. Кезектегі операциялар панелін көрсету үшін <menuchoice><guimenu>Көрініс</guimenu><guimenuitem>Кезектегі операциялар</guimenuitem></menuchoice> таңдаңыз.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Көрсету аймақтарының бірінде тышқанның сол жақ батырмасын шерткенде, сіз бөлімдерді түзету әрекеттері үшін қолданылатын бөлімді таңдайсыз.</para>
+      <para>Көрсету аймақтарының бірінде тышқанның оң жақ батырмасын шерткенде, қолданба контекстік мәзірді көрсетеді. Контекстік мәзірде бөлімдерді түзетудің ең жиі қолданылатын әрекеттері бар.</para>
+
+      <para>Басқа GNOME қолданбалары сияқты, <application>darted</application> ішіндегі әрекеттерді бірнеше жолмен орындауға болады: мәзір, саймандар панелі немесе пернетақта жарлықтары арқылы.</para>
+    </sect2>
+
+<!-- ============= To Specify Devices on the Command Line ============ -->
+    <sect2 id="gparted-run-from-cmd-line">
+      <title>darted қолданбасын командалық жолдан іске қосу</title>
+      <para><application>darted</application> қолданбасын командалық жолдан іске қосып, бір немесе бірнеше диск құрылғысын көрсетуге болады.</para>
+      <para>Командалық жолдан бірнеше диск құрылғысымен жұмыс істеу үшін келесі команданы теріп, <keycap>Enter</keycap> пернесін басыңыз:</para>
+      <para>
+      <screen><prompt>$ </prompt><command>darted <replaceable>/құрылғыға-жол1 /құрылғыға-жол2</replaceable></command></screen>
+      </para>
+    </sect2>
+  </sect1>
+
+<!-- ============= Usage ============================================= -->
+<!-- ============= Viewing File System Support ======================= -->
+  <sect1 id="gparted-usage">
+    <title>Файлдық жүйелердің қолдауын қарау</title>
+      <para>Файлдық жүйелерде қолдау көрсетілетін әрекеттерді көру үшін <menuchoice><guimenu>Көрініс</guimenu><guimenuitem>Файлдық жүйелерді қолдау</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel>Файлдық жүйелерді қолдау</guilabel> сұхбат терезесін көрсетеді.</para>
+      <para>Егер сіз <application>darted</application> жұмыс істеп тұрған кезде бағдарламалық қамтаманы орнатсаңыз, кестені жаңарту үшін <guibutton>Қолдау көрсетілетін әрекеттерді қайта сканерлеу</guibutton> батырмасын шертіңіз. Қолданба кестенің көрінісін жаңартады.</para>
+      <para><guilabel>Файлдық жүйелерді қолдау</guilabel> сұхбат терезесін жабу үшін <guibutton>Жабу</guibutton> батырмасын шертіңіз.</para>
+  </sect1>
+
+<!-- ============= Working With Devices ============================== -->
+  <sect1 id="gparted-devices">
+    <title>Құрылғылармен жұмыс істеу</title>
+
+<!-- ============= To Select a Device ================================ -->
+    <sect2 id="gparted-select-device">
+      <title>Құрылғыны таңдау</title>
+      <para>Диск құрылғысын таңдау үшін <menuchoice><guimenu>Darted</guimenu><guimenuitem>Құрылғылар</guimenuitem></menuchoice> таңдап, тізімнен құрылғыны көрсетіңіз. Қолданба <application>darted</application> терезесінде құрылғы бөлімдерінің жаймасын көрсетеді.</para>
+    </sect2>
+
+<!-- ============= To View Device Information ======================== -->
+    <sect2 id="gparted-view-device-information">
+      <title>Құрылғы ақпаратын қарау</title>
+      <para>Диск құрылғысы туралы ақпаратты қарау үшін: <orderedlist>
+          <listitem>
+            <para>Диск құрылғысын таңдаңыз. <xref linkend="gparted-select-device"/> қараңыз.</para>
+          </listitem>
+          <listitem>
+            <para><menuchoice><guimenu>Көрініс</guimenu><guimenuitem>Құрылғы ақпараты</guimenuitem></menuchoice> таңдаңыз. Қолданба <application>darted</application> терезесінде бүйірлік панельді ашып, құрылғы туралы ақпаратты көрсетеді.</para>
+         </listitem>
+       </orderedlist></para>
+      <para><guilabel>Құрылғы ақпараты</guilabel> бүйірлік панелін жабу үшін <menuchoice><guimenu>Көрініс</guimenu><guimenuitem>Құрылғы ақпараты</guimenuitem></menuchoice> белгісін алып тастаңыз.</para>
+    </sect2>
+
+<!-- ============= To Refresh a Device =============================== -->
+    <sect2 id="gparted-refresh-device">
+      <title>Барлық құрылғыларды жаңарту</title>
+      <para>Барлық диск құрылғыларын жаңарту үшін <menuchoice><guimenu>Darted</guimenu><guimenuitem>Құрылғыларды жаңарту</guimenuitem></menuchoice> таңдаңыз. Қолданба барлық диск құрылғыларын қайта сканерлеп, <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+    </sect2>
+
+<!-- ============= To Create a New Partition Table =================== -->
+    <sect2 id="gparted-create-partition-table">
+      <title>Жаңа бөлімдер кестесін жасау</title>
+      <para>Диск құрылғысында жаңа бөлімдер кестесін жасау үшін: <orderedlist>
+          <listitem>
+            <para>Диск құрылғысын таңдаңыз. <xref linkend="gparted-select-device"/> қараңыз.</para>
+          </listitem>
+          <listitem>
+            <para><menuchoice><guimenu>Құрылғы</guimenu><guimenuitem>Бөлімдер кестесін жасау</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/құрылғыға-жол</replaceable> құрылғысында бөлімдер кестесін жасау</guilabel> сұхбат терезесін көрсетеді.</para>
+          </listitem>
+          <listitem>
+            <para>Қаласаңыз, тізімнен басқа бөлім кестесінің түрін таңдаңыз.</para>
+            <note>
+              <para>Өлшемі 2 Тебибайттан кіші дискілер үшін (сектор өлшемі 512 байт деп есептегенде) бастапқы бөлімдер кестесінің түрі — <guimenuitem>msdos</guimenuitem>, ал 2 Тебибайт және одан үлкен дискілер үшін — <guimenuitem>gpt</guimenuitem>.</para>
+              <para><guimenuitem>msdos</guimenuitem> бөлім кестесінің шектеулерін <xref linkend="gparted-specify-partition-type"/> бөлімінен қараңыз.</para>
+            </note>
+            <note>
+              <para>Дискіні бөлімдер кестесінсіз пайдалану үшін, дискіні толығымен қамтитын виртуалды бөлім жасау үшін <guimenuitem>loop</guimenuitem> түрін таңдаңыз. Содан кейін қалаған файлдық жүйеге пішімдеңіз.</para>
+              <para>Виртуалды бөлімді файлдық жүйемен пішімдеу үшін <xref linkend="gparted-format-partition"/> қараңыз.</para>
+            </note>
+            <caution>
+              <para>Көптеген операциялық жүйелер <guimenuitem>gpt</guimenuitem> және <guimenuitem>msdos</guimenuitem> бөлім кестелерін таниды, бірақ файлдық жүйелердің барлық түрлерін тани бермейді. Файлдық жүйені танымау дискіні бөлімдер кестесінсіз пайдалану кезінде қауіп төндіруі мүмкін дегенді білдіреді. Мысалы, файлдық жүйе танылмаса, кейбір операциялық жүйелер бөлімделмеген дискіні пішімдеуді ұсынуы мүмкін.</para>
+            </caution>
+          </listitem>
+          <listitem>
+            <para>Жаңа бөлімдер кестесін жасау үшін <guibutton>Іске асыру</guibutton> батырмасын шертіңіз. Қолданба жаңа бөлімдер кестесін диск құрылғысына жазады. Қолданба <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+          </listitem>
+        </orderedlist></para>
+      <caution>
+        <para>ЕСКЕРТУ: Бұл БҮКІЛ ДИСК ҚҰРЫЛҒЫСЫНДАҒЫ БАРЛЫҚ ДЕРЕКТЕРДІ ӨШІРЕДІ.</para>
+        <para>Егер сіз бөлімдер кестесін байқаусызда қайта жазып алсаңыз, <xref linkend="gparted-recover-partition-table"/> қараңыз.</para>
+      </caution>
+    </sect2>
+
+  </sect1>
+
+<!-- ============= Working with Partitions =========================== -->
+  <sect1 id="gparted-partitions">
+    <title>Бөлімдермен жұмыс істеу</title>
+
+<!-- ============= Basic Partition Actions =========================== -->
+    <sect2 id="gparted-basic-partition-actions">
+      <title>Негізгі бөлім әрекеттері</title>
+      <para>Бұл әрекеттер диск құрылғысындағы бөлімдерді өзгертпейді.</para>
+
+<!-- ============= To Select a Partition ============================= -->
+      <sect3 id="gparted-select-partition">
+        <title>Бөлімді таңдау</title>
+        <para>Бөлімді таңдау үшін келесілердің бірін пайдаланыңыз: <itemizedlist>
+            <listitem>
+              <para>Графикалық көрсету аймағындағы бөлімді шертіңіз.</para>
+            </listitem>
+            <listitem>
+              <para>Мәтіндік көрсету аймағындағы бөлімді шертіңіз.</para>
+            </listitem>
+          </itemizedlist></para>
+        <para>Қолданба <application>darted</application> терезесіндегі графикалық және мәтіндік көрсету аймақтарында бөлімді түспен ерекшелейді.</para>
+        <note>
+          <para>Өшіру, жылжыту, көшіру, пішімдеу, тексеру, белгісін өзгерту және жиі өлшемін өзгерту сияқты бөлім операциялары бөлімді ажыратуды талап етеді. <xref linkend="gparted-unmount-partition"/> қараңыз.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Select Unallocated Space ======================= -->
+      <sect3 id="gparted-select-unallocated">
+        <title>Бөлінбеген орынды таңдау</title>
+        <para>Бөлінбеген орынды таңдау үшін келесілердің бірін пайдаланыңыз: <itemizedlist>
+            <listitem>
+              <para>Графикалық көрсету аймағындағы <guilabel>бөлінбеген</guilabel> (unallocated) жазуын шертіңіз.</para>
+            </listitem>
+            <listitem>
+              <para>Мәтіндік көрсету аймағындағы <guilabel>бөлінбеген</guilabel> (unallocated) жазуын шертіңіз.</para>
+            </listitem>
+          </itemizedlist></para>
+        <para>Қолданба <application>darted</application> терезесіндегі графикалық және мәтіндік көрсету аймақтарында бөлінбеген орынды түспен ерекшелейді.</para>
+        <tip>
+          <para>Егер сізде бөлінбеген орыны бар диск құрылғылары болмаса, келесіні байқап көруге болады:</para>
+          <itemizedlist>
+            <listitem>
+              <para>Компьютеріңізге жаңа диск құрылғысын қосыңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Пайдаланылмаған орыны бар бөлімнің өлшемін кішірейтіңіз. <xref linkend="gparted-resize-partition"/> қараңыз.</para>
+            </listitem>
+          </itemizedlist>
+        </tip>
+      </sect3>
+
+<!-- ============= To View Partition Information ===================== -->
+    <sect3 id="gparted-view-partition-information">
+        <title>Бөлім ақпаратын қарау</title>
+        <para>Бөлім туралы ақпаратты қарау үшін: <orderedlist>
+            <listitem>
+              <para>Бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Ақпарат</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> туралы ақпарат</guilabel> сұхбат терезесін ашады.</para>
+            </listitem>
+          </orderedlist></para>
+        <para><guilabel><replaceable>/бөлімге-жол</replaceable> туралы ақпарат</guilabel> сұхбат терезесін жабу үшін <guibutton>Жабу</guibutton> батырмасын шертіңіз.</para>
+      </sect3>
+
+<!-- ============= To Mount a Partition ============================== -->
+      <sect3 id="gparted-mount-partition">
+        <title>Бөлімді тіркеу</title>
+        <para>Бөлімді тіркеу үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Тіркеу</guimenuitem></menuchoice> таңдап, тізімнен тіркеу нүктесін көрсетіңіз. Қолданба бөлімді көрсетілген нүктеге тіркейді және <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+            </listitem>
+          </orderedlist></para>
+        <note>
+          <para>Егер <menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Тіркеу</guimenuitem></menuchoice> көрінбесе, <application>darted</application> бөлімді қайда тіркеу керектігін білмейді деген сөз.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Unmount a Partition ============================ -->
+      <sect3 id="gparted-unmount-partition">
+        <title>Бөлімді ажырату</title>
+        <para>Бөлімді ажырату үшін: <orderedlist>
+            <listitem>
+              <para>Тіркелген бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Ажырату</guimenuitem></menuchoice> таңдаңыз. Қолданба бөлімді тіркеу нүктесінен ажыратады және <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>Егер <menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Ажырату</guimenuitem></menuchoice> сәтсіз аяқталса, онда бөлім басқа процестерде қолданылып жатқан болар.</para>
+          <para>Барлық бөлімдерді ажыратылған және түзетуге дайын күйінде алу үшін, Live CD-ден жүктеліп, <application>darted</application> қолданыңыз. <xref linkend="gparted-acquire-livecd"/> қараңыз</para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Open an Encrypted Partition ==================== -->
+      <sect3 id="gparted-open-encrypted-partition">
+        <title>Шифрленген бөлімді ашу</title>
+        <para>LUKS шифрленген бөлімін ашу үшін: <orderedlist>
+            <listitem>
+              <para>Жабық LUKS шифрленген бөлімін таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Шифрлеуді ашу</guimenuitem></menuchoice> таңдаңыз.</para>
+              <para>Егер <application>darted</application> LUKS кілттік фразасын әлі білмесе, <guilabel>LUKS кілттік фразасы <replaceable>/бөлімге-жол</replaceable></guilabel> сұхбат терезесі ашылады. <guilabel>Кілттік фраза</guilabel> өрісіне LUKS кілттік фразасын теріп, <guibutton>Құлпын ашу</guibutton> батырмасын шертіңіз.</para>
+              <para>Қолданба шифрленген бөлімді ашады және <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+            </listitem>
+          </orderedlist></para>
+        <note>
+          <para><application>darted</application> әрбір LUKS кілттік фразасын компьютеріңіздің жадында ол жұмыс істеп тұрғанша сақтайды. Бұл сол шифрленген бөлімді қайта ашқан кезде оны қайта сұрамау үшін қажет. <application>darted</application> жабылған кезде барлық сақталған LUKS кілттік фразалары жадынан өшіріледі және ұмытылады.</para>
+        </note>
+      </sect3>
+
+
+<!-- ============= To Close an Encrypted Partition =================== -->
+      <sect3 id="gparted-close-encrypted-partition">
+        <title>Шифрленген бөлімді жабу</title>
+        <para>LUKS шифрленген бөлімін жабу үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған және LUKS шифрленген бөлімін таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Шифрлеуді жабу</guimenuitem></menuchoice> таңдаңыз. Қолданба LUKS шифрлеуін жабады және <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+    </sect2>
+<!-- ============= End of Basic Partition Actions ==================== -->
+
+<!-- ============= Intermediate Partition Actions ==================== -->
+    <sect2 id="gparted-intermediate-partition-actions">
+      <title>Орташа деңгейлі бөлім әрекеттері</title>
+      <para>Бұл әрекеттер диск құрылғысындағы бөлімдерді өзгертеді. Бұл әрекеттер бұрыннан бар бөлімдеріңіздің бастапқы немесе соңғы шекараларын өзгертпейді.</para>
+
+<!-- ============= Creating a New Partition ========================== -->
+      <sect3 id="gparted-create-new-partition">
+        <title>Жаңа бөлім жасау</title>
+        <para>Жаңа бөлім жасау үшін: <orderedlist>
+            <listitem>
+              <para>Диск құрылғысындағы бөлінбеген орынды таңдаңыз. <xref linkend="gparted-select-unallocated"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Жаңа</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel>Жаңа бөлімді жасау</guilabel> сұхбат терезесін көрсетеді.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімнің өлшемі мен орнын көрсетіңіз. <xref linkend="gparted-specify-partition-size-and-location"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімді туралауды көрсетіңіз. <xref linkend="gparted-specify-partition-alignment"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлім түрін көрсетіңіз. <xref linkend="gparted-specify-partition-type"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Өріс іске қосылған кезде бөлімнің атын көрсетіңіз. <xref linkend="gparted-specify-partition-name"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлім үшін файлдық жүйе түрін көрсетіңіз. <xref linkend="gparted-specify-partition-file-system"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімнің файлдық жүйесінің белгісін көрсетіңіз. <xref linkend="gparted-specify-partition-file-system-label"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімді жасау операциясын кезекке қосу үшін <guibutton>Қосу</guibutton> батырмасын шертіңіз. Қолданба бөлімді жасау операциясын <application>darted</application> терезесіндегі <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para> 
+      </sect3>
+
+<!-- ============= To Delete a Partition ============================= -->
+      <sect3 id="gparted-delete-partition">
+        <title>Бөлімді өшіру</title>
+        <para>Бөлімді өшіру үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Өшіру</guimenuitem></menuchoice> таңдаңыз. Қолданба бөлімді өшіру операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para>
+        <caution>
+          <para>Егер сіз логикалық бөлімді өшірсеңіз, өшірілген логикалық бөлімнен кейінгі барлық логикалық бөлімдердің құрылғы атаулары өзгеруі мүмкін.</para>
+          <para>Мысалы, кеңейтілген бөлімде A, B, C және D атты төрт логикалық бөлім бар. Бұл логикалық бөлімдерге операциялық жүйе келесідей қатысады:</para>
+          <itemizedlist>
+            <listitem>
+              <para>A бөлімі — /dev/sda5.</para>
+            </listitem>
+            <listitem>
+              <para>B бөлімі — /dev/sda6.</para>
+            </listitem>
+            <listitem>
+              <para>C бөлімі — /dev/sda7.</para>
+            </listitem>
+            <listitem>
+              <para>D бөлімі — /dev/sda8.</para>
+            </listitem>
+          </itemizedlist>
+          <para>Егер B бөлімі өшірілсе, қалған логикалық бөлімдерге операциялық жүйе келесідей қатысатын болады:</para>
+          <itemizedlist>
+            <listitem>
+              <para>A бөлімі — /dev/sda5.</para>
+            </listitem>
+            <listitem>
+              <para>C бөлімі — /dev/sda6. Құрылғы атауы өзгергеніне назар аударыңыз.</para>
+            </listitem>
+            <listitem>
+              <para>D бөлімі — /dev/sda7. Құрылғы атауы өзгергеніне назар аударыңыз.</para>
+            </listitem>
+          </itemizedlist>
+          <para>Құрылғы атауының өзгеруі, егер бөлім құрылғы атауы бойынша тіркелсе, мәселелер тудыруы мүмкін. Мұндай мәселені бөлімді тіркеу кезінде файлдық жүйе белгісін немесе әмбебап бірегей идентификаторды (UUID) қолдану арқылы болдырмауға болады.</para>
+          <para>Құрылғы атауларының өзгеруі келесі файлдарға кері әсерін тигізуі мүмкін: <itemizedlist>
+              <listitem>
+                <para>/etc/fstab — Тіркелетін файлдық жүйелер тізімі бар файл.</para>
+              </listitem>
+              <listitem>
+                <para>/boot/grub/menu.lst — <application>grub</application> жүктеушісіне арналған операциялық жүйені жүктеу нұсқаулары бар файл.</para>
+              </listitem>
+            </itemizedlist></para>
+        </caution>
+        <note>
+          <para><guimenuitem>loop</guimenuitem> немесе <guimenuitem>none</guimenuitem> бөлімдер кестесі бар дискілерде бөлімдер кестесі болмайды және олар бөлімдерден тұрмайды. Бөлімдер кестесі жоқ дискідегі файлдық жүйе GParted-те виртуалды бөлім ретінде көрсетіледі.</para>
+          <para>Файлдық жүйені және виртуалды бөлімді өшіру үшін пішімдеу түрі ретінде <guimenuitem>тазартылған</guimenuitem> (cleared) таңдаңыз.</para>
+          <para><xref linkend="gparted-format-partition"/> қараңыз.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Name a Partition =============================== -->
+      <sect3 id="gparted-name-partition">
+        <title>Бөлімге ат беру</title>
+        <note>
+          <para>Бөлімдерге ат беру тек GUID бөлімдер кестесінде (GPT) ғана қолжетімді.</para>
+          <para>Сондай-ақ <xref linkend="gparted-create-partition-table"/> қараңыз.</para>
+        </note>
+        <para>Бөлімнің атын орнату үшін:</para>
+          <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu> <guimenuitem>Бөлімге ат беру</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> құрылғысында бөлім атын орнату</guilabel> сұхбат терезесін ашады.</para>
+            </listitem>
+            <listitem>
+              <para><guilabel>Аты</guilabel> мәтін өрісіне бөлім атын теріңіз.</para>
+            </listitem>
+            <listitem>
+              <para><guibutton>OK</guibutton> батырмасын шертіңіз. Қолданба бөлім атын орнату операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist>
+      </sect3>
+
+<!-- ============= To Format a Partition ============================= -->
+      <sect3 id="gparted-format-partition">
+        <title>Бөлімді пішімдеу</title>
+        <para>Бөлімді пішімдеу үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Пішімдеу</guimenuitem></menuchoice> таңдап, файлдық жүйе түрін көрсетіңіз. Қолданба пішімдеу операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+              <para><guimenuitem>тазартылған</guimenuitem> (cleared) файлдық жүйе түрінің мағынасын <xref linkend="gparted-specify-partition-file-system"/> бөлімінен қараңыз.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Set a Partition File System Label ============== -->
+      <sect3 id="gparted-setting-partition-file-system-label">
+        <title>Бөлімнің файлдық жүйесінің белгісін орнату</title>
+        <para>Бөлімдегі файлдық жүйенің белгісін немесе том атын орнату үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu> <guimenuitem>Файлдық жүйе белгісі</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> құрылғысында файлдық жүйе белгісін орнату</guilabel> сұхбат терезесін ашады.</para>
+            </listitem>
+            <listitem>
+              <para><guilabel>Белгі</guilabel> мәтін өрісіне белгі атауын теріңіз.</para>
+            </listitem>
+            <listitem>
+              <para><guibutton>OK</guibutton> батырмасын шертіңіз. Қолданба файлдық жүйе белгісін орнату операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Change a Partition's UUID ========================== -->
+      <sect3 id="gparted-changing-partition-uuid">
+        <title>Бөлімнің UUID өзгерту</title>
+        <para>Бөлімнің әмбебап бірегей идентификаторын (UUID) өзгерту үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu> <guimenuitem>Жаңа UUID</guimenuitem></menuchoice> таңдаңыз. Қолданба жаңа кездейсоқ UUID орнату операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+              <warning>
+                <para>UUID өзгерту Windows өнімін белсендіру кілтін (WPA) жарамсыз етуі мүмкін.</para>
+                <para>FAT және NTFS файлдық жүйелерінде томның сериялық нөмірі UUID ретінде қолданылады. Windows жүйелік бөлімінің (әдетте C:) сериялық нөмірін өзгерту WPA кілтін жарамсыз етуі мүмкін. Жарамсыз WPA кілті Windows-ты қайта белсендіргенше жүйеге кіруге кедергі жасайды.</para>
+                <para>WPA кілтінің жарамсыз болуын болдырмау үшін, NTFS файлдық жүйелерінде UUID тек жартысы ғана жаңа кездейсоқ мәнге өзгертіледі. FAT файлдық жүйелерінде мұндай сақтық шарасын жасау мүмкін емес.</para>
+                <para>WPA кілтіне деректер бөлімдерінің немесе ауыспалы тасушы бөлімдерінің UUID өзгертуі әсер етпеуі тиіс. Сирек жағдайларда, жүктелу кезінде бар болатын бөлім осы ережеден тыс болуы мүмкін.</para>
+              </warning>
+              <warning>
+                <para>UUID мәнін қажетсіз өзгерту GNU/Linux жүйесінің жүктелмей қалуына немесе файлдық жүйенің тіркелмеуіне әкеп соғуы мүмкін.</para>
+                <para>UUID өзгерту тек бөлімді көшіргеннен кейін ғана қажет. UUID өзгерту бөлімнің түпнұсқасы мен көшірмесі бір компьютерде қолданылғанда UUID телнұсқаларының алдын алу үшін керек.</para>
+                <para>Егер жүктелу немесе тіркеу мәселелері туындаса, /etc/fstab сияқты конфигурациялық файлдарды түзетіп, дұрыс UUID көрсетілуін қамтамасыз ету үшін grub мәзірін қайта жасау қажет болуы мүмкін.</para>
+              </warning>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= Specifying Partition Details ====================== -->
+      <sect3 id="gparted-specify-partition-details">
+        <title>Бөлім мәліметтерін көрсету</title>
+        <para>Бөлім мәліметтерін көрсету жасау, өлшемін өзгерту және жылжыту сияқты әрекеттерді орындау кезінде пайдалы.</para>
+
+<!-- ============= To Specify a Partition Size and Location ========== -->
+        <sect4 id="gparted-specify-partition-size-and-location">
+          <title>Бөлім өлшемі мен орнын көрсету</title>
+          <para>Бөлім өлшемі мен орнын көрсету үшін келесілердің бірін немесе бірнешеуін қолданыңыз: <itemizedlist>
+              <listitem>
+                <para>Графикалық аймақтың кез келген шетіндегі бағдаршаны басып тұрып, оны көрсету ауқымында солға немесе оңға қарай жылжытыңыз.</para>
+              </listitem>
+              <listitem>
+                <para>Графикалық аймақтағы бөлімнің ортасын басып тұрып, бөлімді көрсету ауқымында солға немесе оңға қарай жылжытыңыз.</para>
+              </listitem>
+              <listitem>
+                <para>Айналдыру батырмасының бағдаршаларын шертіңіз немесе келесі өрістерді реттеу үшін сандық мәндерді теріңіз: <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Алдындағы бос орын</guilabel></para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Жаңа өлшем</guilabel></para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Артындағы бос орын</guilabel></para>
+                    </listitem>
+                  </itemizedlist></para>
+              </listitem>
+            </itemizedlist></para>
+          <para>Қолданба графикалық аймақты және үш өрістің қасындағы сандарды жаңартады.</para>
+        </sect4>
+
+<!-- ============= To Specify a Partition Alignment ================== -->
+        <sect4 id="gparted-specify-partition-alignment">
+          <title>Бөлімді туралауды көрсету</title>
+          <para>Бөлімді туралауды көрсету үшін <guilabel>Туралау</guilabel> бағдарша батырмасын шертіп, тізімнен таңдаңыз.</para>
+          <itemizedlist>
+            <listitem>
+              <para>Заманауи операциялық жүйелер үшін <guilabel>MiB</guilabel> туралауын қолданыңыз. Бұл параметр бөлімдерді мебибайттық (1,048,576 байт) шекараларда басталуын және аяқталуын қамтамасыз етеді. MiB туралауы RAID жүйелерімен және USB флеш-дискілері сияқты қатты денелі жинақтауыштармен (SSD) жұмыс істегенде өнімділікті арттырады.</para>
+            </listitem>
+            <listitem>
+              <para>2000 жылға дейін шыққан DOS сияқты операциялық жүйелермен үйлесімділікті сақтау үшін <guilabel>Цилиндр</guilabel> туралауын қолданыңыз. Бұл параметр бөлімдерді диск цилиндрлерінің шекаралары бойынша туралайды.</para>
+              <tip>
+                <para>Заманауи диск құрылғылары беретін Цилиндр/Бастиек/Сектор (CHS) мәндерінің дискіде сақталған деректермен тікелей физикалық байланысы жоқ. Сондықтан өнімділікті арттыру үшін бұл туралау параметрін қолданудың мағынасы жоқ.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para><guilabel>Жоқ</guilabel> параметрін тек диск құрылымы, бөлім кестелері және жүктеу жазбалары туралы терең біліміңіз болса ғана қолданыңыз. Бұл параметр бөлім шекараларын дискідегі алдыңғы бөлімнің аяқталуына байланысты орналастырады. Бұл параметр жүктеу жазбаларына қажетті орынды сақтауға кепілдік бермейді.</para>
+            </listitem>
+          </itemizedlist>
+        </sect4>
+
+<!-- ============= To Specify a Partition Type ======================= -->
+        <sect4 id="gparted-specify-partition-type">
+          <title>Бөлім түрін көрсету</title>
+          <para>Бөлім түрін көрсету үшін <guilabel>Келесідей жасау</guilabel> бағдарша батырмасын шертіп, тізімнен таңдаңыз.</para>
+          <note>
+            <para>msdos бөлімдер кестесі бөлімдерді келесідей шектейді: <itemizedlist>
+                <listitem>
+                  <para>Ең көп дегенде 4 негізгі (primary) бөлім.</para>
+                </listitem>
+                <listitem>
+                  <para>Ең көп дегенде 3 негізгі бөлім және 1 кеңейтілген (extended) бөлім.</para>
+                  <para>Кеңейтілген бөлім бірнеше логикалық бөлімнен тұруы мүмкін. Кейбір GNU/Linux дистрибутивтері диск құрылғысында ең көбі 15 бөлімге қол жеткізуді қолдайды.</para>
+                </listitem>
+                <listitem>
+                  <para>512 байттық сектор өлшемін қолданғанда бөлімнің максималды өлшемі 2 Тебибайт болады. Бөлім сонымен қатар диск құрылғысының алғашқы 2 Тебибайтында басталуы керек.</para>
+                </listitem>
+              </itemizedlist></para>
+          </note>
+          <tip>
+            <para>Негізгі бөлімдер деректерді қалпына келтірудің жақсы мүмкіндігін береді, себебі бөлім шекаралары диск құрылғысындағы белгілі орындарда сақталады.</para>
+          </tip>
+        </sect4>
+
+<!-- ============= To Specify a Partition Name ======================= -->
+        <sect4 id="gparted-specify-partition-name">
+          <title>Бөлім атын көрсету</title>
+          <note>
+            <para>Бөлімдерге ат беру тек GUID бөлімдер кестесінде (GPT) ғана қолжетімді. Сондықтан бұл өріс тек GPT арқылы бөлімделген диск құрылғыларында ғана іске қосылады.</para>
+            <para>Сондай-ақ <xref linkend="gparted-create-partition-table"/> қараңыз.</para>
+          </note>
+          <para>Бөлім атын көрсету үшін <guilabel>Бөлім аты</guilabel> мәтін өрісіне атын теріңіз.</para>
+        </sect4>
+
+<!-- ============= To Specify a Partition File System ================ -->
+        <sect4 id="gparted-specify-partition-file-system">
+          <title>Бөлімнің файлдық жүйесін көрсету</title>
+          <para>Бөлім үшін файлдық жүйе түрін көрсету үшін <guilabel>Файлдық жүйе</guilabel> бағдарша батырмасын шертіп, тізімнен таңдаңыз.</para>
+          <note>
+            <para>Кейбір файлдық жүйелерді қолдану мысалдары келесідей: <itemizedlist>
+                <listitem>
+                  <para><guimenuitem>ext2</guimenuitem>, <guimenuitem>ext3</guimenuitem> және <guimenuitem>ext4</guimenuitem> файлдық жүйелері GNU/Linux орнату және деректер үшін қолданылуы мүмкін.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>linux-swap</guimenuitem> компьютеріңіздің виртуалды жадын арттыру үшін GNU/Linux-пен бірге қолданылуы мүмкін.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>fat16</guimenuitem> және <guimenuitem>fat32</guimenuitem> файлдық жүйелері еркін және коммерциялық операциялық жүйелер арасында деректермен алмасу үшін қолданылуы мүмкін.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>тазартылған</guimenuitem> (cleared) түрі бұрыннан бар файлдық жүйе қолтаңбаларын жою және бөлімнің бос ретінде танылуын қамтамасыз ету үшін қолданылуы мүмкін.</para>
+                </listitem>
+                <listitem>
+                  <para><guimenuitem>пішімделмеген</guimenuitem> (unformatted) түрі файлдық жүйені жазбай-ақ тек бөлімді жасау үшін қолданылуы мүмкін.</para>
+                </listitem>
+              </itemizedlist></para>
+          </note>
+        </sect4>
+
+<!-- ============= To Specify a Partition Label ====================== -->
+        <sect4 id="gparted-specify-partition-file-system-label">
+          <title>Бөлімнің файлдық жүйесінің белгісін көрсету</title>
+          <para>Бөлімдегі файлдық жүйе белгісін (том белгісі деп те аталады) көрсету үшін <guilabel>Белгі</guilabel> мәтін өрісіне белгі атауын теріңіз.</para>
+          <tip>
+            <para>Файлдық жүйе белгілері бөлімде не сақталғанын есте сақтау үшін пайдалы болуы мүмкін.</para>
+            <para>Бірегей белгілер GNU/Linux операциялық жүйесінде файлдық жүйелерді тіркеу үшін қолданылуы мүмкін.</para>
+          </tip>
+        </sect4>
+
+      </sect3>
+<!-- ============= End of Specifying Partition Details =============== -->
+
+    </sect2>
+<!-- ============= End of Intermediate Partition Actions ============= -->
+
+<!-- ============= Advanced Partition Actions ======================== -->
+    <sect2 id="gparted-advanced-partition-actions">
+      <title>Кеңейтілген бөлім әрекеттері</title>
+      <para>Бұл әрекеттер диск құрылғысындағы бөлімдерді өзгертеді. Бұл әрекеттер бұрыннан бар бөлімдеріңіздің бастапқы немесе соңғы шекараларын өзгертуі мүмкін. Бұл әрекеттер операциялық жүйелердің жүктелмей қалуына әкеп соғуы мүмкін.</para>
+
+<!-- ============= To Resize a Partition ============================= -->
+      <sect3 id="gparted-resize-partition">
+        <title>Бөлім өлшемін өзгерту</title>
+        <para>Бөлімнің өлшемін өзгерту және жылжыту бір <application>darted</application> операциясымен орындалуы мүмкін.</para>
+        <para>Бөлім өлшемін өзгерту үшін: <orderedlist>
+            <listitem>
+              <para>Бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+              <tip>
+                <para>Ажыратылған немесе белсенді емес бөлімдер өлшемді өзгертудің ең көп нұсқаларын береді.</para>
+                <para>Кейбір тіркелген немесе басқаша белсенді бөлімдердің өлшемін онлайн режимде өзгерту мүмкіндігі бар. Дегенмен, бұл қолдау көбінесе тек өлшемді арттырумен ғана шектеледі.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Өлшемін өзгерту/Жылжыту</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> өлшемін өзгерту/жылжыту</guilabel> сұхбат терезесін көрсетеді.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімнің өлшемін реттеңіз. <xref linkend="gparted-specify-partition-size-and-location"/> қараңыз.</para>
+              <tip>
+                <para>Егер сіз бұрыннан бар бөлімнің басы жылжығанын қаламасаңыз, <guilabel>алдындағы бос орын</guilabel> мәнін өзгертпеңіз. Егер бөлім тіркелген немесе басқаша белсенді болса, сіз <guilabel>алдындағы бос орын</guilabel> мәнін өзгерте алмайсыз.</para>
+              </tip>
+            </listitem>
+            <listitem>
+              <para>Бөлімді туралауды көрсетіңіз. <xref linkend="gparted-specify-partition-alignment"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><guibutton>Өлшемін өзгерту/Жылжыту</guibutton> батырмасын шертіңіз. Қолданба өлшемін өзгерту/жылжыту операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+            <listitem>
+              <para><guilabel>Кезектегі операциялар</guilabel> панеліне қосылған операцияны тексеріңіз.</para>
+              <para>Егер операция жылжыту кезеңін қамтыса, келесілерді ескеріңіз: <itemizedlist>
+                  <listitem>
+                    <para>Жылжыту кезеңі аяқталу үшін ұзақ уақыт алуы мүмкін.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Егер бөлім операциялық жүйенің жүктеу бөлімі болса, жылжыту кезеңі операциялық жүйенің жүктелмей қалуына әкеп соғуы мүмкін.</para>
+                  </listitem>
+                </itemizedlist></para>
+              <para>Егер сіз күтуге немесе операциялық жүйенің жүктелу мәселелерін шешуге дайын болмасаңыз, операцияны болдырмағыңыз келуі мүмкін. <xref linkend="gparted-undo-last-operation"/> қараңыз.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>Бөлімді үлкейту немесе жылжыту үшін бөлімнің қасында бөлінбеген орын болуы керек.</para>
+          <para>Егер сіз логикалық бөлімді үлкейтсеңіз, бөлінбеген орын кеңейтілген бөлімнің ішінде болуы тиіс.</para>
+          <para>Егер сіз негізгі бөлімді үлкейтсеңіз, бөлінбеген орын кеңейтілген бөлімнің ішінде болмауы тиіс.</para>
+          <para>Бөлінбеген орынды кеңейтілген бөлімнің шекараларын өзгерту арқылы оның ішіне немесе сыртына жылжытуға болады.</para>
+        </tip>
+        <tip>
+          <para>LUKS шифрленген бөлім мен оның ішіндегі файлдық жүйенің өлшемі тек шифрлеу сәйкестендіруі ашық болғанда ғана өзгертіле алады.</para>
+        </tip>
+        <tip>
+          <para>NTFS бөлімдерін кішірейту мүмкіндігін жақсарту үшін келесілердің бірін немесе бірнешеуін қарастыруға болады: <itemizedlist>
+              <listitem>
+                <para>Файлдық жүйені дефрагментациялаңыз.</para>
+                <para>NTFS қолданатын коммерциялық операциялық жүйемен Қауіпсіз режимде (Safe Mode) жүктелу файлдық жүйені дефрагментациялау мүмкіндігін жақсартуы мүмкін. Қауіпсіз режимге өту үшін компьютер операциялық жүйені жүктеп жатқанда <keycap>F8</keycap> пернесін басыңыз.</para>
+              </listitem>
+              <listitem>
+                <para>Бөлімді келесі команда арқылы қателерге тексеріңіз: <screen><prompt>C:&gt; </prompt><command>chkdsk</command> /f /r</screen> <command>chkdsk</command> командасының орындалуына мүмкіндік беру үшін NTFS қолданатын коммерциялық операциялық жүйеге қайта жүктелуді ұмытпаңыз.</para>
+              </listitem>
+              <listitem>
+                <para>Пейджинг файлын (swap file) уақытша сөндіріңіз. Пейджинг файлы бөлімде дефрагментация процесі жылжыта алмайтын бекітілген орынды алады.</para>
+              </listitem>
+              <listitem>
+                <para>Үлкен файлдарды уақытша басқа бөлімге немесе диск құрылғысына жылжытыңыз. Үлкен файлдар деп бірнеше жүз мегабайттан (МБ) асатын файлдар есептеледі.</para>
+              </listitem>
+              <listitem>
+                <para>NTFS бөлімінің өлшемін өзгертпес бұрын NTFS қолданатын коммерциялық операциялық жүйенің дұрыс жабылғанына көз жеткізіңіз</para>
+              </listitem>
+              <listitem>
+                <para>NTFS бөлімінде кемінде 10 пайыз бос орын қалдырыңыз. Егер сіз бөлімді тым қатты кішірейтсеңіз, коммерциялық операциялық жүйенің дұрыс жұмыс істеуі қиындауы мүмкін.</para>
+              </listitem>
+              <listitem>
+                <para>NTFS бөлімін кішірейткеннен кейін NTFS қолданатын коммерциялық операциялық жүйеге екі рет қайта жүктеліңіз.</para>
+              </listitem>
+            </itemizedlist></para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Move a Partition =============================== -->
+      <sect3 id="gparted-move-partition">
+        <title>Бөлімді жылжыту</title>
+        <para>Бөлімді жылжыту және өлшемін өзгерту бір <application>darted</application> операциясымен орындалуы мүмкін.</para>
+        <para>Бөлімді жылжыту үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Өлшемін өзгерту/Жылжыту</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> өлшемін өзгерту/жылжыту</guilabel> сұхбат терезесін көрсетеді.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімнің орнын реттеңіз. <xref linkend="gparted-specify-partition-size-and-location"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Бөлімді туралауды көрсетіңіз. <xref linkend="gparted-specify-partition-alignment"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><guibutton>Өлшемін өзгерту/Жылжыту</guibutton> батырмасын шертіңіз. Қолданба өлшемін өзгерту/жылжыту операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para>
+        <tip>
+          <para>Егер бөлім операциялық жүйенің жүктеу бөлімі болса, жылжыту операциясы іске асырылғаннан кейін операциялық жүйе жүктелмей қалуы мүмкін.</para>
+          <para>Егер операциялық жүйе жүктелмей қалса, <xref linkend="gparted-fix-operating-system-boot-problems"/> қараңыз.</para>
+        </tip>
+        <tip>
+          <para>LUKS шифрленген бөлім тек шифрлеу сәйкестендіруі жабық болғанда ғана жылжытыла алады.</para>
+        </tip>
+      </sect3>
+
+<!-- ============= To Copy and Paste a Partition ===================== -->
+      <sect3 id="gparted-copy-and-paste-partition">
+        <title>Бөлімді көшіру және кірістіру</title>
+        <para>Бөлімді көшіру үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Көшіру</guimenuitem></menuchoice> таңдаңыз. Қолданба бөлімді бастапқы бөлім ретінде белгілейді.</para>
+            </listitem>
+          </orderedlist></para>
+        <para>Бөлімді кірістіру үшін: <orderedlist>
+            <listitem>
+              <para>Диск құрылғысындағы бөлінбеген орынды таңдаңыз. <xref linkend="gparted-select-unallocated"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Кірістіру</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> кірістіру</guilabel> сұхбат терезесін көрсетеді.</para>
+            </listitem>
+            <listitem>
+              <para>Қаласаңыз, бөлімнің өлшемі мен орнын реттеуге болады. <xref linkend="gparted-specify-partition-size-and-location"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Қаласаңыз, бөлімнің туралауын көрсетуге болады. <xref linkend="gparted-specify-partition-alignment"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><guibutton>Кірістіру</guibutton> батырмасын шертіңіз. Қолданба бөлімді көшіру операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para>
+        <caution>
+          <para>Бөлімнің көшірмесі бастапқы бөліммен бірдей файлдық жүйе белгісіне және әмбебап бірегей идентификаторға (UUID) ие болады. Бұл жүктеу кезінде немесе тіркеу әрекеттері бөлімді анықтау үшін файлдық жүйе белгісін немесе UUID қолданғанда мәселелер тудыруы мүмкін.</para>
+          <para>Мәселе — операциялық жүйенің бастапқы бөлімді немесе оның көшірмесін кездейсоқ таңдап тіркеуінде. Мысалы, бірінші тіркеу әрекетінде бастапқы бөлім тіркелуі мүмкін. Келесі жолы бөлім көшірмесі тіркелуі мүмкін. Уақыт өте келе бөлімді тіркеудің бұл кездейсоқтығы қай бөлім тіркелгеніне байланысты файлдардың жұмбақ түрде пайда болуына немесе жоғалып кетуіне әкелуі мүмкін. Бастапқы бөлімді немесе көшірмені кездейсоқ тіркеу деректердің қатты зақымдалуына немесе жоғалуына да себеп болуы мүмкін.</para>
+          <para>Мәселені болдырмау үшін келесілердің бірін орындау ұсынылады: <itemizedlist>
+              <listitem>
+                <para>Көшіру операциясын кезекке қойғаннан немесе іске асырғаннан кейін: <orderedlist>
+                    <listitem>
+                      <para>Бастапқы бөлімнің немесе бөлім көшірмесінің UUID мәнін өзгертіңіз. <xref linkend="gparted-changing-partition-uuid"/> қараңыз.</para>
+                    </listitem>
+                    <listitem>
+                      <para>Егер файлдық жүйе белгісі бос болмаса, бастапқы бөлімнің немесе бөлім көшірмесінің файлдық жүйе белгісін өзгертіңіз. <xref linkend="gparted-setting-partition-file-system-label"/> қараңыз.</para>
+                    </listitem>
+                  </orderedlist></para>
+              </listitem>
+              <listitem>
+                <para>Көшіру операциясын іске асырғаннан кейін, бастапқы бөлімді өшіріңіз немесе қайта пішімдеңіз.</para>
+              </listitem>
+              <listitem>
+                <para>Бастапқы бөлім мен бөлім көшірмесінің бір компьютерде бір уақытта қолданылмауын қамтамасыз ету үшін басқа әдісті қолданыңыз. Мысалы, егер бөлім көшірмесі бөлек дискіде болса, ол дискіні компьютерден ажыратыңыз.</para>
+              </listitem>
+            </itemizedlist></para>
+        </caution>
+        <tip>
+          <para>LUKS шифрленген бөлім ішіндегі файлдық жүйе тек шифрлеу сәйкестендіруі ашық болғанда ғана көшіріле алады.</para>
+        </tip>
+        <note>
+          <para>Деректердің кездейсоқ шифрсіздендірілуін болдырмау үшін, бөлінбеген орынға кірістіру арқылы жаңа бөлім жасауға рұқсат етілмейді. Дегенмен, LUKS шифрленген бөлімді бұрыннан бар ашық LUKS шифрленген бөлімге кірістіруге (шифрленген күйін сақтай отырып) немесе қарапайым бөлімге кірістіруге (файлдық жүйенің шифрленбеген көшірмесін жасай отырып) болады.</para>
+        </note>
+      </sect3>
+
+<!-- ============= To Manage Partition Flags ========================= -->
+      <sect3 id="gparted-manage-partition-flags">
+        <title>Бөлім жалаушаларын басқару</title>
+        <para>Бөлім жалаушаларын басқару үшін: <orderedlist>
+            <listitem>
+              <para>Бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Жалаушаларды басқару</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel><replaceable>/бөлімге-жол</replaceable> құрылғысында жалаушаларды басқару</guilabel> сұхбат терезесін ашады.</para>
+              <para>
+                <itemizedlist>
+                  <listitem>
+                    <para>Жалаушаны іске қосу үшін оның қасындағы құсбелгіні қойыңыз. Қолданба іске қосылған жалаушаны бөлімге жазады және <guilabel><replaceable>/бөлімге-жол</replaceable> құрылғысында жалаушаларды басқару</guilabel> сұхбат терезесін жаңартады.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Жалаушаны сөндіру үшін оның қасындағы құсбелгіні алып тастаңыз. Қолданба сөндірілген жалаушаны бөлімге жазады және <guilabel><replaceable>/бөлімге-жол</replaceable> құрылғысында жалаушаларды басқару</guilabel> сұхбат терезесін жаңартады.</para>
+                  </listitem>
+                </itemizedlist>
+              </para>
+              <note>
+                <para><guimenuitem>Жалаушаларды басқару</guimenuitem> тек бөлім кестесі бар дискілерде ғана қолжетімді. <guimenuitem>loop</guimenuitem> немесе <guimenuitem>none</guimenuitem> бөлімдер кестесі бар дискілерде бөлімдер кестесі болмайды және оларда бөлім жалаушалары болмайды.</para>
+                <para>Бөлім кестесінің түрін көру үшін <xref linkend="gparted-view-device-information"/> қараңыз.</para>
+              </note>
+            </listitem>
+          </orderedlist></para>
+        <para><guilabel>Жалаушаларды басқару <replaceable>/бөлімге-жол</replaceable></guilabel> сұхбат терезесін жабу үшін <guibutton>Жабу</guibutton> батырмасын шертіңіз.</para>
+        <note>
+          <para>msdos бөлімдер кестесіндегі жалаушалардың сипаттамасы келесідей: <itemizedlist>
+              <listitem>
+                <para>Boot жалаушасын кейбір коммерциялық операциялық жүйелердің жүктеушілері қолданады. Boot жалаушасы бөлімнің белсенді немесе жүктелетін екенін көрсетеді. Диск құрылғысында тек бір бөлім ғана белсенді бола алады.</para>
+              </listitem>
+              <listitem>
+                <para>Diag жалаушасы бөлімнің диагностика / қалпына келтіру үшін қолданылатынын білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>ESP — BIOS функцияларына, соның ішінде MBR бөлім құрылымына қолдау көрсететін бірыңғай кеңейтілетін микробағдарлама интерфейсі (UEFI) 2-ші класты компьютерлерді жүктеу үшін қолданылатын EFI жүйелік бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Hidden жалаушасын кейбір коммерциялық операциялық жүйелер қолданады. Бұл жалауша бөлімді операциялық жүйеге көрінбейтін қылады.</para>
+              </listitem>
+              <listitem>
+                <para>Irst жалаушасы Intel Rapid Start технологиясының бөлімін анықтайды.</para>
+              </listitem>
+              <listitem>
+                <para>LBA жалаушасын кейбір коммерциялық операциялық жүйелердің жүктеушілері қолданады. LBA жалаушасы бөлімге Цилиндр-Бастиек-Сектор (CHS) адрестеуінің орнына Логикалық блоктарды адрестеу (LBA) арқылы қол жеткізу керек екенін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>LVM жалаушасы бөлімнің Логикалық томдар менеджері (LVM) арқылы қолданылатынын білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Palo жалаушасын PA-RISC жүктеушісі (palo) қолданады.</para>
+              </listitem>
+              <listitem>
+                <para>Prep жалаушасы PowerPC аппараттық құралындағы жүктеу бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>RAID жалаушасы бөлімнің арзан дискілердің артық массивінде (RAID) қолданылатынын білдіреді.</para>
+              </listitem>
+            </itemizedlist></para>
+        </note>
+        <note>
+          <para>gpt бөлімдер кестесіндегі жалаушалардың сипаттамасы келесідей: <itemizedlist>
+              <listitem>
+                <para>Atvrecv жалаушасы Apple TV қалпына келтіру бөлімін білдіру үшін қолданылады.</para>
+              </listitem>
+              <listitem>
+                <para>BIOS_GRUB — көбінесе GRUB 2 жүктеушісі қолданатын BIOS жүктеу бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Boot жалаушасын кейбір коммерциялық операциялық жүйелердің жүктеушілері қолданады. Boot жалаушасы бөлімнің белсенді немесе жүктелетін екенін көрсетеді. Диск құрылғысында тек бір бөлім ғана белсенді бола алады.</para>
+              </listitem>
+              <listitem>
+                <para>Diag жалаушасы бөлімнің диагностика немесе қалпына келтіру үшін қолданылатынын білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>ESP — EFI 1-ші класты немесе UEFI 2-ші немесе 3-ші класты компьютерлерді жүктеу үшін қолданылатын EFI жүйелік бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Hidden жалаушасын кейбір коммерциялық операциялық жүйелер қолданады. Бұл жалауша бөлімді операциялық жүйеге көрінбейтін қылады.</para>
+              </listitem>
+              <listitem>
+                <para>HP-service жалаушасы Hewlett Packard қызметтік бөлімін білдіру үшін қолданылады.</para>
+              </listitem>
+              <listitem>
+                <para>Irst жалаушасы Intel Rapid Start технологиясының бөлімін анықтайды.</para>
+              </listitem>
+              <listitem>
+                <para>Legacy_boot жалаушасын кейбір арнайы мақсаттағы бағдарламалық қамтама бөлімнің жүктелетін болуы мүмкін екенін көрсету үшін қолданады.</para>
+              </listitem>
+              <listitem>
+                <para>LVM жалаушасы бөлімнің Логикалық томдар менеджері (LVM) арқылы қолданылатынын білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Msftdata жалаушасы Microsoft файлдық жүйелері (NTFS немесе FAT) бар бөлімдерді анықтайды.</para>
+              </listitem>
+              <listitem>
+                <para>Msftres жалаушасы Microsoft резервтелген бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>Prep жалаушасы PowerPC аппараттық құралындағы жүктеу бөлімін білдіреді.</para>
+              </listitem>
+              <listitem>
+                <para>RAID жалаушасы бөлімнің арзан дискілердің артық массивінде (RAID) қолданылатынын білдіреді.</para>
+              </listitem>
+            </itemizedlist></para>
+        </note>
+      </sect3>
+
+<!-- ============= To Check a Partition ============================== -->
+      <sect3 id="gparted-Check-partition">
+        <title>Бөлімді тексеру</title>
+        <para>Бөлімді тексеру файлдық жүйедегі мәселелерді табуға және түзетуге әрекет жасайды. Бөлімді тексеру сонымен қатар файлдық жүйені бүкіл бөлімді толтыру үшін үлкейтуге әрекет жасайды.</para>
+        <para>Бөлімді тексеру үшін: <orderedlist>
+            <listitem>
+              <para>Ажыратылған бөлімді таңдаңыз. <xref linkend="gparted-select-partition"/> қараңыз.</para>
+            </listitem>
+            <listitem>
+              <para><menuchoice><guimenu>Бөлім</guimenu><guimenuitem>Тексеру</guimenuitem></menuchoice> таңдаңыз. Қолданба тексеру операциясын <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетеді.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= End of Advanced Partition Actions ================= -->
+    </sect2>
+
+<!-- ============= Working with the Operation Queue ================== -->
+    <sect2 id="gparted-operation-queue">
+      <title>Операциялар кезегімен жұмыс істеу</title>
+
+<!-- ============= To Undo Last Operation ============================ -->
+      <sect3 id="gparted-undo-last-operation">
+        <title>Соңғы операцияны болдырмау</title>
+        <para>Операциялар кезегіндегі соңғы операцияны болдырмау үшін <menuchoice><guimenu>Түзету</guimenu><guimenuitem>Соңғы операцияны болдырмау</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel>Кезектегі операциялар</guilabel> панелінде көрсетілген кезектегі соңғы операцияны өшіреді. Егер кезекте операциялар қалмаса, қолданба <guilabel>Кезектегі операциялар</guilabel> панелін жабады.</para>
+      </sect3>
+
+<!-- ============= To Clear All Operations =========================== -->
+      <sect3 id="gparted-clear-all-operations">
+        <title>Барлық операцияларды тазарту</title>
+        <para>Кезектегі барлық операцияларды тазарту үшін <menuchoice><guimenu>Түзету</guimenu><guimenuitem>Барлық операцияларды тазарту</guimenuitem></menuchoice> таңдаңыз. Қолданба барлық операцияларды кезектен өшіреді және <guilabel>Кезектегі операциялар</guilabel> панелін жабады.</para>
+      </sect3>
+
+<!-- ============= To Apply All Operations =========================== -->
+      <sect3 id="gparted-apply-all-operations">
+        <title>Барлық операцияларды іске асыру</title>
+        <para>Барлық операцияларды іске асыру үшін: <orderedlist>
+            <listitem>
+              <para><menuchoice><guimenu>Түзету</guimenu><guimenuitem>Барлық операцияларды іске асыру</guimenuitem></menuchoice> таңдаңыз. Қолданба <guilabel>Операцияларды құрылғыға іске асыру</guilabel> сұхбат терезесін көрсетеді.</para>
+              <caution>
+                <para>Бөлімдерді түзету ДЕРЕКТЕРДІҢ ЖОҒАЛУЫНА әкеп соғуы мүмкін. Бөлімдерді түзету операцияларын іске асырмас бұрын деректеріңіздің сақтық көшірмесін жасауға кеңес беріледі.</para>
+              </caution>
+            </listitem>
+            <listitem>
+              <para><guibutton>Іске асыру</guibutton> батырмасын шертіңіз. Қолданба <guilabel>Кезектегі операцияларды іске асыру</guilabel> сұхбат терезесін көрсетеді. Қолданба кезектегі әрбір операцияны сіз оларды жасаған ретпен орындайды. Қолданба әрбір операция аяқталғанда қалып-күйдің жаңартылуын көрсетеді. <itemizedlist>
+                  <listitem>
+                    <para>Қосымша ақпаратты көру үшін <guibutton>Толығырақ</guibutton> батырмасын шертіңіз. Қолданба операциялар туралы толығырақ мәліметтерді көрсетеді.</para>
+                    <para>Әрбір операциядағы қадамдар туралы көбірек ақпарат алу үшін әр қадамның қасындағы бағдарша батырмасын шертіңіз.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Операциялар орындалып жатқанда оларды тоқтату үшін <guibutton>Бас тарту</guibutton> батырмасын шертіңіз. Қолданба сөндірілген <guibutton>Мәжбүрлі бас тарту (5)</guibutton> батырмасын көрсетіп, 5 секунд бойы кері санайды.</para>
+                    <note>
+                      <para><guibutton>Бас тарту</guibutton> деректердің тұтастығын қамтамасыз ету үшін қажет болса операцияларды тоқтатуды немесе кері қайтаруды бұйырады.</para>
+                    </note>
+                    <para>Егер операциялар 5 секундтан кейін тоқтамаса, қолданба <guibutton>Мәжбүрлі бас тарту</guibutton> батырмасын іске қосады.</para>
+                    <para>Операцияларды мәжбүрлі түрде тоқтату үшін <guibutton>Мәжбүрлі бас тарту</guibutton> батырмасын шертіңіз. Қолданба ескерту сұхбат терезесін көрсетеді.</para>
+                    <para>Кері қайтару операцияларының аяқталуына мүмкіндік беру үшін <guibutton>Операцияны жалғастыру</guibutton> батырмасын немесе кері қайтару операцияларын тоқтату үшін <guibutton>Операциядан бас тарту</guibutton> батырмасын шертіңіз.</para>
+                    <warning>
+                      <para><guibutton>Операциядан бас тарту</guibutton> операциялардың қауіпсіз кері қайтарылуын тоқтатады және файлдық жүйенің ҚАТТЫ зақымдалуына және деректердің жоғалуына әкеп соғуы мүмкін. Кері қайтарудың аяқталуына мүмкіндік беру үшін <guibutton>Операцияны жалғастыру</guibutton> батырмасын шерту ұсынылады.</para>
+                    </warning>
+                    <para>Қолданба операцияларды орындауды аяқтаған кезде <guibutton>Мәліметтерді сақтау</guibutton> және <guibutton>Жабу</guibutton> батырмалары көрсетіледі.</para>
+                  </listitem>
+                </itemizedlist></para>
+            </listitem>
+            <listitem>
+              <para>Егер барлық операцияларды іске асыру мәліметтерін сақтағыңыз келсе, <guibutton>Мәліметтерді сақтау</guibutton> батырмасын шертіңіз. Қолданба <guilabel>Мәліметтерді сақтау</guilabel> сұхбат терезесін көрсетеді. <orderedlist numeration="loweralpha">
+                  <listitem>
+                    <para>Егер сіз бастапқы файл атын өзгерткіңіз келсе, <guilabel>Аты</guilabel> мәтін өрісіне файл атын теріңіз.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Егер файлды /root бумасынан басқа бумаға сақтағыңыз келсе, <guibutton>Басқа бумаларды шолу</guibutton> батырмасын шертіңіз. Қолданба файлдық жүйе шолушысын көрсетеді.</para>
+                    <para>Буманы таңдау үшін файлдық жүйе шолушысын қолданыңыз.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Файлды сақтау үшін <guibutton>Сақтау</guibutton> батырмасын шертіңіз. Қолданба мәліметтер файлын сақтайды.</para>
+                  </listitem>
+                </orderedlist></para>
+              <caution>
+                <para>Егер сіз <application>darted</application> қолданбасын Live CD-ден пайдалансаңыз, түбірлік файлдық жүйе жедел жадында (RAM) болады. Live CD түбірлік файлдық жүйесіне сақталған барлық файлдар компьютерді өшірген кезде жоғалады.</para>
+                <para>Егер сіз darted мәліметтерін Live CD түбірлік файлдық жүйесіне сақтасаңыз, онда файлды тұрақтырақ жинақтауышқа көшіруіңіз керек. Тұрақтырақ жинақтауыш мысалдары — қатты диск немесе USB флеш-жады.</para>
+              </caution>
+            </listitem>
+            <listitem>
+              <para><guibutton>Жабу</guibutton> батырмасын шертіңіз. Қолданба <guilabel>Кезектегі операцияларды іске асыру</guilabel> сұхбат терезесін жабады. Қолданба барлық диск құрылғыларын қайта сканерлейді және <application>darted</application> терезесіндегі бөлімдер жаймасын жаңартады.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= End of Working with the Operation Queue =========== -->
+    </sect2>
+
+  </sect1>
+
+<!-- ============= Acquiring Darted on Live CD ====================== -->
+  <sect1 id="gparted-acquire-livecd">
+    <title>Darted қолданбасын Live CD-де алу</title>
+    <para>Live CD — жүктелетін операциялық жүйесі бар ықшам диск. Live CD компьютеріңізді осы дискіден жүктеуге мүмкіндік береді.</para>
+    <para><application>darted</application> қолданбасын Live CD-ден пайдаланудың келесі артықшылықтары бар: <itemizedlist>
+        <listitem>
+          <para>Сіз барлық бөлімдеріңізді түзете аласыз, себебі бөлімдер тіркелмеген.</para>
+        </listitem>
+        <listitem>
+          <para>Сіз жүктелетін операциялық жүйесі жоқ компьютерлерде де бөлімдерді түзете аласыз.</para>
+        </listitem>
+      </itemizedlist></para>
+    <para><application>darted</application> қолданбасы көптеген Live CD дистрибутивтерінде қолжетімді.</para>
+    <para>Құрамында <application>darted</application> бар Live CD бейнесін келесі веб-сайттардан жүктеп алуға болады: <itemizedlist>
+        <listitem>
+          <para>Darted Live CD <ulink type="http" url="https://gparted.org/livecd.php"/></para>
+        </listitem>
+        <listitem>
+          <para>SystemRescue (SystemRescueCD ретінде де белгілі) <ulink type="http" url="https://www.system-rescue.org"/></para>
+        </listitem>
+      </itemizedlist></para>
+    <tip>
+      <para>Darted Live CD бейнесін USB флеш-дискісіне жазуға болады.</para>
+      <para>Егер компьютеріңіз USB-ден жүктеле алса, <application>darted</application> қолданбасын USB флеш-дискісінен жүктеп пайдаланғанды жөн көруіңіз мүмкін.</para>
+    </tip>
+    <tip>
+      <para>CD бейне файлын жазу кезінде бос дискіні босқа шығындамау үшін келесі кеңестерді пайдаланыңыз:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Жүктеп алынған файлдың бақылау сомасы жүктеу бетінде жарияланған бақылау сомасына сәйкес келетініне көз жеткізіңіз.</para>
+        </listitem>
+        <listitem>
+          <para>.iso файлын бос CD-ге бейне ретінде жазғаныңызға сенімді болыңыз. Егер сіз .iso файлын бос CD-ге дерек ретінде жазсаңыз, диск компьютеріңізде жүктелмейді.</para>
+        </listitem>
+      </itemizedlist>
+    </tip>
+  </sect1>
+
+<!-- ============= Fixing Operating System Boot Problems ============= -->
+  <sect1 id="gparted-fix-operating-system-boot-problems">
+    <title>Операциялық жүйенің жүктелу мәселелерін шешу</title>
+    <para>Келесі әрекеттердің бірін орындаған кезде компьютеріңіз операциялық жүйені жүктей алмай қалуы мүмкін: <itemizedlist>
+        <listitem>
+          <para>Бөлімді өшіру.</para>
+        </listitem>
+        <listitem>
+          <para>Бөлімді жылжыту.</para>
+        </listitem>
+        <listitem>
+          <para>Басқа операциялық жүйені орнатып, негізгі жүктеу жазбасын (MBR) қайта жазу.</para>
+        </listitem>
+      </itemizedlist></para>
+    <para>Бақытымызға орай, жүктелмеу мәселесін жиі түзетуге болады.</para>
+    <para>Егер компьютеріңіз GRUB жүктеушісін қолданса, жүктеу мүмкіндігін қалпына келтіру үшін <xref linkend="gparted-fix-grub-boot-problem"/> қараңыз.</para>
+    <para lang="en">
+    If your computer does not use GRUB then you are advised to consult
+    documentation for your boot loader to learn how to fix the
+    problem.
+    You might consult the
+    <ulink type="http" url="https://gparted.org/faq.php">Darted FAQ</ulink>,
+    or the
+    <ulink type="http" url="https://gparted.org/forum.php">Darted forum</ulink>.
+    You might also search the Internet to learn how other people have
+    solved similar problems.
+    </para>
+
+<!-- ============= Fixing GRUB Boot Problem ========================== -->
+    <sect2 id="gparted-fix-grub-boot-problem">
+      <title>GRUB жүктелу мәселесін шешу</title>
+      <para>Grand Unified Boot loader (GRUB) көптеген GNU/Linux дистрибутивтерінде қолданылады. GRUB жүктелу мәселелерін шешу үшін алдымен GRUB-тың қай нұсқасы қолданылғанын анықтаудан бастаңыз.</para>
+      <para>GRUB-тың екі негізгі нұсқасы бар: <itemizedlist>
+          <listitem>
+            <para>GRUB 2 ретінде де белгілі GRUB 1.98 және одан жоғары нұсқаларды қамтиды. GRUB 2 GUID бөлім кестелерімен (GPT) де, msdos бөлім кестелерімен де жұмыс істейді.</para>
+          </listitem>
+          <listitem>
+            <para>GRUB Legacy, дәстүрлі түрде GRUB деп аталады, 0.9x және одан бұрынғы нұсқаларды қамтиды. GRUB Legacy тек msdos бөлім кестелерімен жұмыс істейді.</para>
+          </listitem>
+        </itemizedlist></para>
+      <para>GRUB 2 келесі GNU/Linux дистрибутивтерінде әдепкі жүктеуші ретінде қолданылады: <itemizedlist>
+          <listitem>
+            <para>CentOS 7 және одан жоғары</para>
+          </listitem>
+          <listitem>
+            <para>Debian 6 (Squeeze) және одан жоғары</para>
+          </listitem>
+          <listitem>
+            <para>Fedora 16 (Verne) және одан жоғары</para>
+          </listitem>
+          <listitem>
+            <para>openSUSE 12.2 және одан жоғары</para>
+          </listitem>
+          <listitem>
+            <para>Ubuntu 9.10 (Karmic Koala) және одан жоғары</para>
+          </listitem>
+        </itemizedlist></para>
+      <para>Егер сіз компьютеріңіздің GRUB 2 немесе GRUB Legacy қолданатынына сенімді болмасаңыз, жауапты интернеттен іздеп көруге болады.</para>
+
+<!-- ============= To Restore GRUB 2 ================================= -->
+      <sect3 id="gparted-restore-grub-2">
+        <title>GRUB 2 жүктеушісін қалпына келтіру</title>
+        <para>GRUB 2 жүктеушісін қалпына келтіру үшін келесі қадамдарды орындаңыз: <orderedlist>
+            <listitem>
+              <para>Darted Live немесе GNU/Linux дистрибутивіңіздің бейнесі сияқты Live тасушысынан жүктеліңіз. Терминал терезесін ашыңыз.</para>
+            </listitem>
+            <listitem>
+              <para>Сіздің GNU/Linux дистрибутивіңіз үшін / файлдық жүйесі қай бөлімде екенін анықтаңыз.</para>
+              <para>Диск құрылғыңыздағы бөлімдерді тізімдеу үшін Darted қолданыңыз. GNU/Linux / файлдық жүйесі бар бөлімді табыңыз. Бұл Linux бөлімі ext2, ext3, ext4 немесе btrfs сияқты файлдық жүйені қолдануы мүмкін.</para>
+              <note>
+                <para>Егер / бөлімі LVM-де болса, онда Логикалық томдар менеджері белсенді болуы тиіс. LVM-ді келесі командамен іске қосуға болады: <screen><prompt># </prompt><command>vgchange</command> -a y</screen></para>
+                <para>LVM-де диск бөлімінің баламасы — Логикалық том (Logical Volume). Логикалық томдарды келесі командамен тізімдеуге болады: <screen><prompt># </prompt><command>lvscan</command></screen></para>
+              </note>
+              <note>
+                <para>Егер / бөлімі RAID-те болса, онда RAID белсенді болуы тиіс. Linux бағдарламалық RAID-ін келесі командамен іске қосуға болады: <screen><prompt># </prompt><command>mdadm</command> --assemble --scan</screen></para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Тіркеу нүктесі бумасын келесіні теру арқылы жасаңыз (әкімші ретінде): <screen><prompt># </prompt><command>mkdir</command> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>/ бөлімін тіркеу нүктесі бумасына тіркеңіз. Мысалы, / файлдық жүйесі /dev/sda5 бөлімінде орналасқан деп есептейік. Келесіні теріңіз (әкімші ретінде): <screen><prompt># </prompt><command>mount</command> <replaceable>/dev/sda5</replaceable> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>Егер сізде бөлек /boot бөлімі болса (мысалы, /dev/sda3), онда қосымша қадам қажет. /boot бөлімін /tmp/mydir/boot нүктесіне келесіні теру арқылы тіркеңіз (әкімші ретінде): <screen><prompt># </prompt><command>mount</command> <replaceable>/dev/sda3</replaceable> /tmp/mydir/boot</screen></para>
+              <note>
+                <para>Егер сіз бөлек жүктеу (boot) бөлімі бар-жоғын білмесеңіз, онда ол жоқ шығар және бұл қадамды өткізіп жіберуге болады.</para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Түбірлік ортаны өзгертуге келесіні теру арқылы дайындалыңыз (әкімші ретінде): <screen><prompt># </prompt><command>mount</command> --bind /dev /tmp/mydir/dev</screen> <screen><prompt># </prompt><command>mount</command> --bind /proc /tmp/mydir/proc</screen> <screen><prompt># </prompt><command>mount</command> --bind /sys /tmp/mydir/sys</screen></para>
+            </listitem>
+            <listitem>
+              <para>Түбірлік ортаны келесіні теру арқылы өзгертіңіз (әкімші ретінде): <screen><prompt># </prompt><command>chroot</command> /tmp/mydir</screen></para>
+            </listitem>
+            <listitem>
+              <para>Жүктеу құрылғысына GRUB 2-ні қайта орнатыңыз. Бөлім атауы емес, құрылғы атауы қолданылатынына назар аударыңыз. Мысалы, егер / бөлімі /dev/sda5 болса, онда құрылғы /dev/sda болады.</para>
+              <para>Debian, Ubuntu және GNU/Linux дистрибутивтерінің басқа тармақтары үшін келесі команданы енгізіңіз (әкімші ретінде): <screen><prompt># </prompt><command>grub-install</command> <replaceable>/dev/sda</replaceable></screen></para>
+              <para>CentOS, Fedora, openSUSE және GNU/Linux дистрибутивтерінің басқа тармақтары үшін келесі команданы енгізіңіз (әкімші ретінде): <screen><prompt># </prompt><command>grub2-install</command> <replaceable>/dev/sda</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para>chroot ортасынан келесіні теру арқылы шығыңыз (әкімші ретінде): <screen><prompt># </prompt><command>exit</command></screen></para>
+            </listitem>
+            <listitem>
+              <para>Компьютеріңізді қайта жүктеңіз.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+
+<!-- ============= To Restore GRUB Legacy ============================ -->
+      <sect3 id="gparted-restore-grub-legacy">
+        <title>GRUB Legacy жүктеушісін қалпына келтіру</title>
+        <para>GRUB Legacy жүктеушісін қалпына келтіру үшін келесі қадамдарды орындаңыз: <orderedlist>
+            <listitem>
+              <para>GNU/Linux дистрибутивіңіздің бейнесі сияқты Live тасушысынан жүктеліңіз. Терминал терезесін ашыңыз.</para>
+              <note>
+                <para>Live тасушысында GRUB Legacy жүктеушісі болуы керек. Егер дистрибутивіңіз GRUB Legacy қолданса, онда дистрибутивтің Live тасушысында да GRUB Legacy болады.</para>
+              </note>
+            </listitem>
+            <listitem>
+              <para>Командалық жолдан <application>grub</application> қолданбасын іске қосыңыз (әкімші ретінде). <screen><prompt># </prompt><command>grub</command></screen></para>
+            </listitem>
+            <listitem>
+              <para><application>grub</application> stage1 қайда орналасқанын келесілердің бірін қолданып табыңыз:</para>
+              <para>Егер /boot бумасы / бөлімінде сақталса, келесі команданы қолданыңыз: <screen><prompt>grub&gt; </prompt><command>find</command> /boot/grub/stage1</screen> Егер /boot бумасы / бөлімінен басқа бөлімде сақталса, келесі команданы қолданыңыз: <screen><prompt>grub&gt; </prompt><command>find</command> /grub/stage1</screen></para>
+              <para><command>find</command> командасының нәтижесі келесідей болуы мүмкін: <screen><computeroutput> <replaceable>(hd0,0)</replaceable></computeroutput></screen> Егер команда нәтижесінде бірнеше жол көрсетілсе, <application>grub</application> үшін қай құрылғыны қолданатыныңызды өзіңіз шешуіңіз керек.</para>
+            </listitem>
+            <listitem>
+              <para><application>grub</application> түбірлік құрылғысын <command>find</command> командасы қайтарған құрылғыны көрсету арқылы орнатыңыз. Бұл жүктеу (boot) бумасы бар бөлім болуы керек. <screen><prompt>grub&gt; </prompt>root <replaceable>(hd0,0)</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para><application>grub</application> жүктеушісін Master Boot Record (MBR) ішіне келесі командамен қайта орнатыңыз: <screen><prompt>grub&gt; </prompt>setup <replaceable>(hd0)</replaceable></screen></para>
+              <para>Егер сіз <application>grub</application> жүктеушісін бөлімнің жүктеу секторына орнатқыңыз келсе, бөлімді келесідей көрсетіңіз: <screen><prompt>grub&gt; </prompt>setup <replaceable>(hd0,0)</replaceable></screen></para>
+            </listitem>
+            <listitem>
+              <para><application>grub</application> қолданбасынан шығыңыз. <screen><prompt>grub&gt; </prompt>quit</screen></para>
+            </listitem>
+            <listitem>
+              <para>Компьютеріңізді қайта жүктеңіз.</para>
+            </listitem>
+          </orderedlist></para>
+      </sect3>
+    </sect2>
+
+<!-- ============= End of Fixing Operating System Boot Problems ====== -->
+  </sect1>
+
+<!-- ============= Recovering Partition Tables ======================= -->
+  <sect1 id="gparted-recover-partition-table">
+    <title>Бөлім кестелерін қалпына келтіру</title>
+    <para>Егер сіз бөлімдер кестесін байқаусызда қайта жазып алсаңыз, оны қалпына келтіру мүмкіндігі бар.</para>
+    <para><application>testdisk</application> қолданбасы жоғалған бөлімдерді қалпына келтіруге көмектесу үшін жасалған. <application>testdisk</application> туралы қосымша ақпарат алу үшін <ulink type="http" url="https://www.cgsecurity.org/wiki/TestDisk"/> қараңыз.</para>
+    <para>Егер бөлімдер табылмаса, деректеріңізді құтқарудың басқа нұсқалары бар. <application>photorec</application> қолданбасы жоғалған файлдардың көптеген түрлерін қалпына келтіруге көмектесу үшін жасалған. <application>photorec</application> туралы қосымша ақпарат алу үшін <ulink type="http" url="https://www.cgsecurity.org/wiki/PhotoRec"/> қараңыз.</para>
+    <para><application>testdisk</application> және <application>photorec</application> қолданбалары <xref linkend="gparted-acquire-livecd"/> бөлімінде көрсетілген әрбір Live CD құрамына кіреді.</para>
+  </sect1>
+
+</article>

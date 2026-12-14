@@ -1,0 +1,30 @@
+#!/bin/sh
+# minihud AppImage. First start: installs minihud into ~/.local/share/minihud (commands minihud and minihud-settings, menu entry);
+# when this version is installed already, nothing is installed. Then: no arguments = the settings window; GAME [ARGS] = the game with minihud;
+# --test = self-check; --help.
+V=0.5
+HERE="$(dirname "$(readlink -f "$0")")"; L="$HERE/usr/lib/minihud"; export PYTHONDONTWRITEBYTECODE=1
+D="$HOME/.local/share/minihud"; B="$HOME/.local/bin"; A="$HOME/.local/share/applications/minihud-settings.desktop"
+say() { echo "minihud: $*" >&2; }
+command -v python3 >/dev/null || { say "needs python3"; exit 1; }
+case "${1:-}" in -h|--help) echo "${APPIMAGE:-$0} [GAME ARGS | --settings | --test]: installs minihud $V once, then opens the settings or runs the game with minihud"; exit 0 ;;
+                 --test) exec python3 "$L/minihud" --test ;; esac
+installed() { [ "$(cat "$D/version" 2>/dev/null)" = "$V" ] && [ -x "$D/$V/minihud" ] && [ "$(readlink -f "$B/minihud")" = "$(readlink -f "$D/$V/minihud")" ]; }
+install_it() {
+  for f in "$B/minihud" "$B/minihud-settings"; do
+    if [ -e "$f" ] && [ ! -L "$f" ]; then say "$f is a file, not a link: not installing over it"; return 1; fi
+  done
+  mkdir -p "$D/$V.new" "$B" "${A%/*}" "$HOME/.local/share/icons/hicolor/scalable/apps" || return 1
+  cp "$L"/* "$D/$V.new/" && rm -rf "$D/$V" && mv "$D/$V.new" "$D/$V" || return 1
+  { echo "$(date '+%F %T') before $V:"; for f in "$B/minihud" "$B/minihud-settings"; do echo "$f -> $(readlink "$f" 2>/dev/null)"; done; } >> "$D/install.log"
+  ln -sfn "$D/$V/minihud" "$B/minihud" && ln -sfn "$D/$V/minihud-settings" "$B/minihud-settings" || return 1
+  cp "$HERE/minihud.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/minihud.svg"
+  printf '%s\n' '[Desktop Entry]' Type=Application 'Name=minihud settings' 'Comment=FPS, GPU and CPU inside Vulkan games' \
+    "Exec=\"$B/minihud-settings\"" Icon=minihud 'Categories=Settings;Game;' > "$A"
+  echo "$V" > "$D/version"; say "minihud $V installed ($B/minihud, $B/minihud-settings)"
+}
+if installed || install_it; then L="$D/$V"; else say "runs from the AppImage, not installed"; fi
+case "${1:-}" in
+  ""|--settings) [ $# -gt 0 ] && shift; exec python3 "$L/minihud-settings" "$@" ;;
+  *) exec python3 "$L/minihud" "$@" ;;
+esac

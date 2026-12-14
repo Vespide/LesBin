@@ -1,0 +1,43 @@
+Cantarell
+D050000L
+DejaVu Math TeX Gyre
+DejaVu Sans
+DejaVu Sans,DejaVu Sans Condensed
+DejaVu Sans,DejaVu Sans Light
+DejaVu Sans Mono
+DejaVu Serif
+DejaVu Serif,DejaVu Serif Condensed
+Fira Sans
+Fira Sans,Fira Sans Book
+Fira Sans,Fira Sans Eight
+Fira Sans,Fira Sans ExtraBold
+Fira Sans,Fira Sans ExtraLight
+Fira Sans,Fira Sans Four
+Fira Sans,Fira Sans Hair
+Fira Sans,Fira Sans Heavy
+Fira Sans,Fira Sans Light
+Fira Sans,Fira Sans Medium
+Fira Sans,Fira Sans SemiBold
+Fira Sans,Fira Sans Thin
+Fira Sans,Fira Sans Two
+Fira Sans,Fira Sans Ultra
+Fira Sans,Fira Sans UltraLight
+Lato,Lato Hairline
+Lato,Lato Heavy
+Lato,Lato Light
+Lato,Lato Medium
+Lato,Lato Semibold
+Lato,Lato Thin
+Liberation Serif
+Minisyste
+Nimbus Roman
+Open Sans
+Open Sans,Open Sans Extrabold
+Open Sans,Open Sans Light
+Open Sans,Open Sans Semibold
+Standard Symbols PS
+Steel Tongs
+URW Bookman
+URW Gothic
+Weather Icons
+Z003

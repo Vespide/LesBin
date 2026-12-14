@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""minihud 0.5 <game> [args]: FPS, GPU and CPU load and temperature inside a Vulkan game (X11 or Wayland). Stdlib only (+ FreeType of the system for fonts).
+The layer in the game copies the picture made here into the frame, so there is no window above the game, and keeps the FPS limit.
+minihud --attach PID FILE: started by the layer itself in minihud-global mode."""
+import collections, ctypes as C, glob, mmap, os, select, sys, time
+import minihud_config as config, minihud_font as F
+
+# ---- EDIT HERE ----
+X, Y = 10, 10         # position in the picture, pixels
+OUTLINE = 1           # black edge, pixels (0 = none); font and size are in minihud-settings
+INTERVAL = 1.0        # seconds between updates
+CPU = 0xFFFFFF        # white, load and temperature
+GPU = 0x00FF00        # green, load and temperature
+FPS = 0xFF69B4        # pink
+WINDOW = 60           # seconds counted by FPS AVG and FPS LOW 1%
+ORDER = ['fps', 'gpu', 'gputemp', 'cpu', 'cputemp']  # top to bottom
+# -------------------
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+COLOR = {'cpu': CPU, 'cputemp': CPU, 'gpu': GPU, 'gputemp': GPU, 'fps': FPS}
+def cpu_times():
+    with open('/proc/stat') as f:
+        t = [int(v) for v in f.readline().split()[1:9]]  # guest time is already inside user time
+    return sum(t), t[3] + t[4]
+
+def cpu_percent(a, b):
+    total = b[0] - a[0]
+    return max(0, min(100, round(100 * (1 - (b[1] - a[1]) / total)))) if total > 0 else 0
+
+def read_int(path):
+    try:
+        with open(path) as f: return int(f.read())
+    except (OSError, TypeError, ValueError):
+        return None
+
+def first(pattern):
+    return next(iter(sorted(glob.glob(pattern))), None)
+
+def celsius(milli):
+    return None if milli is None else max(0, round(milli / 1000))
+
+def show(value, unit):
+    return '' if value is None else f'{value}{unit}'
+
+def cpu_temp_path():
+    for d in glob.glob('/sys/class/hwmon/hwmon*'):
+        try:
+            with open(d + '/name') as f: name = f.read().strip()
+        except OSError:
+            continue
+        if name in ('k10temp', 'zenpower', 'coretemp'): return d + '/temp1_input'  # AMD, AMD, Intel
+
+def gpu_reader():
+    """Function returning (load, temperature, core MHz), None = unknown. NVIDIA first; shortcut: first GPU only, add an index for several."""
+    try:
+        n, h, u, t, m = C.CDLL('libnvidia-ml.so.1'), C.c_void_p(), (C.c_uint * 2)(), C.c_uint(), C.c_uint()
+        n.nvmlDeviceGetUtilizationRates, n.nvmlDeviceGetTemperature, n.nvmlDeviceGetClockInfo
+        if n.nvmlInit_v2() == 0 and n.nvmlDeviceGetHandleByIndex_v2(0, C.byref(h)) == 0:
+            return lambda: (u[0] if n.nvmlDeviceGetUtilizationRates(h, u) == 0 else None,
+                            t.value if n.nvmlDeviceGetTemperature(h, 0, C.byref(t)) == 0 else None,
+                            m.value if n.nvmlDeviceGetClockInfo(h, 0, C.byref(m)) == 0 else None)  # 0 = graphics
+    except (OSError, AttributeError):
+        pass
+    load = first('/sys/class/drm/card*/device/gpu_busy_percent')
+    hwmon = os.path.dirname(load) + '/hwmon/hwmon*/' if load else None
+    temp, freq = (first(hwmon + f) if hwmon else None for f in ('temp1_input', 'freq1_input'))  # freq1 = sclk, Hz
+    return lambda: (read_int(load), celsius(read_int(temp)), mhz(read_int(freq)))
+
+def mhz(hertz):
+    return None if hertz is None else round(hertz / 1e6)
+
+MAX_W, MAX_H, MAX_RECTS, RING = 512, 384, 8192, 16384  # the same numbers are in shared.h
+
+class Rect(C.Structure):
+    _fields_ = [(n, C.c_uint16) for n in 'xywh']
+
+class Frame(C.Structure):
+    _fields_ = [('x', C.c_uint32), ('y', C.c_uint32), ('w', C.c_uint32), ('h', C.c_uint32), ('n', C.c_uint32),
+                ('rect', Rect * MAX_RECTS), ('pixel', C.c_uint32 * (MAX_W * MAX_H))]
+
+class Shared(C.Structure):
+    _fields_ = [('frames', C.c_uint64), ('version', C.c_uint32), ('fps_limit', C.c_uint32),
+                ('time', C.c_uint64 * RING), ('frame', Frame)]
+
+def picture(values, font):
+    """(width, height, {(x, y): color}) of the HUD; pixels that are not in it stay transparent."""
+    body, top = {}, OUTLINE
+    for k in ORDER:
+        for x, y in F.text_pixels(font, values[k], top): body[x + OUTLINE, y] = COLOR[k]
+        top += font.line
+    if not body: return 1, 1, {}
+    edge = {(x + dx, y + dy) for x, y in body for dy in range(-OUTLINE, OUTLINE + 1) for dx in range(-OUTLINE, OUTLINE + 1)}
+    x0, y0 = min(x for x, _ in edge), min(y for _, y in edge)  # glyphs may reach left of their start
+    px = {(x - x0, y - y0): body.get((x, y), 0) for x, y in edge}
+    return max(x for x, _ in px) + 1, max(y for _, y in px) + 1, px
+
+def rects(pixels):
+    """Few rectangles that cover exactly these pixels, without overlap."""
+    rows, runs = {}, []
+    for x, y in pixels: rows.setdefault(y, []).append(x)
+    open_ = {}  # (x, w) -> rectangle that reached the row above
+    for y in sorted(rows):
+        xs, now = sorted(rows[y]), []
+        start = prev = xs[0]
+        for x in xs[1:] + [None]:
+            if x is not None and x == prev + 1: prev = x; continue
+            now.append((start, prev - start + 1))
+            if x is not None: start = prev = x
+        new = {}
+        for key in now:
+            r = open_.get(key)
+            if r and r[1] + r[3] == y: r[3] += 1
+            else: r = [key[0], y, key[1], 1]; runs.append(r)
+            new[key] = r
+        open_ = new
+    return runs
+
+def publish(shm, w, h, pixels):
+    runs = rects(pixels)
+    if len(runs) > MAX_RECTS or w > MAX_W or h > MAX_H: raise ValueError('picture too big, use a smaller size')
+    f = shm.frame
+    shm.version += 1  # odd: the layer must not read now
+    f.x, f.y, f.w, f.h, f.n = X, Y, w, h, len(runs)
+    for i, r in enumerate(runs): f.rect[i] = Rect(*r)
+    C.memset(f.pixel, 0, w * h * 4)
+    for (x, y), c in pixels.items(): f.pixel[y * w + x] = c
+    shm.version += 1  # even: ready
+
+class FrameTimes:
+    """Frame durations of the last WINDOW seconds."""
+    def __init__(self):
+        self.read, self.last, self.frames = 0, None, collections.deque()  # (end, duration), ns
+
+    def update(self, shm, count, now):
+        for i in range(max(self.read, count - RING), count):
+            t = shm.time[i % RING]
+            if self.last is not None and t <= self.last: continue
+            if self.last is not None: self.frames.append((t, t - self.last))
+            self.last = t
+        self.read = count
+        while self.frames and self.frames[0][0] < now - WINDOW * 10**9: self.frames.popleft()
+
+    def rate(self, now):
+        """FPS of the frames that ended in the last second (0 = none): frame times, not a count, so a steady 50 shows 50."""
+        d = [x for end, x in self.frames if end >= now - 10**9]
+        return len(d) * 1e9 / sum(d) if d else 0.0
+
+    def stats(self):
+        """(average FPS, FPS of the slowest 1 % of the frames), None = no frames."""
+        if not self.frames: return None, None
+        d = sorted(x for _, x in self.frames)
+        worst = d[-max(1, len(d) // 100):]
+        return len(d) * 1e9 / sum(d), len(worst) * 1e9 / sum(worst)
+
+def fps_text(v):
+    return '' if v is None else str(min(9999, round(v)))
+
+def compose(fps, avg, low, load, temp, clock, cpu, cputemp, on):
+    """The text of every line; on = the settings."""
+    row = [fps_text(fps)] + [fps_text(v) for v, k in ((avg, 'fps_avg'), (low, 'fps_low')) if on[k]]
+    return {'fps': ' '.join(f'{t:<3}' for t in row).rstrip(),
+            'gpu': ' '.join(filter(None, (show(load, '%'), show(clock, 'MHz') if on['gpu_clock'] else ''))),
+            'gputemp': show(temp, "C'"), 'cpu': show(cpu, '%'), 'cputemp': show(cputemp, "C'")}
+
+def hud(game, shm):
+    gpu, cputemp, poll, times = gpu_reader(), cpu_temp_path(), select.poll(), FrameTimes()
+    poll.register(game, select.POLLIN)
+    shm.fps_limit = config.load()['fps_limit']
+    c = cpu_times()
+    while not poll.poll(INTERVAL * 1000):  # readable = the game has ended
+        on = config.load()
+        shm.fps_limit = on['fps_limit']
+        c2, n2, now, g = cpu_times(), shm.frames, time.monotonic_ns(), gpu()
+        times.update(shm, n2, now)
+        v = compose(times.rate(now) if n2 else None, *times.stats(), *g, cpu_percent(c, c2), celsius(read_int(cputemp)), on)
+        try: publish(shm, *picture(v, F.get(on['font'], on['size'])))
+        except ValueError: publish(shm, *picture(v, F.Pixel(21)))  # too big for the layer: the built-in font
+        c = c2
+
+def attach(pid, path):
+    """minihud-global: the layer of a program made FILE and started this; draw for it until it ends."""
+    rt = os.environ.get('XDG_RUNTIME_DIR', '')
+    if not (rt and path == f'{rt}/minihud-g{int(pid)}'): sys.exit('minihud --attach: not a file of the layer')
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW)
+        try:
+            if os.fstat(fd).st_size < C.sizeof(Shared): sys.exit('minihud --attach: file too small')
+            shm = Shared.from_buffer(mmap.mmap(fd, C.sizeof(Shared)))
+        finally: os.close(fd)
+        hud(os.pidfd_open(int(pid)), shm)
+    finally:
+        try: os.unlink(path)
+        except OSError: pass
+
+def main(argv):
+    if not argv: sys.exit(__doc__)
+    if argv[0] == '--attach' and len(argv) == 3: return attach(argv[1], argv[2])
+    lib = HERE + '/libminihud.so'
+    if not os.path.exists(lib): sys.exit(f'{lib} is missing: run {HERE}/install.sh')
+    path = f"{os.environ.get('XDG_RUNTIME_DIR', '/tmp')}/minihud-{os.getpid()}"
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    os.ftruncate(fd, C.sizeof(Shared))
+    shm = Shared.from_buffer(mmap.mmap(fd, C.sizeof(Shared)))
+    os.close(fd)
+    game = os.pidfd_open(os.getpid())
+    child = os.fork()
+    if child == 0:  # forked twice: the game does not get a child it does not know about
+        try:
+            os.setsid()
+            if os.fork() == 0: hud(game, shm)
+            else: os._exit(0)
+        except BaseException as e:
+            print('minihud:', e, file=sys.stderr, flush=True)
+        try: os.unlink(path)
+        except OSError: pass
+        os._exit(0)
+    os.waitpid(child, 0)
+    env = dict(os.environ, MINIHUD_SHM=path, DISABLE_MANGOHUD='1', DISABLE_MINIHUD='1')  # DISABLE_MINIHUD: not the minihud-global layer as well
+    env.pop('MANGOHUD', None)
+    for var, value in (('VK_ADD_LAYER_PATH', HERE), ('VK_INSTANCE_LAYERS', 'VK_LAYER_MINIHUD')):
+        env[var] = ':'.join(filter(None, (env.get(var), value)))
+    try: os.execvpe(argv[0], argv, env)
+    except OSError as e: sys.exit(f'minihud: {argv[0]}: {e.strerror}')
+
+def test():
+    assert cpu_percent((100, 50), (200, 75)) == 75
+    assert cpu_percent((100, 50), (100, 50)) == 0
+    assert all(len(g.split()) == 7 and all(len(r) == 5 for r in g.split()) for g in F.GLYPH.values())
+    assert (celsius(40750), celsius(-5000), celsius(None), read_int(None)) == (41, 0, None, None)
+    assert (show(65, "C'"), show(0, '%'), show(None, '%')) == ("65C'", '0%', '')
+    on = dict.fromkeys(config.DEFAULT, True)
+    v = compose(59.6, 58, 45.4, 99, 61, 1890, 7, 47, on)
+    assert v == {'fps': '60  58  45', 'gpu': '99% 1890MHz', 'gputemp': "61C'", 'cpu': '7%', 'cputemp': "47C'"}
+    assert list(v) == ORDER and all(set(t) <= set(F.GLYPH) for t in v.values())
+    assert compose(59.6, 58, 45, 99, 61, 1890, 7, 47, config.DEFAULT) | {'fps': '60', 'gpu': '99%'} == v | {'fps': '60', 'gpu': '99%'}
+    assert compose(60, 58, 45, 99, 61, 1890, 7, 47, config.DEFAULT)['fps'] == '60'
+    assert compose(60, 58, 45, 99, 61, 1890, 7, 47, on | {'fps_avg': False})['fps'] == '60  45'
+    assert set(compose(*[None] * 8, on).values()) == {''} and picture(compose(*[None] * 8, on), F.Pixel(21))[2] == {}
+    shm, ft = Shared(), FrameTimes()
+    for i in range(1000): shm.time[i] = 10**9 + i * 10**7 + (9 * 10**7 if i >= 500 else 0)  # 100 FPS, one frame of 100 ms
+    ft.update(shm, 1000, shm.time[999])
+    assert round(ft.rate(shm.time[999])) == 100 and ft.rate(shm.time[999] + 2 * 10**9) == 0
+    avg, low = ft.stats()
+    assert len(ft.frames) == 999 and round(avg, 1) == round(999 / 10.08, 1) and round(low, 1) == round(9 / 0.18, 1)
+    shm.time[1000] = 5; ft.update(shm, 1001, shm.time[999])   # a time that goes back is skipped
+    assert len(ft.frames) == 999
+    ft.update(shm, 1001, shm.time[999] + (WINDOW + 1) * 10**9)  # too old
+    assert ft.stats() == (None, None)
+    ft2 = FrameTimes(); ft2.update(shm, RING + 500, 0)          # more frames than the ring holds
+    assert ft2.read == RING + 500
+    v = compose(99999, 99999, 99999, 100, 100, 8888, 100, 100, on)  # widest text
+    fonts = [F.Pixel(21), F.Pixel(max(F.SIZES))] + [F.get(f, s) for f in ('DejaVu Sans', 'DejaVu Sans Mono') for s in (min(F.SIZES), max(F.SIZES))]
+    for font in fonts:  # every font and size the settings allow must fit the layer
+        w, h, px = picture(v, font)
+        rs = rects(px)
+        cover = [(x, y) for r in rs for y in range(r[1], r[1] + r[3]) for x in range(r[0], r[0] + r[2])]
+        assert sorted(cover) == sorted(px) and len(cover) == len(set(cover))  # exact, no overlap
+        assert w <= MAX_W and h <= MAX_H and len(rs) <= MAX_RECTS, (type(font).__name__, w, h, len(rs))
+        assert all(0 <= x < w and 0 <= y < h for x, y in px) and FPS in px.values() and 0 in px.values()
+    w, h, px = picture(v, F.Pixel(21))
+    assert px[OUTLINE + 2 * 3, OUTLINE] == FPS  # the former look: dots of 3 pixels
+    rs = rects(px)
+    shm = Shared()
+    publish(shm, w, h, px)
+    assert (shm.version, shm.frame.n, shm.frame.w) == (2, len(rs), w)
+    lib = HERE + '/libminihud.so'
+    if os.path.exists(lib): assert C.CDLL(lib).minihud_shared_size() == C.sizeof(Shared)
+    shm.fps_limit = 60; assert bytes(shm)[12:16] == (60).to_bytes(4, 'little')  # where the layer reads it
+    for bad in (('1', '/tmp/x'), ('1', os.environ.get('XDG_RUNTIME_DIR', '') + '/minihud-g2')):
+        try: attach(*bad); raise AssertionError(bad)
+        except SystemExit: pass
+    print(f'minihud OK ({len(rs)} rectangles, {len(fonts)} fonts)')
+
+if __name__ == '__main__':
+    test() if sys.argv[1:] == ['--test'] else main(sys.argv[1:])

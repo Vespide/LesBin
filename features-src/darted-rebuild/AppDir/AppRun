@@ -1,0 +1,44 @@
+#!/bin/sh
+# Darted AppImage entry point.
+#
+# As a user: polkit can only start a root-owned program without a password, so on the
+# first run (and after an update) copy this AppImage to /opt/darted and install the
+# polkit policy, asking for the password once.  Then start that copy as root through
+# pkexec, which the policy allows without a password.  Changes still ask for it.
+#
+# As root: point the bundled program at its libraries and data, and run the darted
+# wrapper (automount inhibition, single instance).
+
+HERE=$(dirname "$(readlink -f "$0")")
+INSTALLED=/opt/darted/darted.AppImage
+POLICY=/usr/share/polkit-1/actions/org.darted.policy
+
+if [ "$(id -u)" != 0 ]; then
+	if [ -z "$APPIMAGE" ]; then
+		echo "Run Darted from its AppImage file." >&2
+		exit 1
+	fi
+	if ! cmp -s "$APPIMAGE" "$INSTALLED" || ! cmp -s "$HERE/org.darted.policy" "$POLICY"; then
+		# Root cannot read this user's FUSE mount, so hand the policy over in a private directory.
+		TMP=$(mktemp -d) || exit 1
+		cp "$HERE/org.darted.policy" "$TMP/"
+		pkexec sh -c 'install -D -m 755 "$1" "$3" && install -D -m 644 "$2" "$4"' \
+		       sh "$APPIMAGE" "$TMP/org.darted.policy" "$INSTALLED" "$POLICY"
+		status=$?
+		rm -rf "$TMP"
+		[ $status = 0 ] || exit $status
+	fi
+	# Not exec: Darted asks polkit for the password on behalf of this user process.
+	pkexec "$INSTALLED" "$@"
+	exit $?
+fi
+
+# libparted (built on Debian/Ubuntu) needs libdevmapper.so.1.02.1; LesBin/Void, Arch and Fedora name the same library
+# libdevmapper.so.1.02. The bundled copy (Void's device-mapper 2.03.44; all 19 functions libparted uses are in it) only where
+# the system has none under that name: the directory holds nothing else, so the programs Darted runs keep their own libraries.
+ldconfig -p 2>/dev/null | grep -q 'libdevmapper\.so\.1\.02\.1 ' ||
+	export LD_LIBRARY_PATH="$HERE/usr/lib/compat${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export APPDIR="$HERE"
+export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export DARTEDBIN="$HERE/usr/libexec/dartedbin"
+exec "$HERE/usr/bin/darted" "$@"
