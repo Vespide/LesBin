@@ -67,6 +67,17 @@ Codex finding: Nemo 2.6 GiB of PSS, Cinnamon 232 MiB, Nemo desktop 34 MiB. Singl
 [ ] Integrate only the settings whose benefit is reproducible and free of regression; keep an option to return to the standard profile.
 runit documentation: https://docs.voidlinux.org/config/services/index.html
 
+7. UPDATE MANAGER (Linux Mint style)
+[x] Cinnamon Settings module "Update Manager": XBPS update list (package, installed version, new version, kernel/driver/xbps/system type, size), "Check for updates" and "Install updates" buttons. Backend overlay/usr/libexec/lesbin/updates.py, Polkit action org.lesbin.control.updates.
+[x] Automatic savepoint before updating; xbps updated first when required; checks afterwards: LesBin identity, bootable kernel, NVIDIA DKMS, reboot advice.
+[x] Local packages: Waterfox detected (GitHub BrowserWorks) and updated (CDN archive, xbps package rebuilt in /var/lib/lesbin-control/localrepo). Conky Manager 2: new upstream commit detected, built with valac (vala, gcc, pkg-config and glib/gtk3/libgee/json-glib -devel installed on demand after the savepoint), xbps package rebuilt; version 2.7.YYYYMMDD.
+[x] .deb applications (deb-install, ubuntu-deb container): "Check .deb apps" / "Update .deb apps" buttons (apt in the container, no root). Packages converted with --native have no upstream source and are not tracked.
+[x] Request: pin the Update Manager to the Cinnamon panel (pin to panel): lesbin-updates.desktop launcher (cinnamon-settings lesbin_updates, icon software-update-available), added to the default panel launchers (90_void-deb gschema override) and to the menu; check the result on a fresh install.
+[ ] Test in a VM on an installed 0.15 image with a lagging repository: check, apply, reboot, restore the savepoint.
+[ ] Waterfox publishes no checksum: HTTPS trust plus the SHA-512 shown in the log; strengthen if one is published.
+[ ] No package-by-package selection (Void forbids partial upgrades).
+[ ] Possible follow-up: periodic automatic check with a tray notification (like mintUpdate), per-package risk levels.
+
 DEVELOPMENT ORDER
 0. Repository audit and Nemo/Cinnamon baseline measurements (first concrete task).
 1. Shared backend and Savepoints; test the recovery.
@@ -80,7 +91,7 @@ DEVELOPMENT ORDER
 [ ] Successful ISO build, logs kept, SHA-256 and package manifest.
 [ ] Live boot and Calamares installation in a UEFI VM; BIOS if supported, otherwise documented limitation.
 [ ] Reboot of the installed system, Cinnamon session, runit, network, audio and devices.
-[ ] Five modules visible and working; tests of permissions, cancellations, errors and protections.
+[ ] Six modules visible and working; tests of permissions, cancellations, errors and protections.
 [ ] Recovery, kernel, Limine and driver tests; physical GPU tests if hardware available.
 [ ] Tests of both .deb modes on compatible trusted packages; no promise of universal compatibility.
 [ ] Cinnamon/Nemo comparison before/after, repeated measurements and gaming results with no observed regression.

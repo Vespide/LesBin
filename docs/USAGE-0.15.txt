@@ -45,6 +45,8 @@ applied by limine-update to the new menus. The other EFI loaders are discovered
 by the existing generator.
 
 Update Manager
+A launcher is pinned to the panel for new accounts (existing accounts: menu >
+Update Manager, then right-click > Pin to panel).
 Check for updates synchronises the XBPS repositories (administrator password).
 The table lists each pending update with its installed and new version and its
 type (kernel, driver, xbps, system). Install updates creates a savepoint, updates
