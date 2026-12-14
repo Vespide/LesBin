@@ -6,13 +6,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import debs
 import gaming
 import limine_control
 import savepoints
 import system
+import updates
 from common import Error, audit, event, installed, mount, privileged
 
-WRITERS = ('savepoints', 'kernel', 'limine', 'driver', 'gaming')
+WRITERS = ('savepoints', 'kernel', 'limine', 'driver', 'gaming', 'updates')
 
 
 def read(feature):
@@ -29,6 +31,8 @@ def read(feature):
         return gaming.inventory()
     if feature == 'limine':
         return limine_control.inventory()
+    if feature == 'updates':
+        return updates.inventory()
     raise Error('Unknown module.')
 
 
@@ -52,6 +56,9 @@ def parse_action(feature, argv):
             sub.add_parser(name).add_argument('vendor', choices=tuple(system.DRIVERS))
     elif feature == 'gaming':
         sub.add_parser('install').add_argument('package', choices=('gamemode', 'gamescope'))
+    elif feature == 'updates':
+        sub.add_parser('refresh')
+        sub.add_parser('apply')
     else:
         raise Error('Unknown module.')
     return parser.parse_args(argv)
@@ -82,6 +89,8 @@ def write(feature, argv):
                 system.kernel(action, args.package, getattr(args, 'headers', False))
             elif feature == 'driver':
                 system.driver(action, args.vendor)
+            elif feature == 'updates':
+                getattr(updates, action)()
             elif feature == 'gaming':
                 if not system.available(args.package):
                     raise Error('Package unavailable in the active repositories.')
@@ -115,6 +124,10 @@ def user(argv):
             raise Error('Unknown preview.')
         if packages:
             system.preview(command, *packages)
+    elif argv == ['debs-check']:
+        print(json.dumps(debs.check(), ensure_ascii=False))
+    elif argv == ['debs-apply']:
+        debs.apply()
     elif len(argv) == 2 and argv[0] == 'diagnostic':
         print(json.dumps(gaming.diagnostic(argv[1]), ensure_ascii=False))
     elif len(argv) == 3 and argv[0] == 'proton':

@@ -17,10 +17,12 @@ MINIHUD_APPIMAGE = Path('/etc/skel/Desktop/minihud-0.5-x86_64.AppImage')
 STRINGS = {
     'fr': {'Savepoints': 'Points de restauration', 'Kernel Manager': 'Gestionnaire de noyaux',
            'Limine Manager': 'Gestionnaire Limine', 'Driver Manager': 'Gestionnaire de pilotes',
-           'Gaming Tweaks': 'Réglages de jeu'},
+           'Gaming Tweaks': 'Réglages de jeu',
+           'Update Manager': 'Gestionnaire de mises à jour'},
     'ru': {'Savepoints': 'Точки восстановления', 'Kernel Manager': 'Управление ядрами',
            'Limine Manager': 'Управление Limine', 'Driver Manager': 'Управление драйверами',
-           'Gaming Tweaks': 'Настройки игр'},
+           'Gaming Tweaks': 'Настройки игр',
+           'Update Manager': 'Менеджер обновлений'},
 }
 
 
@@ -92,6 +94,24 @@ class Page:
         return False
 
     def update_choices(self, rows):
+        if self.feature == 'updates':
+            if rows.get('deb'):
+                self.deb_rows = rows['mises_à_jour']
+            else:
+                self.system_rows = rows
+            self.store.clear()
+            for row in [*self.system_rows.get('mises_à_jour', []), *self.deb_rows]:
+                self.store.append([row['nom'], row['ancienne'], row['version'], row['catégorie'],
+                                   '%.1f MiB' % (row['taille'] / 2**20) if row['taille'] else ''])
+            summary = (f"{self.system_rows.get('total', 0)} system/local update(s), "
+                       f"{self.system_rows.get('téléchargement', 0) / 2**20:.1f} MiB to download; "
+                       f"{len(self.deb_rows)} .deb update(s).")
+            if self.system_rows.get('redémarrage'):
+                summary += ' A reboot is needed to use the new kernel.'
+            if not self.system_rows.get('synchronisé'):
+                summary += ' Repositories never synchronised: press Check.'
+            self.console.get_buffer().set_text(summary)
+            return
         if not hasattr(self, 'selector'):
             return
         values = {
@@ -115,6 +135,8 @@ class Page:
         self.busy = False
         self.controls.set_sensitive(True)
         self.status.set_text('Done' if code == 0 else f'Failed or cancelled (code {code})')
+        if code == 0 and not update and self.feature == 'updates':
+            GLib.idle_add(self.refresh)
         if update and code == 0:
             try:
                 value = json.loads(''.join(lines))
@@ -238,6 +260,24 @@ class Page:
 
         self.row('', self.button('Save and apply', save),
                  self.button('Restore presentation', lambda: self.privileged('restore')))
+
+    def updates(self):
+        self.system_rows, self.deb_rows = {}, []
+        self.store = Gtk.ListStore(str, str, str, str, str)
+        table = Gtk.TreeView(model=self.store)
+        for index, name in enumerate(('Package', 'Installed', 'New', 'Type', 'Size')):
+            table.append_column(Gtk.TreeViewColumn(name, Gtk.CellRendererText(), text=index))
+        scroller = Gtk.ScrolledWindow(min_content_height=240)
+        scroller.add(table)
+        self.controls.pack_start(scroller, True, True, 0)
+        self.row('', self.button('Check for updates', lambda: self.run(['/usr/bin/pkexec', BACKEND+'updates', 'refresh'])),
+                 self.button('Install updates', lambda: self.privileged('apply')))
+        self.row('', self.button('Check .deb apps', lambda: self.run([*USER, 'debs-check'], update=True)),
+                 self.button('Update .deb apps', self.update_debs))
+
+    def update_debs(self):
+        self.deb_rows = []  # the container is updated as the user, without administrator rights
+        self.run([*USER, 'debs-apply'])
 
     def gaming(self):
         profile = self.choice('Profile', ('standard', 'game', 'windowed'))

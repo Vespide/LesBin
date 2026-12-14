@@ -61,4 +61,16 @@
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/gaming</annotate>
   </action>
+  <action id="org.lesbin.control.updates">
+    <description>Update the system</description>
+    <description xml:lang="fr">Mettre à jour le système</description>
+    <message>Update the system</message>
+    <message xml:lang="fr">Mettre à jour le système</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lesbin/updates</annotate>
+  </action>
 </policyconfig>

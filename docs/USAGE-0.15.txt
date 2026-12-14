@@ -1,9 +1,9 @@
 LesBin 0.15 — System settings
 ================================
 
-The five pages live in Cinnamon System Settings, under Administration. They
+The six pages live in Cinnamon System Settings, under Administration. They
 also open with cinnamon-settings lesbin_savepoints, lesbin_kernel,
-lesbin_limine, lesbin_driver and lesbin_gaming. The Refresh button reads the
+lesbin_limine, lesbin_driver, lesbin_gaming and lesbin_updates. The Refresh button reads the
 system state. Sensitive operations ask for confirmation and each uses a
 dedicated Polkit action. XBPS output is visible during the operation. The
 administrator log is /var/lib/lesbin-control/private/operations.jsonl.
@@ -43,6 +43,24 @@ adjusted. The presentation backup allows returning to the previous settings
 while keeping the entries currently generated. The presentation settings are
 applied by limine-update to the new menus. The other EFI loaders are discovered
 by the existing generator.
+
+Update Manager
+Check for updates synchronises the XBPS repositories (administrator password).
+The table lists each pending update with its installed and new version and its
+type (kernel, driver, xbps, system). Install updates creates a savepoint, updates
+xbps first when required, then every package: Void does not allow partial
+upgrades, so there is no per-package selection. The identity of LesBin, a
+bootable kernel and the NVIDIA DKMS module are checked afterwards; reboot when
+a new kernel was installed.
+Waterfox is a local package: Check compares it with the upstream release and
+Install rebuilds the xbps package from the vendor archive (HTTPS; Waterfox
+publishes no checksum, the SHA-512 is shown in the log). Conky Manager 2 is
+rebuilt the same way from the latest upstream commit; the first time, the
+updater installs the build tools (vala, gcc, pkg-config and the -devel
+libraries) after taking the savepoint, and keeps them installed.
+Check .deb apps and Update .deb apps run apt inside the ubuntu-deb container
+created by deb-install, as your own user. Packages installed with
+deb-install --native have no upstream source and are not tracked.
 
 Gaming
 Profiles build a Steam option line per game, ending in %command%. The GameMode
